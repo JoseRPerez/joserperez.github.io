@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 6: Propiedades de las ondas - Física</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax 3 configurado para $ y $$ -->
+    <script>
+      MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .formula-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #0284c7;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+            overflow-x: auto;
+        }
+        .concept-card {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+        .media-placeholder {
+            border: 2px dashed #94a3b8;
+            background-color: #f1f5f9;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            transition: all 0.2s;
+        }
+        .media-placeholder:hover {
+            border-color: #0284c7;
+            background-color: #e0f2fe;
+        }
+        canvas {
+            background: #0f172a;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            margin: 0 auto;
+        }
+        @media print {
+            aside, input, button { display: none !important; }
+            main { width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- Cabecera Principal -->
+    <header class="bg-gradient-to-r from-sky-900 to-indigo-900 text-white py-10 px-6 shadow-lg">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-sky-300 text-sm font-semibold uppercase tracking-wider mb-2">Curso de Física para 2º Bachillerato</div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-3">Tema 6: Propiedades de las ondas</h1>
+            <p class="text-sky-100 text-lg max-w-2xl">Principio de Huygens, reflexión, refracción, difracción, interferencias, ondas estacionarias, acústica y efecto Doppler.</p>
+            <div class="mt-4 text-xs text-sky-300">
+                Autor original: José Rodríguez Pérez · Licencia CC BY-NC-SA 4.0 · Versión Web Interactiva
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal con Navegación Lateral -->
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- Índice Lateral (Sticky en escritorio) -->
+        <aside class="lg:w-1/4">
+            <nav class="sticky top-6 bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <h2 id = "hidden_button" class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-3 border-b pb-2">Índice de Contenidos</h2>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#sec1" class="text-sky-700 hover:text-sky-900 font-medium block">1. Propagación de una onda. Principio de Huygens</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec1-a" class="hover:text-sky-700">a) El principio de Huygens</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec2" class="text-sky-700 hover:text-sky-900 font-medium block">2. Fenómenos característicos del movimiento ondulatorio</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec2-a" class="hover:text-sky-700">a) Difracción</a></li>
+                            <li><a href="#sec2-b" class="hover:text-sky-700">b) Superposición de ondas e interferencia</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec3" class="text-sky-700 hover:text-sky-900 font-medium block">3. Ondas estacionarias</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec3-a" class="hover:text-sky-700">a) La energía de las ondas estacionarias</a></li>
+                            <li><a href="#sec3-b" class="hover:text-sky-700">b) Ondas estacionarias en cuerdas o tubos</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec4" class="text-sky-700 hover:text-sky-900 font-medium block">4. El sonido</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec4-a" class="hover:text-sky-700">a) Cualidades del sonido</a></li>
+                            <li><a href="#sec4-b" class="hover:text-sky-700">b) Velocidad de sonido</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec5" class="text-sky-700 hover:text-sky-900 font-medium block">5. El efecto Doppler</a></li>
+                    <li><a href="#ejercicios" class="text-indigo-700 hover:text-indigo-900 font-bold block pt-2 border-t">6. Ejercicios de clase</a></li>
+                    <li><a href="#anexo" class="text-indigo-700 hover:text-indigo-900 font-bold block">7. Anexo I: Para practicar</a></li>
+ 					<li><a href="imagenes/videos.html" class="text-indigo-700 hover:text-indigo-900 font-bold block">Vídeos ilustrativos de pulsos, ondas y ondas estacionarias</a></li>
+
+
+
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido de los Apuntes -->
+        <main class="lg:w-3/4 space-y-12">
+
+            <!-- SECCIÓN 1 -->
+            <section id="sec1" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">1. Propagación de una onda. Principio de Huygens</h2>
+                <p class="mb-4">La propagación de una onda es muy diferente a cómo se propaga una partícula; solamente la <strong>reflexión</strong> y la <strong>refracción</strong> pueden parecer similares.</p>
+
+                <!-- SUBAPARTADO 1.a -->
+                <h3 id="sec1-a" class="text-xl font-semibold text-slate-800 mt-6 mb-3">a) El principio de Huygens</h3>
+                
+                <div class="concept-card">
+                    <h4 class="font-bold text-sky-900 mb-2">Frente de onda, rayo y Principio de Huygens (1690)</h4>
+                    <ul class="list-disc pl-6 space-y-1 text-sm text-slate-700 mb-3">
+                        <li><strong>Frente de onda:</strong> Superficie formada por todos los puntos que son alcanzados por una onda al mismo tiempo; en consecuencia, todos los puntos de un frente de onda tienen la <strong>misma fase</strong>.</li>
+                        <li><strong>Rayo:</strong> Línea perpendicular al frente de onda en cada punto que indica la dirección y el sentido de propagación.</li>
+                    </ul>
+                    <p class="text-sm text-slate-700">Las ondas no se propagan como las partículas; para entender su propagación es necesario conocer el <strong>principio de Huygens</strong>, enunciado en 1690, que establece que <em>la propagación de una onda es de tal forma que cada uno de los puntos de un frente de ondas se comporta como un foco emisor de ondas secundarias con las mismas características que la onda original, que avanzan en el sentido de la perturbación y cuya envolvente constituye un nuevo frente de ondas</em>.</p>
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im1.png" alt="Construcción geométrica del nuevo frente de ondas según el principio de Huygens" class="mx-auto rounded-lg shadow-sm max-h-72">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 1: Cada punto ($A, B, C$) del frente de ondas original en $t_0$ emite ondas secundarias cuya envolvente forma el nuevo frente de ondas ($A', B', C'$) en $t_1$.</figcaption>
+                </figure>
+
+
+                <p class="mb-4">Este principio permite explicar la propagación de una onda y, en particular, los fenómenos de <strong>reflexión</strong>, <strong>refracción</strong>, <strong>difracción</strong>, <strong>polarización</strong> e <strong>interferencias</strong> que sufren las ondas.</p>
+
+                <!-- REFLEXIÓN -->
+                <h4 class="text-lg font-bold text-sky-900 mt-8 mb-3">Reflexión</h4>
+                <p class="mb-3">La <strong>reflexión</strong> es el cambio de dirección en la propagación de una onda cuando choca con la superficie de separación entre dos medios distintos, regresando al medio original.</p>
+                <p class="mb-2">Al estudiar experimentalmente la reflexión de las ondas se demuestra que éstas cumplen las condiciones o <strong>leyes de Snell de la reflexión</strong>:</p>
+                <ul class="list-disc pl-6 space-y-1 mb-4 text-sm text-slate-700">
+                    <li>El <strong>rayo incidente</strong>, el <strong>reflejado</strong> y la <strong>normal</strong> están en el mismo plano.</li>
+                    <li>El ángulo que forma el rayo incidente con la normal ($\hat{i}$) es igual al que forma el rayo reflejado con la normal ($\hat{r}$).</li>
+                    <li>La onda incidente y la reflejada tienen idénticas propiedades ($\lambda$, $f$ y, por tanto, velocidad $v$).</li>
+                </ul>
+
+                <p class="mb-3 text-sm text-slate-700">Apliquemos el principio de Huygens para entender cómo se produce la reflexión. Si el foco emisor de ondas dista lo suficiente de la superficie reflectora podemos considerar que la onda es plana ($MP$). Al avanzar su frente de ondas, su extremo $M$ será el primero que encuentre a la superficie reflectora. Esto ocurrirá en el punto $A$, el cual, según el principio de Huygens, se convierte en nuevo centro emisor de ondas secundarias.</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im3.png" alt="Deducción geométrica de la ley de reflexión mediante el principio de Huygens" class="mx-auto rounded-lg shadow-sm max-h-80">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 2: Interpretación de la reflexión de un frente de ondas plano mediante el principio de Huygens.</figcaption>
+                </figure>
+
+                <p class="mb-3 text-sm text-slate-700">Las ondas secundarias generadas en el punto $A$ (marcadas como un arco verde de radio $AD$) retroceden a igual velocidad que trae la onda incidente. Esto implica que cuando el otro extremo $B$ del frente incidente $AB$ alcance la superficie reflectora en $E$ (recorriendo la distancia $BE$), la onda secundaria emitida desde $A$ tendrá un radio $AD$ tal que $BE = AD$. Teniendo en cuenta que cuando el extremo $B$ alcanza el punto $E$ éste se convierte en un nuevo foco emisor, podemos formar los triángulos rectángulos $ABE$ (de la onda incidente) y $ADE$ (de la onda reflejada), ambos iguales al compartir la hipotenusa $AE$ y tener los catetos $BE$ y $AD$ iguales.</p>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">Dada la congruencia de los triángulos rectángulos, $\alpha = \beta$. Definiendo $\hat{i}$ como el ángulo entre el rayo incidente y la normal, y $\hat{r}$ como el ángulo entre el rayo reflejado y la normal, por perpendicularidad de lados se cumple que $\alpha = \hat{i}$ y $\beta = \hat{r}$:</p>
+                    $$\operatorname{sen}\hat{i} = \frac{BE}{AE} \qquad ; \qquad \operatorname{sen}\hat{r} = \frac{AD}{AE}$$
+                    <p class="text-xs text-slate-600 mt-2">Como $BE = AD$, se deduce directamente:</p>
+                    $$\operatorname{sen}\hat{i} = \operatorname{sen}\hat{r} \implies \boxed{\hat{i} = \hat{r}}$$
+                </div>
+
+                <!-- REFRACCIÓN -->
+                <h4 class="text-lg font-bold text-sky-900 mt-8 mb-3">Refracción</h4>
+                <p class="mb-3">La <strong>refracción</strong> es el cambio de dirección que experimenta una onda al pasar de un medio material a otro.</p>
+                <p class="mb-2">En este caso, las <strong>leyes de Snell de la refracción</strong> de una onda son:</p>
+                <ul class="list-disc pl-6 space-y-1 mb-4 text-sm text-slate-700">
+                    <li>El <strong>rayo incidente</strong>, el <strong>refractado</strong> y la <strong>normal</strong> están en el mismo plano.</li>
+                    <li>El ángulo que forma el rayo incidente con la normal ($\hat{i}$) y el ángulo que forma el rayo refractado con la normal ($\hat{r}$) están relacionados por la expresión: $n_i \operatorname{sen}\hat{i} = n_r \operatorname{sen}\hat{r}$.</li>
+                    <li>Las ondas incidente y refractada tienen <strong>igual frecuencia</strong> (o período), pues la frecuencia depende exclusivamente del foco emisor, pero <strong>distinta longitud de onda</strong>, por lo que se desplazan a distinta velocidad.</li>
+                </ul>
+
+                <p class="mb-3 text-sm text-slate-700">Apliquemos el principio de Huygens para obtener la ley de Snell. Cuando los puntos de la superficie de separación son alcanzados por la onda se convierten en focos emisores que emiten ondas de la misma frecuencia hacia el medio incidente (reflexión) y hacia el segundo medio (refracción).</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im4.png" alt="Deducción geométrica de la ley de Snell de la refracción mediante el principio de Huygens" class="mx-auto rounded-lg shadow-sm max-h-80">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 3: Refracción de un frente de ondas plano al pasar de un medio 1 (velocidad $v_i$) a un medio 2 (velocidad $v_r$).</figcaption>
+                </figure>
+
+                <p class="mb-3 text-sm text-slate-700">Supóngase que a la superficie de separación de dos medios de velocidades $v_i$ y $v_r$ llega una onda plana. Al avanzar el frente de ondas $MP$, su extremo $M$ es el primero en alcanzar la superficie de separación en el punto $A$, el cual se convierte en un foco emisor de nuevas ondas secundarias. Estas ondas secundarias penetran en el nuevo medio recorriendo el espacio $AD$ en el mismo tiempo $t$ que el extremo $B$ del frente de ondas $AB$ recorre el espacio $BE$:</p>
+
+                <div class="formula-box">
+                    $$\begin{cases} v_i \cdot t = BE \\ v_r \cdot t = AD \end{cases} \implies \frac{v_i}{v_r} = \frac{BE}{AD}$$
+                    <p class="text-xs text-slate-600 my-2">Por geometría en los triángulos rectángulos $ABE$ y $ADE$, donde $\alpha = \hat{i}$ y $\beta = \hat{r}$:</p>
+                    $$\operatorname{sen}\hat{i} = \frac{BE}{AE} \quad \text{y} \quad \operatorname{sen}\hat{r} = \frac{AD}{AE} \implies \frac{\operatorname{sen}\hat{i}}{\operatorname{sen}\hat{r}} = \frac{BE}{AD} = \frac{v_i}{v_r} = n_{i,r}$$
+                    <p class="text-xs text-slate-600 mt-2">donde $n_{i,r}$ se denomina índice de refracción del medio 2 respecto al medio 1. Generalmente este resultado se expresa en función del <strong>índice de refracción absoluto</strong> del medio respecto al vacío o aire ($n = c/v$):</p>
+                    $$n_i = \frac{c}{v_i} \quad \text{y} \quad n_r = \frac{c}{v_r} \implies \frac{v_i}{v_r} = \frac{c/n_i}{c/n_r} = \frac{n_r}{n_i} \implies \boxed{n_i \cdot \operatorname{sen}\hat{i} = n_r \cdot \operatorname{sen}\hat{r}}$$
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im5.png" alt="Rayos incidente, reflejado y refractado en la superficie de separación entre dos medios" class="mx-auto rounded-lg shadow-sm max-h-64">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 4: Reflexión y refracción simultáneas ($\theta_i = \theta_A$; $n_i \operatorname{sen}\theta_i = n_r \operatorname{sen}\theta_B$).</figcaption>
+                </figure>
+
+               
+                    <p class="mb-3 text-sm text-slate-700">
+                        <p>En general, reflexión y refracción se producen simultáneamente y, por comodidad, no se analizan los frentes de onda sino los rayos.</p>
+                        <p>Dada la relación entre longitud de onda, velocidad y frecuencia ($f = \frac{v_i}{\lambda_i} = \frac{v_r}{\lambda_r}$), resulta claro que <strong>la longitud de onda es mayor en el medio en que la onda se propaga con mayor velocidad</strong>.</p>
+                        <p>Si la onda viaja más rápido en el Medio 2 ($v_r > v_i$), el rayo refractado se alejará de la normal ($\hat{r} > \hat{i}$). Si $v_r < v_i$, el rayo refractado se acerca a la normal y las crestas de las ondas se «agolpan», disminuyendo la longitud de onda refractada ($\lambda_r < \lambda_i$).</p>
+                   
+                    <figure class="my-6 text-center">
+                        <img src="imagenes/im6.png" alt="Frentes de onda circulares refractándose y acortando su longitud de onda" class="mx-auto rounded-lg shadow-sm max-h-56">
+                        <figcaption class="text-xs text-slate-500 mt-2">Figura 5: Disminución de $\lambda$ y desviación hacia la normal al pasar a un medio más lento.</figcaption>
+                    </figure>
+
+
+                <!-- ÁNGULO LÍMITE Y REFLEXIÓN TOTAL -->
+                <h4 class="text-lg font-bold text-sky-900 mt-8 mb-3">Ángulo límite o crítico y reflexión total</h4>
+                <p class="mb-3 text-sm text-slate-700">Se define el <strong>ángulo límite ($\hat{i}_L$)</strong> como el valor del ángulo incidente $\hat{i}$ para el cual el ángulo de refracción es de $90^\circ$. Cuando se supera el ángulo límite se produce la <strong>reflexión interna total</strong>. Este fenómeno solo puede darse cuando la onda pasa de un medio con mayor índice de refracción ($n_i$) a otro con menor índice de refracción ($n_r$), por ejemplo de agua o vidrio a aire ($n_i > n_r$).</p>
+
+                <div class="formula-box">
+                    $$n_i \cdot \operatorname{sen}\hat{i}_L = n_r \cdot \operatorname{sen}90^\circ = n_r \implies \boxed{\hat{i}_L = \operatorname{arcsen}\left(\frac{n_r}{n_i}\right)}$$
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im7.png" alt="Refracción, ángulo crítico y reflexión interna total entre agua y aire" class="mx-auto rounded-lg shadow-sm max-h-60">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 6: Al aumentar el ángulo de incidencia aumenta el ángulo de refracción hasta llegar a $90^\circ$ para el ángulo límite ($\theta_c$). Para cualquier ángulo superior solo existirá reflexión.</figcaption>
+                </figure>
+
+                <!-- SIMULADOR 1: REFLEXIÓN, REFRACCIÓN Y ÁNGULO LÍMITE -->
+                <div class="my-6 bg-slate-900 text-white p-5 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                        <h4 class="font-bold text-sky-400">🔦 Simulación Interactiva: Reflexión, Refracción y Ángulo Límite</h4>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <label for="simW1Angle">Ángulo $\hat{i}$: <span id="simW1AngleVal" class="font-mono text-amber-300">35°</span></label>
+                            <input type="range" id="simW1Angle" min="0" max="85" value="35" class="accent-sky-400 w-24">
+                            <label for="simW1N1">$n_1$: <span id="simW1N1Val" class="font-mono text-sky-300">1,50</span></label>
+                            <input type="range" id="simW1N1" min="1.00" max="2.40" step="0.05" value="1.50" class="accent-sky-400 w-20">
+                            <label for="simW1N2">$n_2$: <span id="simW1N2Val" class="font-mono text-emerald-300">1,00</span></label>
+                            <input type="range" id="simW1N2" min="1.00" max="2.40" step="0.05" value="1.00" class="accent-emerald-400 w-20">
+                        </div>
+                    </div>
+                    <canvas id="snellCanvas" width="700" height="290"></canvas>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Prueba a pasar de vidrio ($n_1=1,50$) a aire ($n_2=1,00$) y aumenta el ángulo de incidencia $\hat{i}$ por encima de $\hat{i}_L = 41,8^\circ$ para observar la <strong>reflexión interna total</strong> y la variación de la longitud de onda $\lambda$.</p>
+                </div>
+
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                    <summary class="font-semibold text-sky-900 cursor-pointer">➕ Saber más: La fibra óptica y las comunicaciones</summary>
+                    <div class="mt-3 text-sm text-slate-700 space-y-3">
+                        <p>La <strong>reflexión interna total</strong> es el fundamento físico de la <strong>fibra óptica</strong>, que permite guiar pulsos de luz láser a lo largo de miles de kilómetros con pérdidas mínimas de energía.</p>
+                        <p>Un cable de fibra óptica consta de un núcleo central de vidrio o plástico de alto índice de refracción ($n_{\text{núcleo}} \approx 1,48$) rodeado por un revestimiento (<em>cladding</em>) de menor índice de refracción ($n_{\text{revestimiento}} \approx 1,46$). Siempre que el haz de luz incida sobre la pared interna con un ángulo superior al ángulo límite ($\hat{i}_L = \operatorname{arcsen}(1,46/1,48) \approx 80,6^\circ$), la luz queda atrapada rebotando sucesivamente sin escapar al exterior, incluso aunque la fibra se curve.</p>
+                        <figure class="my-4 text-center">
+                            <img src="imagenes/im8.png" alt="Propagación de un rayo láser en una fibra óptica por reflexión total interna" class="mx-auto rounded-lg shadow-sm max-h-56">
+                            <figcaption class="text-xs text-slate-500 mt-2">Figura 6: Guiado de luz láser en una fibra óptica mediante sucesivas reflexiones internas totales.</figcaption>
+                        </figure>
+                    </div>
+                </details>
+
+                <!-- EJERCICIO RESUELTO SECCIÓN 1 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> 
+						Un haz de luz monocromática de frecuencia $f = 5 \cdot 10^{14}\text{ Hz}$ y longitud de onda en el vacío $\lambda_0 = 600\text{ nm}$ incide desde el aire ($n_1 = 1$) sobre la superficie plana de un bloque de vidrio con un ángulo de incidencia de $\hat{i} = 45^\circ$. Sabiendo que el ángulo de refracción en el interior del vidrio es $\hat{r} = 28^\circ$, determine: a) El índice de refracción del vidrio y la velocidad de la luz en su interior. b) La longitud de onda de la luz dentro del vidrio. c) El ángulo límite para la interfaz vidrio-aire.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							<p><strong>a) Índice de refracción y velocidad en el vidrio:</strong><br>
+                            Aplicamos la ley de Snell de la refracción ($n_1 \operatorname{sen}\hat{i} = n_2 \operatorname{sen}\hat{r}$):</p>
+                            $$1 \cdot \operatorname{sen}45^\circ = n_2 \cdot \operatorname{sen}28^\circ \implies n_2 = \frac{\operatorname{sen}45^\circ}{\operatorname{sen}28^\circ} = \frac{0,7071}{0,4695} \approx 1,51$$
+                            <p>A partir de la definición del índice de refracción absoluto $n_2 = \frac{c}{v_2}$:</p>
+                            $$v_2 = \frac{c}{n_2} = \frac{3 \cdot 10^8\text{ m/s}}{1,51} \approx 1,99 \cdot 10^8\text{ m/s}$$
+                            <p><strong>b) Longitud de onda en el interior del vidrio:</strong><br>
+                            La frecuencia $f$ no cambia al cambiar de medio. Como $\lambda_0 = c/f$ y $\lambda_2 = v_2/f$, dividiendo ambas expresiones:</p>
+                            $$\lambda_2 = \frac{\lambda_0}{n_2} = \frac{600\text{ nm}}{1,51} \approx 397,4\text{ nm} = 3,97 \cdot 10^{-7}\text{ m}$$
+                            <p><strong>c) Ángulo límite vidrio-aire:</strong><br>
+                            Para que exista reflexión interna total, la luz debe viajar del medio más refringente (vidrio, $n_i = 1,51$) al menos refringente (aire, $n_r = 1$) con $\hat{r} = 90^\circ$:</p>
+                            $$\operatorname{sen}\hat{i}_L = \frac{n_r}{n_i} = \frac{1}{1,51} = 0,6623 \implies \hat{i}_L = \operatorname{arcsen}(0,6623) \approx 41,5^\circ$$
+                        
+							</div>
+						</details>
+					</div>
+				</details>
+
+                
+
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="sec2" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">2. Fenómenos característicos del movimiento ondulatorio</h2>
+                <p class="mb-4">Analicemos a continuación aquellos fenómenos que son exclusivos y característicos del movimiento ondulatorio (a diferencia de las partículas clásicas).</p>
+
+                <!-- SUBAPARTADO 2.a -->
+                <h3 id="sec2-a" class="text-xl font-semibold text-slate-800 mt-6 mb-3">a) Difracción</h3>
+                
+                <div class="concept-card">
+                    <h4 class="font-bold text-sky-900 mb-1">Definición de difracción</h4>
+                    <p class="text-sm text-slate-700">La <strong>difracción</strong> es un fenómeno característico de las ondas que se produce al encontrar éstas un obstáculo o al atravesar una rendija de tamaño comparable a su longitud de onda ($a \lesssim \lambda$). La difracción produce la curvatura o desviación de la onda, permitiendo que rodee obstáculos y penetre en la zona de sombra geométrica.</p>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">La difracción de la luz visible no suele ser apreciable a simple vista porque su longitud de onda es extremadamente pequeña (comprendida entre $400\text{ nm}$ y $700\text{ nm}$); sin embargo, en el <strong>sonido</strong> sí es muy fácil apreciar este efecto: por ejemplo, cuando cerramos una puerta y hay música sonando fuera, lo primero que desaparece son las frecuencias agudas (cuya longitud de onda es mucho menor que la ranura de la puerta y apenas se difractan), mientras que las ondas de sonidos graves, con longitud de onda comparable al tamaño de las ranuras u obstáculos, bordean la puerta y continúan propagándose.</p>
+
+                <div class="grid md:grid-cols-2 gap-4 my-6">
+                    <figure class="border border-slate-200 rounded-lg p-4 bg-slate-50 text-center">
+                        <img src="imagenes/im9.svg" alt="Difracción pronunciada al atravesar una rendija estrecha comparable a la longitud de onda" class="mx-auto rounded-lg shadow-sm max-h-52">
+                        <figcaption class="text-xs text-slate-600 mt-2"><strong>Figura 7 (Rendija estrecha, $a \approx \lambda$):</strong> La ranura es del orden de la longitud de onda, por lo que la onda se difracta intensamente y la abertura actúa como un nuevo foco emisor de ondas circulares/esféricas.</figcaption>
+                    </figure>
+                    <figure class="border border-slate-200 rounded-lg p-4 bg-slate-50 text-center">
+                        <img src="imagenes/im10.svg" alt="Difracción del oleaje marino al atravesar la bocana de un espigón" class="mx-auto rounded-lg shadow-sm max-h-52">
+                        <figcaption class="text-xs text-slate-600 mt-2"><strong>Figura 8 (Difracción en el mar):</strong> Los frentes de onda planos del oleaje atraviesan una abertura estrecha entre espigones y se curvan adoptando frentes semicirculares.</figcaption>
+                    </figure>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Cuando la ranura es mucho mayor que la longitud de onda ($a \gg \lambda$), el frente de ondas continúa su movimiento prácticamente rectilíneo (difracción despreciable). Lo mismo ocurre cuando el frente de ondas se encuentra con un obstáculo: en las condiciones adecuadas ($d \lesssim \lambda$), el frente se deforma y rodea el obstáculo.</p>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-sm text-slate-700 mb-6">
+                    <strong>¿Por qué oímos detrás de una columna pero no vemos qué hay detrás?</strong><br>
+                    Los sonidos audibles para el ser humano tienen una frecuencia comprendida entre $20\text{ Hz}$ y $20\,000\text{ Hz}$, lo que, teniendo en cuenta que el sonido se propaga en el aire a unos $340\text{ m/s}$, corresponde a longitudes de onda de entre $17\text{ m}$ y $1,70\text{ cm}$ ($\lambda = v/f$). Estos tamaños coinciden con el ancho de puertas, esquinas y columnas, por lo que el sonido se difracta fácilmente. En cambio, la luz tiene $\lambda \sim 0,5\ \mu\text{m}$, millones de veces menor que una columna, por lo que viaja en línea recta sin rodearla. <em>(Este mismo fenómeno explica por qué los equipos de sonido domésticos suelen llevar un único cajón de graves o subwoofer: las bajas frecuencias se difractan omnidireccionalmente por toda la habitación).</em>
+                </div>
+
+                <!-- SUBAPARTADO 2.b -->
+                <h3 id="sec2-b" class="text-xl font-semibold text-slate-800 mt-8 mb-3">b) Superposición de ondas e interferencia</h3>
+                
+                <div class="concept-card">
+                    <h4 class="font-bold text-sky-900 mb-1">Principio de superposición e interferencia</h4>
+                    <p class="text-sm text-slate-700">Cuando varios movimientos ondulatorios similares (igual o similar amplitud y frecuencia) coinciden en el mismo punto del espacio y en el mismo instante, se produce una <strong>interferencia</strong> y ese punto se ve sometido a una perturbación resultante que es la <strong>suma algebraica (o vectorial) de las perturbaciones individuales</strong>, en virtud del <em>principio de superposición</em>. Tras cruzarse, las ondas originales no se ven afectadas por este fenómeno y prosiguen su movimiento con las mismas características que tenían.</p>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Supongamos dos focos coherentes $F_1$ y $F_2$ que emiten en fase ondas armónicas de igual amplitud $A$ y frecuencia angular $\omega$ (y mismo número de ondas $k = 2\pi/\lambda$). Analicemos cómo es la interferencia en un punto $P$ situado a una distancia $x_1$ de $F_1$ y a una distancia $x_2$ de $F_2$:</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im11.png" alt="Interferencia en un punto P de dos ondas procedentes de focos coherentes F1 y F2" class="mx-auto rounded-lg shadow-sm max-h-56">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 9: Superposición en un punto $P$ de dos ondas emitidas por los focos coherentes $F_1$ y $F_2$ situados a distancias $x_1$ y $x_2$.</figcaption>
+                </figure>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">Las ecuaciones de ambas ondas en el punto $P$ son:</p>
+                    $$y_1 = A \cdot \operatorname{sen}(\omega t - k x_1) \qquad ; \qquad y_2 = A \cdot \operatorname{sen}(\omega t - k x_2)$$
+                    <p class="text-xs text-slate-600 my-2">Aplicando el principio de superposición, $y_T = y_1 + y_2 = A \cdot [\operatorname{sen}(\omega t - k x_1) + \operatorname{sen}(\omega t - k x_2)]$, y usando la relación trigonométrica $\operatorname{sen}\alpha + \operatorname{sen}\beta = 2 \cdot \operatorname{sen}\left(\frac{\alpha+\beta}{2}\right) \cdot \cos\left(\frac{\alpha-\beta}{2}\right)$, se obtiene:</p>
+                    $$y_T = 2A \operatorname{sen}\left(\frac{\omega t - k x_1 + \omega t - k x_2}{2}\right) \cdot \cos\left(\frac{\omega t - k x_1 - \omega t + k x_2}{2}\right)$$
+                    <p class="text-xs text-slate-600 my-2">Operando y recordando que el coseno es una función par ($\cos(-\theta) = \cos\theta$):</p>
+                    $$y_T = 2A \cdot \cos\left(k \cdot \frac{x_2 - x_1}{2}\right) \cdot \operatorname{sen}\left(\omega t - k \cdot \frac{x_1 + x_2}{2}\right) \implies \boxed{y_T = A' \cdot \operatorname{sen}\left(\omega t - k\frac{x_1 + x_2}{2}\right)}$$
+                    <p class="text-xs text-slate-600 mt-2">donde la amplitud $A'$ de la onda resultante en $P$ depende de la diferencia de caminos $\Delta x = |x_2 - x_1|$ (o del desfase $\Delta\varphi = k\,\Delta x$):</p>
+                    $$A' = 2A \cos\left(k \cdot \frac{\Delta x}{2}\right)$$
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Veamos qué condiciones deben cumplir las distancias $x_1$ y $x_2$ en esta expresión de la amplitud para que en $P$ haya un máximo o un mínimo de vibración:</p>
+
+                <div class="grid md:grid-cols-2 gap-4 my-4 text-sm">
+                    <div class="border border-emerald-200 rounded-lg p-4 bg-emerald-50/50">
+                        <h4 class="font-bold text-emerald-900 mb-2">1. Interferencia Constructiva (Máximo)</h4>
+                        <p class="text-slate-700 mb-2">Habrá un máximo en $P$ cuando la amplitud resultante sea máxima ($|A'| = 2A$), es decir, cuando $|\cos(k\,\Delta x / 2)| = 1$. Su argumento debe cumplir:</p>
+                        <div class="bg-white p-2 rounded border border-emerald-200 overflow-x-auto text-xs my-2">
+                            $$k \cdot \frac{x_2 - x_1}{2} = \frac{2\pi}{\lambda} \cdot \frac{\Delta x}{2} = n \cdot \pi \implies \boxed{\Delta x = n \cdot \lambda} \quad (n = 0, 1, 2, \dots)$$
+                        </div>
+                        <p class="text-xs text-slate-600">Se produce un máximo cuando la diferencia de caminos del punto a los focos es un <strong>número entero de longitudes de onda</strong> (desfase $\Delta\varphi = 2n\pi\text{ rad}$).</p>
+                    </div>
+                    <div class="border border-rose-200 rounded-lg p-4 bg-rose-50/50">
+                        <h4 class="font-bold text-rose-900 mb-2">2. Interferencia Destructiva (Mínimo / Nodo)</h4>
+                        <p class="text-slate-700 mb-2">No habrá movimiento en $P$ cuando la amplitud resultante sea nula ($A' = 0$), es decir, cuando $\cos(k\,\Delta x / 2) = 0$. Su argumento debe cumplir:</p>
+                        <div class="bg-white p-2 rounded border border-rose-200 overflow-x-auto text-xs my-2">
+                            $$k \cdot \frac{x_2 - x_1}{2} = \frac{2\pi}{\lambda} \cdot \frac{\Delta x}{2} = \frac{2n+1}{2} \cdot \pi \implies \boxed{\Delta x = (2n+1) \cdot \frac{\lambda}{2}} \quad (n = 0, 1, 2, \dots)$$
+                        </div>
+                        <p class="text-xs text-slate-600">Para que ambos trenes de ondas se anulen en $P$ para todo $t$, la diferencia de caminos debe ser un <strong>número impar de semilongitudes de onda</strong> (desfase $\Delta\varphi = (2n+1)\pi\text{ rad}$).</p>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR 2: INTERFERENCIA DE DOS FOCOS COHERENTES -->
+                <div class="my-6 bg-slate-900 text-white p-5 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                        <h4 class="font-bold text-emerald-400">🌊 Simulación Interactiva: Interferencia de Dos Focos Coherentes</h4>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <label for="simW2Lambda">Longitud de onda $\lambda$: <span id="simW2LambdaVal" class="font-mono text-emerald-300">40 px</span></label>
+                            <input type="range" id="simW2Lambda" min="24" max="70" value="40" class="accent-emerald-400 w-24">
+                            <label for="simW2Sep">Separación $d$: <span id="simW2SepVal" class="font-mono text-sky-300">140 px</span></label>
+                            <input type="range" id="simW2Sep" min="60" max="240" value="140" class="accent-sky-400 w-24">
+                        </div>
+                    </div>
+                    <canvas id="interfCanvas" width="700" height="290"></canvas>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Mueve el ratón sobre la cubeta de ondas para situar el punto sensor $P$ y comprobar si la diferencia de caminos $\Delta x = |x_2 - x_1|$ produce <strong>interferencia constructiva</strong> ($\Delta x = n\lambda$) o <strong>destructiva</strong> ($\Delta x = (2n+1)\lambda/2$).</p>
+                </div>
+
+                <!-- EJERCICIO RESUELTO SECCIÓN 2 -->
+
+<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+	<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+    <div class="mt-3 text-sm text-slate-700 space-y-3">
+        <p><strong>Enunciado:</strong> 
+		Dos focos puntuales $F_1$ y $F_2$ emiten en fase ondas armónicas transversales de igual amplitud $A = 0,04\text{ m}$, frecuencia $f = 50\text{ Hz}$ y velocidad de propagación $v = 20\text{ m/s}$. Un punto $P$ del medio se encuentra a $x_1 = 3,2\text{ m}$ de $F_1$ y a $x_2 = 4,6\text{ m}$ de $F_2$. Calcule: a) La longitud de onda y el número de ondas. b) La diferencia de fase con la que llegan ambas ondas al punto $P$ y el tipo de interferencia que se produce. c) La amplitud resultante de la vibración en el punto $P$.
+		</p>
+        <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+            <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+            <div class="mt-2 text-slate-700">
+          	<p><strong>a) Longitud de onda ($\lambda$) y número de ondas ($k$):</strong></p>
+                            $$\lambda = \frac{v}{f} = \frac{20\text{ m/s}}{50\text{ Hz}} = 0,40\text{ m} \qquad ; \qquad k = \frac{2\pi}{\lambda} = \frac{2\pi}{0,40} = 5\pi\text{ rad/m}$$
+                            <p><strong>b) Diferencia de fase ($\Delta\varphi$) y tipo de interferencia:</strong><br>
+                            La diferencia de caminos es $\Delta x = |x_2 - x_1| = |4,6 - 3,2| = 1,4\text{ m}$. Calculamos el desfase entre ambas ondas en $P$:</p>
+                            $$\Delta\varphi = k \cdot \Delta x = \frac{2\pi}{\lambda} \cdot \Delta x = \frac{2\pi}{0,40} \cdot 1,4 = 7\pi\text{ rad}$$
+                            <p>Como el desfase es un múltiplo impar de $\pi$ rad ($\Delta\varphi = (2n+1)\pi$ con $n = 3$, o equivalentemente $\Delta x = 3,5\lambda = 7 \cdot \frac{\lambda}{2}$), en el punto $P$ se produce una <strong>interferencia totalmente destructiva</strong>.</p>
+                            <p><strong>c) Amplitud resultante en $P$:</strong></p>
+                            $$A' = \left|2A \cos\left(\frac{\Delta\varphi}{2}\right)\right| = \left|2 \cdot 0,04 \cdot \cos\left(\frac{7\pi}{2}\right)\right| = 0,08 \cdot 0 = 0\text{ m}$$
+                            <p>El punto $P$ permanece en reposo en todo instante.</p>  
+
+            </div>
+        </details>
+    </div>
+</details>
+
+
+
+
+
+
+
+            </section>
+
+<!-- SECCIÓN 3 -->
+            <section id="sec3" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">3. Ondas estacionarias</h2>
+                
+                <div class="concept-card">
+                    <h3 class="font-bold text-sky-900 mb-1">Definición de onda estacionaria</h3>
+                    <p class="text-sm text-slate-700">Las <strong>ondas estacionarias</strong> son el resultado de la interferencia de dos ondas semejantes (igual amplitud, frecuencia y longitud de onda) que se propagan en la misma dirección pero en <strong>sentido opuesto</strong> (por ejemplo, una onda incidente y su onda reflejada en un extremo). Este tipo de ondas son las que encontramos en los instrumentos musicales de viento o cuerda.</p>
+                </div>
+				
+				<figure class="my-6 flex flex-col items-center">
+				  <video controls width="640" poster="img1.png" class="max-w-full">
+					<source src="imagenes/vid1.webm" type="video/webm">
+					Tu navegador no soporta la reproducción de video.
+				  </video>
+				  <figcaption class="text-xs text-slate-500 mt-2 text-center">
+					Vídeo 1: Interferencia entre la onda incidente y la onda reflejada propagándose en sentidos opuestos.
+				  </figcaption>
+				</figure>
+
+
+                <p class="mb-3 text-sm text-slate-700">Obtengamos la ecuación de una onda estacionaria teniendo en cuenta las relaciones trigonométricas de transformación de sumas en productos:</p>
+                <div class="formula-box">
+                    $$\operatorname{sen}\alpha + \operatorname{sen}\beta = 2 \cdot \operatorname{sen}\left(\frac{\alpha+\beta}{2}\right) \cdot \cos\left(\frac{\alpha-\beta}{2}\right) \qquad ; \qquad \cos\alpha + \cos\beta = 2 \cdot \cos\left(\frac{\alpha+\beta}{2}\right) \cdot \cos\left(\frac{\alpha-\beta}{2}\right)$$
+                    <p class="text-xs text-slate-600 my-2">Teniendo en cuenta que ambas ondas tienen igual frecuencia angular $\omega$, número de ondas $k$, amplitud $A$ y se propagan en sentidos opuestos (en fase en $x = 0$):</p>
+                    $$y_T = y_{\text{incidente}} + y_{\text{reflejada}} = A \cdot [\operatorname{sen}(\omega t - kx) + \operatorname{sen}(\omega t + kx)] = \boxed{2A \cos(kx) \cdot \operatorname{sen}(\omega t)}$$
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Como se deduce de la ecuación obtenida, cada punto $x$ del medio está sometido a un <strong>Movimiento Armónico Simple (MAS)</strong> cuya amplitud depende exclusivamente de su posición $x$ respecto al origen: $A'(x) = |2A \cos(kx)|$.</p>
+
+                <div class="grid md:grid-cols-2 gap-4 my-4 text-sm">
+                    <div class="border border-sky-200 rounded-lg p-4 bg-sky-50/50">
+                        <h4 class="font-bold text-sky-900 mb-2">Posiciones de los Vientres (Antinodos)</h4>
+                        <p class="text-slate-700 mb-2">Puntos donde la amplitud es máxima ($A' = 2A$), es decir, $|\cos(kx)| = 1$:</p>
+                        <div class="bg-white p-2 rounded border border-sky-200 overflow-x-auto text-xs my-2">
+                            $$\frac{2\pi}{\lambda} \cdot x = n\pi \implies \boxed{x = n \cdot \frac{\lambda}{2}} \quad (n = 0, 1, 2, \dots)$$
+                        </div>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                        <h4 class="font-bold text-slate-900 mb-2">Posiciones de los Nodos</h4>
+                        <p class="text-slate-700 mb-2">Puntos que permanecen permanentemente en reposo ($A' = 0$), es decir, $\cos(kx) = 0$:</p>
+                        <div class="bg-white p-2 rounded border border-slate-200 overflow-x-auto text-xs my-2">
+                            $$\frac{2\pi}{\lambda} \cdot x = (2n+1)\frac{\pi}{2} \implies \boxed{x = (2n+1) \cdot \frac{\lambda}{4}} \quad (n = 0, 1, 2, \dots)$$
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">La distancia entre <strong>dos nodos consecutivos</strong> o entre <strong>dos vientres consecutivos</strong> es siempre $\lambda/2$, y la distancia entre un nodo y el vientre contiguo es $\lambda/4$. Como podemos ver, estas posiciones no dependen del tiempo; por eso a este tipo de ondas se las conoce como <em>estacionarias</em>: es como si la onda estuviera «pinchada» en los nodos y cada segmento vibrase aumentando y disminuyendo su elongación.</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im13.png" alt="Evolución temporal de una onda estacionaria mostrando nodos y vientres" class="mx-auto rounded-lg shadow-sm max-h-56">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 10: Aspecto de una onda estacionaria en distintos instantes ($t_1, t_2, t_3$). Los nodos permanecen inmóviles mientras los vientres oscilan con amplitud máxima.</figcaption>
+                </figure>
+
+                <!-- SUBAPARTADO 3.a -->
+                <h3 id="sec3-a" class="text-xl font-semibold text-slate-800 mt-8 mb-3">a) La energía de las ondas estacionarias</h3>
+                <p class="mb-3 text-sm text-slate-700">Cada punto del medio vibra según un MAS con frecuencia angular $\omega$, por lo que su energía mecánica de vibración es $E_M = \frac{1}{2}m\omega^2 A'^2 = \frac{1}{2}k_{\text{elástica}}A'^2$, donde la amplitud $A'(x)$ es diferente en cada punto ($A' = |2A\cos(kx)|$). Sin embargo, <strong>la onda estacionaria no es propiamente una onda viajera, pues no propaga energía</strong> a través del medio, ya que los nodos permanecen en reposo y bloquean el flujo neto de energía (no poseen velocidad de propagación).</p>
+
+                <!-- SUBAPARTADO 3.b -->
+                <h3 id="sec3-b" class="text-xl font-semibold text-slate-800 mt-8 mb-3">b) Ondas estacionarias en cuerdas o tubos</h3>
+                <p class="mb-3 text-sm text-slate-700">Cuando una onda estacionaria se encuentra confinada en un recinto de longitud $L$, las reflexiones en los extremos imponen <strong>condiciones de contorno (o de límite)</strong> que restringen las longitudes de onda y frecuencias permitidas a un conjunto discreto de valores.</p>
+
+                <!-- LÍMITES FIJOS: CUERDAS -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">1. Límites fijos: Ondas en cuerdas</h4>
+                <p class="mb-3 text-sm text-slate-700">Este tipo de onda estacionaria se encuentra confinada entre dos límites fijos, como en una cuerda de longitud $L$ sujeta por ambos extremos (guitarra, violín, piano...). <strong>Ambos extremos son nodos</strong>.</p>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">Para que ambos extremos sean nodos, la longitud $L$ debe ser un múltiplo entero de semilongitudes de onda:</p>
+                    $$L = n\frac{\lambda}{2} \implies \boxed{\lambda_n = \frac{2L}{n}} \quad (n = 1, 2, 3, \dots)$$
+                    <p class="text-xs text-slate-600 my-2">En función de la frecuencia $f$ y la velocidad de propagación $v$ de la onda en la cuerda ($v = \sqrt{T/\mu}$):</p>
+                    $$\frac{v}{f_n} = \frac{2L}{n} \implies \boxed{f_n = n \cdot \frac{v}{2L} = n \cdot f_1} \quad (n = 1, 2, 3, \dots)$$
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Cada una de estas frecuencias permitidas se denomina <strong>modo de vibración</strong>: la primera frecuencia ($n = 1$, $f_1 = \frac{v}{2L}$) se denomina <strong>modo o frecuencia fundamental (o primer armónico)</strong>, y el resto de frecuencias ($n = 2, 3, \dots$) se denominan <strong>armónicos</strong> ($2^\circ$ armónico, $3^{\text{er}}$ armónico...). Cada modo está asociado a una energía discreta: <strong>las ondas estacionarias están cuantizadas</strong>. Esta misma situación aparece en física cuántica (niveles energéticos del electrón confinado en el átomo).</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im14.png" alt="Primeros cuatro armónicos de una onda estacionaria en una cuerda con extremos fijos" class="mx-auto rounded-lg shadow-sm max-h-64">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 11: Modos normales de vibración en una cuerda de longitud $L$ con ambos extremos fijos ($\lambda_1 = 2L$, $\lambda_2 = L$, $\lambda_3 = 2L/3$, $\lambda_4 = L/2$).</figcaption>
+                </figure>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-sm text-slate-700 my-4">
+                    <strong>Nota importante sobre la ecuación en extremos fijos ($x = 0$ es un nodo):</strong><br>
+                    La ecuación obtenida al inicio del apartado ($y_T = 2A\cos(kx)\operatorname{sen}(\omega t)$) describe una onda estacionaria donde $x = 0$ es un <em>vientre</em> ($A'(0) = 2A$). Para describir una cuerda sujeta en $x = 0$, la onda reflejada sufre una inversión de fase de $\pi\text{ rad}$ ($180^\circ$):
+                    $$y_1 = A \cdot \operatorname{sen}(\omega t - kx) \qquad ; \qquad y_2 = -A \cdot \operatorname{sen}(\omega t + kx)$$
+                    Al superponer ambas ondas ($y_T = y_1 + y_2$) se obtiene la ecuación exacta para cuerdas con nodo en $x = 0$:
+                    $$\boxed{y_T(x,t) = -2A \operatorname{sen}(kx)\cos(\omega t)} \quad \text{(o bien } 2A\operatorname{sen}(kx)\cos(\omega t)\text{)}$$
+                    donde ahora $x = 0$ tiene amplitud nula ($y_T(0,t) = 0$) y es un <strong>nodo</strong>.
+                </div>
+
+                <!-- LÍMITES LIBRES: TUBOS ABIERTOS -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">2. Límites libres: Tubos abiertos por ambos extremos</h4>
+                <p class="mb-3 text-sm text-slate-700">En el caso de una onda estacionaria confinada entre dos límites que pueden vibrar libremente —como las ondas sonoras generadas en un tubo abierto por ambos extremos (flauta travesera, tubo de órgano abierto)—, <strong>en cada extremo se produce un vientre</strong> de desplazamiento de la onda estacionaria.</p>
+                <p class="mb-3 text-sm text-slate-700">Siguiendo un razonamiento análogo al de las cuerdas fijas (la distancia entre dos vientres consecutivos también es $\lambda/2$), se obtienen las mismas expresiones para las longitudes de onda y frecuencias permitidas (aparecen <strong>todos los armónicos</strong>, pares e impares):</p>
+                <div class="formula-box">
+                    $$L = n\frac{\lambda}{2} \implies \lambda_n = \frac{2L}{n} \qquad ; \qquad f_n = n \cdot \frac{v}{2L} \quad (n = 1, 2, 3, \dots)$$
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im15.png" alt="Modos de vibración de una onda estacionaria en un tubo abierto por ambos extremos" class="mx-auto rounded-lg shadow-sm max-h-60">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 12: Ondas estacionarias en un tubo abierto por ambos extremos (vientres en los bordes): $\lambda_1 = 2L$, $\lambda_2 = L$, $\lambda_3 = 2L/3$.</figcaption>
+                </figure>
+
+                <p class= "mb-3 text-sm text-slate-700">Las frecuencias fundamentales correspondientes a las notas musicales se obtienen modificando la longitud efectiva $L$ del tubo resonante (cambiando de tubo como en las zampoñas o quenas, alargando o acortando el tubo como en el trombón de varas, o abriendo y cerrando orificios como en una flauta).</p>
+
+                <!-- LÍMITE FIJO - LÍMITE LIBRE: TUBOS CERRADOS POR UN EXTREMO -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">3. Límite fijo – límite libre: Tubos abiertos por un solo extremo (semicerrados)</h4>
+                <p class="mb-3 text-sm text-slate-700">En un tubo cerrado por un extremo y abierto por el otro (como un clarinete o un tubo de órgano cerrado), en el extremo cerrado el aire no puede desplazarse longitudinalmente, por lo que <strong>en el extremo cerrado se sitúa un nodo</strong> y <strong>en el extremo abierto un vientre</strong>.</p>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">La longitud $L$ del tubo debe contener un número impar de cuartos de longitud de onda:</p>
+                    $$L = (2n+1)\frac{\lambda}{4} \implies \boxed{\lambda_n = \frac{4L}{2n+1}} \qquad ; \qquad \boxed{f_n = (2n+1)\cdot\frac{v}{4L}} \quad (n = 0, 1, 2, \dots)$$
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im16.png" alt="Modos de vibración en un tubo cerrado por un extremo y abierto por el otro" class="mx-auto rounded-lg shadow-sm max-h-60">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 13: Ondas estacionarias en un tubo cerrado por la izquierda (nodo) y abierto por la derecha (vientre): $\lambda_0 = 4L$, $\lambda_1 = 4L/3$, $\lambda_2 = 4L/5$.</figcaption>
+                </figure>
+
+                <p class="mb-4 text-sm text-slate-700">El modo fundamental ($n = 0$, $f_0 = \frac{v}{4L}$) tiene una <strong>frecuencia mitad</strong> que un tubo de idéntica longitud abierto por ambos extremos (lo que explica que un clarinete suene una octava más grave que una flauta de tamaño similar) y, además, <strong>solo se generan los armónicos impares</strong> ($f_0, 3f_0, 5f_0, \dots$).</p>
+
+                <!-- SIMULADOR 3: ONDAS ESTACIONARIAS EN CUERDA Y TUBOS -->
+                <div class="my-6 bg-slate-900 text-white p-5 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                        <h4 class="font-bold text-sky-400">🎸 Simulación Interactiva: Ondas Estacionarias y Armónicos</h4>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <button id="simW3TypeRope" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded">Cuerda fija</button>
+                            <button id="simW3TypeOpen" class="bg-slate-700 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded">Tubo abierto</button>
+                            <button id="simW3TypeClosed" class="bg-slate-700 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded">Tubo cerrado-abierto</button>
+                            <label for="simW3Mode" class="ml-2">Modo: <span id="simW3ModeVal" class="font-mono text-amber-300">1</span></label>
+                            <input type="range" id="simW3Mode" min="1" max="5" value="1" class="accent-amber-400 w-20">
+                        </div>
+                    </div>
+                    <canvas id="standingCanvas" width="700" height="260"></canvas>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Cambia entre <strong>cuerda fija</strong> (nodo-nodo), <strong>tubo abierto</strong> (vientre-vientre) y <strong>tubo semicerrado</strong> (nodo-vientre) y selecciona el modo de vibración para visualizar nodos (<span class="text-rose-400">puntos rojos</span>) y vientres.</p>
+                </div>
+
+                <!-- EJERCICIO RESUELTO SECCIÓN 3 -->
+		<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+			<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+			<div class="mt-3 text-sm text-slate-700 space-y-3">
+				<p><strong>Enunciado:</strong> Una cuerda tensa de longitud $L = 1,2\text{ m}$, sujeta por ambos extremos, vibra según la ecuación $y(x,t) = 0,04 \operatorname{sen}(2,5\pi x) \cos(120\pi t)$, donde $x$ e $y$ se expresan en metros y $t$ en segundos. Determine: a) La amplitud, frecuencia y velocidad de propagación de las ondas viajeras cuya superposición origina esta onda estacionaria. b) El armónico en el que está vibrando la cuerda y el número total de nodos y vientres que presenta (incluidos los extremos). c) La velocidad transversal máxima de un punto de la cuerda situado en $x = 0,2\text{ m}$.
+				</p>
+				<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+				    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+				    <div class="mt-2 text-slate-700">
+				    <p><strong>a) Parámetros de las ondas componentes:</strong><br>
+				                    Comparamos la ecuación dada con la expresión general de una onda estacionaria fija en $x = 0$, $y(x,t) = 2A\operatorname{sen}(kx)\cos(\omega t)$:</p>
+				                    $$2A = 0,04\text{ m} \implies A = 0,02\text{ m}$$
+				                    $$k = 2,5\pi\text{ rad/m} \implies \lambda = \frac{2\pi}{k} = \frac{2\pi}{2,5\pi} = 0,8\text{ m}$$
+				                    $$\omega = 120\pi\text{ rad/s} \implies f = \frac{\omega}{2\pi} = \frac{120\pi}{2\pi} = 60\text{ Hz}$$
+				                    <p>La velocidad de propagación en la cuerda es:</p>
+				                    $$v = \lambda \cdot f = 0,8\text{ m} \cdot 60\text{ Hz} = 48\text{ m/s}$$
+				                    <p><strong>b) Armónico, nodos y vientres:</strong><br>
+				                    En una cuerda con extremos fijos, $\lambda_n = \frac{2L}{n}$:</p>
+				                    $$n = \frac{2L}{\lambda} = \frac{2 \cdot 1,2}{0,8} = 3 \implies \text{Vibra en el 3}^{\text{er}}\text{ armónico.}$$
+				                    <p>Al ser el tercer armónico ($n = 3$), la cuerda se divide en $3$ husos (vientres) y presenta $n + 1 = 4$ nodos (en $x = 0;\ 0,4;\ 0,8;\ 1,2\text{ m}$).</p>
+				                    <p><strong>c) Velocidad transversal máxima en $x = 0,2\text{ m}$:</strong><br>
+				                    Derivamos $y(x,t)$ respecto al tiempo para obtener la velocidad de vibración transversal $v_y(x,t)$:</p>
+				                    $$v_y(x,t) = \frac{\partial y}{\partial t} = -0,04 \cdot 120\pi \operatorname{sen}(2,5\pi x)\operatorname{sen}(120\pi t) = -4,8\pi \operatorname{sen}(2,5\pi x)\operatorname{sen}(120\pi t)\text{ m/s}$$
+				                    <p>Para $x = 0,2\text{ m}$, $\operatorname{sen}(2,5\pi \cdot 0,2) = \operatorname{sen}(0,5\pi) = 1$ (es un vientre). Por tanto, su velocidad máxima ($\operatorname{sen}(120\pi t) = \pm 1$) es:</p>
+				                    $$v_{y,\text{máx}} = 4,8\pi \approx 15,08\text{ m/s}$$
+				                </div>
+				            </details>
+				 
+					</div>
+				</details>
+
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="sec4" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">4. El sonido</h2>
+                <p class="mb-3 text-sm text-slate-700">El <strong>sonido</strong> se produce por la vibración de las partículas de un medio material elástico. Dichas partículas sufren variaciones locales de presión generando <strong>compresiones</strong> y <strong>descompresiones (enrarecimientos)</strong> que se propagan longitudinalmente a través del medio.</p>
+
+                <div class="concept-card">
+                    <h3 class="font-bold text-sky-900 mb-1">Naturaleza de las ondas sonoras</h3>
+                    <p class="text-sm text-slate-700">Las ondas sonoras son <strong>ondas mecánicas</strong> (necesitan un medio material elástico para propagarse; no se propagan en el vacío) y <strong>longitudinales</strong> en fluidos como el aire o el agua (la dirección de vibración de las partículas coincide con la dirección de propagación de la onda). En los sólidos también pueden propagarse componentes transversales.</p>
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im17.png" alt="Propagación longitudinal de compresiones y enrarecimientos de una onda sonora desde un altavoz" class="mx-auto rounded-lg shadow-sm max-h-56">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 14: Onda sonora longitudinal propagándose en el aire: las zonas de alta densidad de partículas corresponden a máximos de presión (compresiones) y las de baja densidad a mínimos (enrarecimientos).</figcaption>
+                </figure>
+
+                <!-- SUBAPARTADO 4.a -->
+                <h3 id="sec4-a" class="text-xl font-semibold text-slate-800 mt-8 mb-3">a) Cualidades del sonido</h3>
+                <p class="mb-4 text-sm text-slate-700">Las tres cualidades fisiológicas y físicas que caracterizan a un sonido son: <strong>intensidad sonora</strong>, <strong>tono</strong> y <strong>timbre</strong>.</p>
+
+                <!-- 1. INTENSIDAD SONORA -->
+                <h4 class="text-lg font-bold text-sky-900 mt-4 mb-2">1. Intensidad sonora (o sonoridad)</h4>
+                <p class="mb-3 text-sm text-slate-700">La <strong>intensidad sonora</strong> es la cualidad que nos permite distinguir sonidos fuertes o débiles, y está relacionada con la <strong>amplitud</strong> de la onda (y con la energía transportada por unidad de superficie y tiempo, $I = \frac{P}{S} = \frac{E}{S \cdot t}$).</p>
+                <p class="mb-3 text-sm text-slate-700">El sonido más débil que produce sensación auditiva en el ser humano (<strong>umbral de audición</strong>) posee una intensidad de $I_0 = 10^{-12}\text{ W m}^{-2}$, mientras que el <strong>umbral del dolor</strong> se sitúa en $I_{\text{dolor}} = 1\text{ W m}^{-2}$. Debido a este enorme rango de doce órdenes de magnitud y a que la respuesta del oído humano es logarítmica, se establece la <strong>escala decibélica</strong>, que asigna el nivel de intensidad sonora $\beta = 0\text{ dB}$ al umbral de audición y $\beta = 120\text{ dB}$ al umbral del dolor:</p>
+
+                <div class="formula-box">
+                    $$\beta = 10 \log\left(\frac{I}{I_0}\right) = 10 \log\left(\frac{I}{10^{-12}\text{ W m}^{-2}}\right) \quad [\text{dB}]$$
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-sm text-slate-700 my-4">
+                    <strong>¡Cuidado con la suma de decibelios! Contaminación acústica:</strong><br>
+                    Al tratarse de una escala logarítmica, <strong>los decibelios no se suman aritméticamente</strong>, sino que se suman las intensidades físicas $I$ ($\text{W/m}^2$). Duplicar la intensidad física ($I_T = 2I$) solo incrementa el nivel sonoro en $10\log 2 \approx 3\text{ dB}$. Así, instalar dos aparatos que emiten $72\text{ dB}$ cada uno produce $75\text{ dB}$ en total, lo cual es más beneficioso que instalar uno solo que emita $76\text{ dB}$.<br>
+                    La <strong>OMS</strong> establece que las personas no deben exponerse de manera continuada a niveles superiores a <strong>$65\text{ dB}$</strong> por los problemas de salud que acarrea (estrés, fatiga, pérdida auditiva, alteraciones del sueño y cardiovasculares).
+                </div>
+
+                <!-- 2. TONO O ALTURA -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">2. Tono o altura</h4>
+                <p class="mb-3 text-sm text-slate-700">El <strong>tono</strong> permite distinguir entre sonidos graves y agudos, y está directamente relacionado con la <strong>frecuencia ($f$)</strong> de la onda sonora. Los sonidos de mayor frecuencia se perciben como <strong>agudos</strong> y los de menor frecuencia como <strong>graves</strong>.</p>
+                <ul class="list-disc pl-6 space-y-1.5 mb-4 text-sm text-slate-700">
+                    <li><strong>Espectro audible ($20\text{ Hz} - 20\,000\text{ Hz}$):</strong> Rango de frecuencias que percibe el oído humano joven (con la edad disminuye el límite superior).</li>
+                    <li><strong>Ultrasonidos ($f > 20\,000\text{ Hz}$):</strong> Tienen importantes aplicaciones médicas e industriales como las <em>ecografías</em>, el <em>sonar</em>, la <em>litotricia</em> (fragmentación de cálculos biliares o renales) o la ecolocalización de murciélagos y delfines.</li>
+                    <li><strong>Infrasonidos ($f < 20\text{ Hz}$):</strong> Poseen longitudes de onda muy grandes ($\lambda > 17\text{ m}$), utilizándose en sismología, detección de grandes estructuras y comunicación a larga distancia entre animales como los elefantes o las ballenas.</li>
+                </ul>
+
+                <!-- 3. TIMBRE -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">3. Timbre</h4>
+                <p class="mb-3 text-sm text-slate-700">El <strong>timbre</strong> es la cualidad que nos permite distinguir dos sonidos de igual intensidad y tono emitidos por distintas fuentes (por ejemplo, la misma nota «La» a $440\text{ Hz}$ tocada por una trompeta y por un clarinete).</p>
+                <p class="mb-3 text-sm text-slate-700">Normalmente los sonidos reales no son puros (sinusoidales simples), sino el resultado de superponer a la frecuencia fundamental diversos movimientos periódicos denominados <strong>armónicos o sobretonos</strong>. Según el <em>teorema de Fourier</em>, cualquier onda periódica compleja puede descomponerse como suma de ondas armónicas simples. El timbre depende del <strong>número, intensidad y frecuencia de los armónicos</strong> que acompañan al sonido fundamental.</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im18.png" alt="Comparación gráfica de intensidad (amplitud), tono (frecuencia) y timbre (forma de onda)" class="mx-auto rounded-lg shadow-sm max-h-64">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 15: Representación gráfica de las cualidades del sonido: intensidad (izquierda), tono/frecuencia (centro) y timbre/forma de onda (derecha).</figcaption>
+                </figure>
+
+                <!-- SUBAPARTADO 4.b -->
+                <h3 id="sec4-b" class="text-xl font-semibold text-slate-800 mt-8 mb-3">b) Velocidad de sonido</h3>
+                <p class="mb-3 text-sm text-slate-700">Como en toda onda mecánica, la velocidad de propagación del sonido depende exclusivamente de las <strong>propiedades elásticas e inerciales del medio</strong> (módulo de elasticidad y densidad) y es independiente de la frecuencia o intensidad de la fuente sonora.</p>
+                <p class="mb-3 text-sm text-slate-700">En general, las ondas sonoras se propagan más rápidamente en los <strong>sólidos</strong> (por ejemplo, $\approx 5100\text{ m/s}$ en el acero) que en los <strong>líquidos</strong> ($\approx 1480\text{ m/s}$ en el agua) y en éstos más rápido que en los <strong>gases</strong>. En el <strong>aire a $20^\circ\text{C}$</strong>, la velocidad del sonido es aproximadamente de <strong>$340\text{ m/s}$</strong> (aumentando ligeramente con la temperatura).</p>
+
+                <!-- EJERCICIO RESUELTO SECCIÓN 4 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Una sirena industrial emite ondas sonoras esféricas de forma uniforme en todas direcciones con una potencia acústica constante de $P = 0,25\text{ W}$. Considere el umbral de audición $I_0 = 10^{-12}\text{ W/m}^2$ y despreciable cualquier absorción por el aire. Calcule: a) La intensidad física del sonido y el nivel de intensidad sonora (en dB) a una distancia de $r = 50\text{ m}$ de la sirena. b) El nivel de intensidad sonora en ese mismo punto si funcionasen simultáneamente 4 sirenas idénticas a la misma distancia.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							
+								<p><strong>a) Intensidad física y nivel sonoro de una sirena a $50\text{ m}$:</strong><br>
+															Al tratarse de una onda esférica, la potencia se reparte sobre la superficie de una esfera de área $S = 4\pi r^2$:</p>
+															$$I_1 = \frac{P}{4\pi r^2} = \frac{0,25\text{ W}}{4\pi \cdot (50\text{ m})^2} = \frac{0,25}{31\,415,9} \approx 7,96 \cdot 10^{-6}\text{ W/m}^2$$
+															<p>Calculamos el nivel de intensidad sonora $\beta_1$ en decibelios:</p>
+															$$\beta_1 = 10 \log\left(\frac{I_1}{I_0}\right) = 10 \log\left(\frac{7,96 \cdot 10^{-6}}{10^{-12}}\right) = 10 \log(7,96 \cdot 10^6) \approx 69,0\text{ dB}$$
+															<p><strong>b) Nivel de intensidad sonora con 4 sirenas idénticas:</strong><br>
+															Sumamos las intensidades físicas (no los decibelios): $I_{\text{total}} = 4 \cdot I_1$:</p>
+															$$\beta_{\text{total}} = 10 \log\left(\frac{4 I_1}{I_0}\right) = 10 \log\left(\frac{I_1}{I_0}\right) + 10 \log 4 = \beta_1 + 10 \cdot 0,602 = 69,0 + 6,02 \approx 75,0\text{ dB}$$
+
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+<!-- SECCIÓN 5 -->
+            <section id="sec5" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">5. El efecto Doppler</h2>
+                
+                <div class="concept-card">
+                    <h3 class="font-bold text-sky-900 mb-1">Definición del efecto Doppler</h3>
+                    <p class="text-sm text-slate-700">El <strong>efecto Doppler</strong> consiste en la variación que experimenta la <strong>frecuencia observada ($f'$)</strong> en una onda respecto a la frecuencia emitida ($f$) cuando existe un <strong>movimiento relativo entre el foco emisor y el observador</strong>: la frecuencia aparente de un foco emisor aumenta (sonido más agudo) cuando foco y observador se acercan, y disminuye (sonido más grave) cuando se alejan.</p>
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im19.png" alt="Efecto Doppler en una ambulancia en movimiento: frentes comprimidos delante y separados detrás" class="mx-auto rounded-lg shadow-sm max-h-60">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 16: Efecto Doppler acústico: el observador hacia el que se acerca la ambulancia recibe frentes de onda más apretados (tono más agudo), mientras que el observador del que se aleja los recibe más separados (tono más grave).</figcaption>
+                </figure>
+
+                <p class="mb-4 text-sm text-slate-700">El efecto Doppler es experimentado por toda clase de ondas (mecánicas y electromagnéticas). Lo aplicaremos ahora a ondas sonoras considerando el caso en que la fuente y el observador se mueven a lo largo de la recta que los une.</p>
+
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                    <summary class="font-semibold text-sky-900 cursor-pointer">➕ Saber más: El efecto Doppler en Cosmología y la expansión del Universo</summary>
+                    <div class="mt-3 text-sm text-slate-700 space-y-2">
+                        <p>Una aplicación fundamental del efecto Doppler ocurre en la <strong>astrofísica y la cosmología</strong>. Al analizar el espectro de la luz que recibimos de galaxias o cuásares distantes, se observa que sus líneas espectrales están desplazadas hacia longitudes de onda mayores (hacia el extremo rojo del espectro visible), fenómeno conocido como <strong>corrimiento al rojo (<em>redshift</em>)</strong>.</p>
+                        <p>Edwin Hubble demostró en 1929 (<strong>Ley de Hubble</strong>) que cuanto más lejana está una galaxia, mayor es su corrimiento al rojo y, por tanto, mayor es su velocidad de alejamiento respecto a nosotros ($v = H_0 \cdot d$), lo que constituyó la primera gran evidencia observacional de la <strong>expansión del Universo</strong>.</p>
+                    </div>
+                </details>
+
+                <h3 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Deducción de las expresiones del efecto Doppler</h3>
+                <p class="mb-3 text-sm text-slate-700">Analicemos los distintos casos de movimiento relativo a lo largo de la línea foco-observador, siendo $v$ la velocidad de propagación de la onda en el medio, $v_F$ la velocidad del foco y $v_O$ la velocidad del observador:</p>
+
+                <!-- CASO A -->
+                <h4 class="text-lg font-bold text-sky-900 mt-4 mb-2">A) La fuente se acerca al observador fijo ($v_O = 0$)</h4>
+                <p class="mb-3 text-sm text-slate-700">Consideremos un observador en reposo y un foco $F$ que se acerca a él con velocidad $v_F$ emitiendo ondas de frecuencia $f$ (período $T = 1/f$) que se propagan por el medio a velocidad $v$. Si ambos estuvieran en reposo, el observador recibiría un frente de onda cada período $T$; pero como la fuente avanza hacia él, cada nuevo frente se emite desde una posición más cercana al observador, acortándose la longitud de onda aparente $\lambda'$.</p>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">En un tiempo equivalente a un período $T$, la fuente avanza una distancia $v_F \cdot T = \frac{v_F}{f}$, reduciéndose la longitud de onda delante del foco en esa misma cantidad ($\lambda' = \lambda - v_F T$):</p>
+                    $$f' = \frac{v}{\lambda'} = \frac{v}{\lambda - v_F T} = \frac{v}{\frac{v}{f} - \frac{v_F}{f}} \implies \boxed{f' = f \cdot \frac{v}{v - v_F}} \quad (f' > f)$$
+                </div>
+
+                <!-- CASO B -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">B) La fuente se aleja del observador fijo ($v_O = 0$)</h4>
+                <p class="mb-3 text-sm text-slate-700">Haciendo un razonamiento análogo al anterior, la longitud de onda aparente detrás de la fuente aumenta en $v_F T$ ($\lambda' = \lambda + v_F T$), por lo que se obtiene:</p>
+
+                <div class="formula-box">
+                    $$\boxed{f' = f \cdot \frac{v}{v + v_F}} \quad (f' < f)$$
+                </div>
+
+                <!-- CASO C -->
+                <h4 class="text-lg font-bold text-sky-900 mt-6 mb-2">C) Caso general: foco y observador en movimiento</h4>
+                <p class="mb-3 text-sm text-slate-700">Si además el observador se mueve con velocidad $v_O$ (acercándose o alejándose del foco), la velocidad relativa con la que intercepta los frentes de onda es $v \pm v_O$. Combinando ambos efectos se obtiene la <strong>ecuación general del efecto Doppler</strong>:</p>
+
+                <div class="formula-box">
+                    $$\boxed{f' = f \cdot \frac{v \pm v_O}{v \mp v_F}}$$
+                    <p class="text-xs text-slate-600 mt-2"><strong>Regla nemotécnica de signos:</strong><br>
+                    • Si el movimiento tiende a <strong>acercar</strong> foco y observador, la frecuencia $f'$ debe <strong>aumentar</strong>: usamos <strong>$+$</strong> en el numerador ($v + v_O$) y/o <strong>$-$</strong> en el denominador ($v - v_F$).<br>
+                    • Si el movimiento tiende a <strong>alejar</strong> foco y observador, la frecuencia $f'$ debe <strong>disminuir</strong>: usamos <strong>$-$</strong> en el numerador ($v - v_O$) y/o <strong>$+$</strong> en el denominador ($v + v_F$).</p>
+                </div>
+
+                <!-- ONDAS DE CHOQUE Y ESTRUENDO SÓNICO -->
+                <h3 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Ondas de choque y estruendo sónico ($v_F > v$)</h3>
+                <p class="mb-3 text-sm text-slate-700">Hay muchos casos en los que la fuente se mueve a través de un medio con una velocidad <strong>mayor que la velocidad de propagación de la onda</strong> en ese medio ($v_F > v$). En tales casos, los frentes de onda esféricos emitidos sucesivamente quedan atrás y su envolvente toma la forma de un <strong>cono (cono de Mach)</strong>, en cuyo vértice se encuentra el cuerpo en movimiento.</p>
+
+                <div class="grid md:grid-cols-2 gap-4 my-6">
+                    <figure class="border border-slate-200 rounded-lg p-4 bg-slate-50 text-center">
+                        <img src="imagenes/im20.png" alt="Estela en forma de V generada por un pato nadando más rápido que las ondas superficiales del agua" class="mx-auto rounded-lg shadow-sm max-h-48">
+                        <figcaption class="text-xs text-slate-600 mt-2"><strong>Figura 17 (Onda de proa en el agua):</strong> Un ave acuática nadando a mayor velocidad que las ondas capilares del agua genera una estela angular bidimensional análoga a una onda de choque.</figcaption>
+                    </figure>
+                    <figure class="border border-slate-200 rounded-lg p-4 bg-slate-50 text-center">
+                        <img src="imagenes/im21.png" alt="Cono de choque supersónico generado por un avión volando a velocidad mayor que la del sonido" class="mx-auto rounded-lg shadow-sm max-h-48">
+                        <figcaption class="text-xs text-slate-600 mt-2"><strong>Figura 18 (Cono de Mach supersónico):</strong> La capa cónica de aire comprimido que arrastra un avión supersónico produce un estruendo sónico al barrer al observador en tierra.</figcaption>
+                    </figure>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Cuando la capa cónica de aire fuertemente comprimido que deja tras de sí un avión supersónico llega a un observador en tierra, éste escucha un violento chasquido que se conoce como <strong>estruendo sónico</strong> u <strong>onda de choque</strong> (un avión subsónico no lo produce porque las crestas llegan una por una como un sonido continuo). No es necesario que el objeto emita sonido propio para producir una onda de choque: una bala supersónica, la punta de un látigo al restallar o el extremo de una toalla al chasquear superan momentáneamente la velocidad del sonido ($340\text{ m/s}$) y generan su propio miniestruendo sónico.</p>
+
+                <!-- SIMULADOR 4: EFECTO DOPPLER Y ONDA DE CHOQUE -->
+                <div class="my-6 bg-slate-900 text-white p-5 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                        <h4 class="font-bold text-amber-400">✈️ Simulación Interactiva: Efecto Doppler y Onda de Choque</h4>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <label for="simW4Mach">Velocidad del foco ($v_F / v$): <span id="simW4MachVal" class="font-mono text-amber-300">Mach 0,50</span></label>
+                            <input type="range" id="simW4Mach" min="0" max="1.6" step="0.05" value="0.50" class="accent-amber-400 w-32">
+                            <button id="simW4Reset" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded">Reiniciar foco</button>
+                        </div>
+                    </div>
+                    <canvas id="dopplerCanvas" width="700" height="260"></canvas>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Ajusta el número de Mach ($M = v_F / v$): observa cómo con $M < 1$ se comprimen los frentes delante del foco (agudo) y se separan detrás (grave), con $M = 1$ se forma la <strong>barrera del sonido</strong> y con $M > 1$ aparece el <strong>cono de Mach</strong> ($\operatorname{sen}\theta = v/v_F$).</p>
+                </div>
+
+                <!-- EJERCICIO RESUELTO SECCIÓN 5 -->
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded text-sm text-slate-700 mt-6">
+                    <p class="font-bold text-slate-900 mb-1">💡 Ejemplo práctico resuelto (Nivel 2º Bachillerato): Efecto Doppler</p>
+                    <p>Una ambulancia circula por una carretera recta a $v_F = 90\text{ km/h}$ haciendo sonar su sirena con una frecuencia propia de $f = 800\text{ Hz}$. Un motorista circula por la misma carretera a $v_O = 54\text{ km/h}$ en sentido contrario al de la ambulancia. Sabiendo que la velocidad del sonido en el aire es $v = 340\text{ m/s}$, determine la frecuencia percibida por el motorista: a) Cuando ambos vehículos se acercan entre sí. b) Una vez que se han cruzado y se alejan entre sí.</p>
+                    <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                        <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                        <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                            <p>En primer lugar, expresamos ambas velocidades en unidades del Sistema Internacional ($\text{m/s}$):</p>
+                            $$v_F = 90\text{ km/h} = \frac{90}{3,6} = 25\text{ m/s} \qquad ; \qquad v_O = 54\text{ km/h} = \frac{54}{3,6} = 15\text{ m/s}$$
+                            <p><strong>a) Cuando ambos se acercan:</strong><br>
+                            Tanto el foco como el observador contribuyen a aumentar la frecuencia aparente ($+$ en el numerador y $-$ en el denominador):</p>
+                            $$f'_{\text{acercamiento}} = f \cdot \frac{v + v_O}{v - v_F} = 800 \cdot \frac{340 + 15}{340 - 25} = 800 \cdot \frac{355}{315} \approx 901,6\text{ Hz}$$
+                            <p><strong>b) Cuando ambos se alejan tras cruzarse:</strong><br>
+                            Ambos movimientos contribuyen ahora a disminuir la frecuencia percibida ($-$ en el numerador y $+$ en el denominador):</p>
+                            $$f'_{\text{alejamiento}} = f \cdot \frac{v - v_O}{v + v_F} = 800 \cdot \frac{340 - 15}{340 + 25} = 800 \cdot \frac{325}{365} \approx 712,3\text{ Hz}$$
+                        </div>
+                    </details>
+                </div>
+
+
+
+<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+	<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+    <div class="mt-3 text-sm text-slate-700 space-y-3">
+        <p><strong>Enunciado:</strong> Una ambulancia circula por una carretera recta a $v_F = 90\text{ km/h}$ haciendo sonar su sirena con una frecuencia propia de $f = 800\text{ Hz}$. Un motorista circula por la misma carretera a $v_O = 54\text{ km/h}$ en sentido contrario al de la ambulancia. Sabiendo que la velocidad del sonido en el aire es $v = 340\text{ m/s}$, determine la frecuencia percibida por el motorista: a) Cuando ambos vehículos se acercan entre sí. b) Una vez que se han cruzado y se alejan entre sí.</p>
+        <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+            <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+            <div class="mt-2 text-slate-700">
+<p>En primer lugar, expresamos ambas velocidades en unidades del Sistema Internacional ($\text{m/s}$):</p>
+                            $$v_F = 90\text{ km/h} = \frac{90}{3,6} = 25\text{ m/s} \qquad ; \qquad v_O = 54\text{ km/h} = \frac{54}{3,6} = 15\text{ m/s}$$
+                            <p><strong>a) Cuando ambos se acercan:</strong><br>
+                            Tanto el foco como el observador contribuyen a aumentar la frecuencia aparente ($+$ en el numerador y $-$ en el denominador):</p>
+                            $$f'_{\text{acercamiento}} = f \cdot \frac{v + v_O}{v - v_F} = 800 \cdot \frac{340 + 15}{340 - 25} = 800 \cdot \frac{355}{315} \approx 901,6\text{ Hz}$$
+                            <p><strong>b) Cuando ambos se alejan tras cruzarse:</strong><br>
+                            Ambos movimientos contribuyen ahora a disminuir la frecuencia percibida ($-$ en el numerador y $+$ en el denominador):</p>
+                            $$f'_{\text{alejamiento}} = f \cdot \frac{v - v_O}{v + v_F} = 800 \cdot \frac{340 - 15}{340 + 25} = 800 \cdot \frac{325}{365} \approx 712,3\text{ Hz}$$
+         </div>
+        </details>
+    </div>
+</details>
+
+
+
+
+
+
+
+            </section>
+
+            <!-- SECCIÓN 6: EJERCICIOS DE CLASE -->
+            <section id="ejercicios" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-6">6. Ejercicios de clase</h2>
+                
+                <div class="space-y-8 text-sm">
+
+                    <!-- BLOQUE: GENERALIDADES -->
+                    <div>
+                        <h3 class="font-bold text-indigo-800 text-base mb-3 border-b pb-1">Generalidades</h3>
+                        <ol class="list-decimal pl-5 space-y-4">
+                            <li>
+                                Indique si son verdaderas o falsas las siguientes afirmaciones, razonando las respuestas: a) La velocidad de propagación de una onda armónica es proporcional a su longitud de onda. b) Cuando una onda incide en la superficie de separación de dos medios, las ondas reflejada y refractada tienen igual frecuencia e igual longitud de onda que la onda incidente.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Falsa:</strong> La velocidad de propagación $v$ de una onda mecánica o electromagnética depende exclusivamente de las <strong>propiedades del medio</strong> de propagación (elasticidad y densidad, o índice de refracción), no de $\lambda$ ni de $f$. Es la longitud de onda la que se adapta a la velocidad y frecuencia según $\lambda = v/f$.</p>
+                                        <p><strong>b) Falsa:</strong> La <strong>frecuencia $f$</strong> depende únicamente del foco emisor, por lo que sí es igual en las ondas incidente, reflejada y refractada. Sin embargo, mientras que la onda reflejada viaja por el mismo medio (conservando $v$ y $\lambda$), la onda refractada pasa a un segundo medio con distinta velocidad de propagación ($v_r \neq v_i$), por lo que cambia su longitud de onda ($\lambda_r = v_r/f \neq \lambda_i$).</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Se quiere determinar la velocidad del sonido en el aire haciendo experiencias con un diapasón y un tubo largo $T$, introducido parcialmente en agua. La frecuencia del diapasón usado es de $500\text{ Hz}$. Las longitudes permitidas (armónicos) verifican la expresión: $\lambda = 4L / (2n - 1)$ con $n = 1, 2, 3\dots$ Si se va variando la altura del tubo fuera del agua se obtiene resonancia (sonido más intenso) para las longitudes de la tabla siguiente:
+                                <div class="overflow-x-auto my-2">
+                                    <table class="min-w-fit border border-slate-300 text-xs text-center bg-slate-50">
+                                        <thead>
+                                            <tr class="bg-slate-200 text-slate-800">
+                                                <th class="border border-slate-300 px-3 py-1">$n$</th>
+                                                <th class="border border-slate-300 px-3 py-1">1</th>
+                                                <th class="border border-slate-300 px-3 py-1">2</th>
+                                                <th class="border border-slate-300 px-3 py-1">3</th>
+                                                <th class="border border-slate-300 px-3 py-1">4</th>
+                                                <th class="border border-slate-300 px-3 py-1">5</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="border border-slate-300 px-3 py-1 font-semibold">$L_n\ (\text{mm})$</td>
+                                                <td class="border border-slate-300 px-3 py-1">168</td>
+                                                <td class="border border-slate-300 px-3 py-1">511</td>
+                                                <td class="border border-slate-300 px-3 py-1">847</td>
+                                                <td class="border border-slate-300 px-3 py-1">1190</td>
+                                                <td class="border border-slate-300 px-3 py-1">1528</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                Determina la velocidad más probable del sonido en el aire de acuerdo con los datos.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Para cada modo $n$, calculamos $\lambda_n = \frac{4L_n}{2n-1}$ (pasando $L_n$ a metros) y la velocidad $v_n = \lambda_n \cdot f$ con $f = 500\text{ Hz}$:</p>
+                                        <ul class="list-disc pl-5 space-y-1">
+                                            <li>$n = 1$: $\lambda_1 = \frac{4 \cdot 0,168}{1} = 0,672\text{ m} \implies v_1 = 0,672 \cdot 500 = 336,0\text{ m/s}$</li>
+                                            <li>$n = 2$: $\lambda_2 = \frac{4 \cdot 0,511}{3} = 0,681\text{ m} \implies v_2 = 0,681 \cdot 500 = 340,5\text{ m/s}$</li>
+                                            <li>$n = 3$: $\lambda_3 = \frac{4 \cdot 0,847}{5} = 0,678\text{ m} \implies v_3 = 0,678 \cdot 500 = 339,0\text{ m/s}$</li>
+                                            <li>$n = 4$: $\lambda_4 = \frac{4 \cdot 1,190}{7} = 0,680\text{ m} \implies v_4 = 0,680 \cdot 500 = 340,0\text{ m/s}$</li>
+                                            <li>$n = 5$: $\lambda_5 = \frac{4 \cdot 1,528}{9} = 0,6791\text{ m} \implies v_5 = 0,6791 \cdot 500 = 339,6\text{ m/s}$</li>
+                                        </ul>
+                                        <p>Calculando la media aritmética de las 5 medidas de la tabla:</p>
+                                        $$\bar{v} = \frac{336,0 + 340,5 + 339,0 + 340,0 + 339,6}{5} = 339,0\text{ m/s}$$
+                                    </div>
+                                </details>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- BLOQUE: INTERFERENCIA -->
+                    <div>
+                        <h3 class="font-bold text-indigo-800 text-base mb-3 border-b pb-1">Interferencia</h3>
+                        <ol class="list-decimal pl-5 space-y-4" start="3">
+                            <li>
+                                Considera dos focos emisores de dos ondas armónicas coherentes de un sonido de $100\text{ Hz}$. En un punto $P$ a $103,4\text{ m}$ del primero y a $100\text{ m}$ del segundo, se coloca un aparato registrador del sonido. ¿Registrará sonido dicho aparato? La velocidad del sonido en el aire es de $340\text{ m/s}$.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Calculamos primero la longitud de onda del sonido:</p>
+                                        $$\lambda = \frac{v}{f} = \frac{340\text{ m/s}}{100\text{ Hz}} = 3,4\text{ m}$$
+                                        <p>La diferencia de caminos desde ambos focos hasta el punto $P$ es $\Delta x = |103,4 - 100| = 3,4\text{ m}$. Comparamos $\Delta x$ con $\lambda$:</p>
+                                        $$\frac{\Delta x}{\lambda} = \frac{3,4}{3,4} = 1 \implies \Delta x = 1 \cdot \lambda$$
+                                        <p>Como la diferencia de caminos es un número entero de longitudes de onda ($n = 1$), en $P$ se produce <strong>interferencia constructiva</strong> (amplitud doble $2A$), por lo que <strong>el aparato registrará un sonido intenso</strong>.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Dos focos puntuales, separados $1\text{ m}$ entre sí, emiten en fase sonidos de $500\text{ Hz}$ de frecuencia con la misma intensidad. ¿En qué posiciones, en el segmento que los une, no se percibirá sonido? La velocidad del sonido en el aire es de $340\text{ m/s}$.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Hallamos la longitud de onda:</p>
+                                        $$\lambda = \frac{v}{f} = \frac{340}{500} = 0,68\text{ m}$$
+                                        <p>Sea $x$ la distancia desde el primer foco ($F_1$ en $x=0$) a un punto del segmento ($0 \le x \le 1\text{ m}$); su distancia al segundo foco ($F_2$ en $x=1\text{ m}$) es $1 - x$. La diferencia de caminos es $\Delta x = |x - (1 - x)| = |2x - 1|$.</p>
+                                        <p>No se percibirá sonido donde haya <strong>interferencia destructiva</strong>, es decir, $\Delta x = (2n+1)\frac{\lambda}{2} = (2n+1) \cdot 0,34\text{ m}$:</p>
+                                        <ul class="list-disc pl-5 space-y-1">
+                                            <li>Para $n = 0$: $|2x - 1| = 0,34 \implies 2x - 1 = \pm 0,34 \implies x_1 = 0,67\text{ m}$ y $x_2 = 0,33\text{ m}$.</li>
+                                            <li>Para $n = 1$: $|2x - 1| = 3 \cdot 0,34 = 1,02 > 1$ (fuera del segmento que une ambos focos).</li>
+                                        </ul>
+                                        <p>Por tanto, no se percibirá sonido a <strong>$0,33\text{ m}$ y a $0,67\text{ m}$</strong> de cualquiera de los dos focos.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Dos ondas sonoras coherentes tienen una frecuencia de $2\,000\text{ Hz}$ y se propagan con una velocidad de $340\text{ m/s}$. Calcula la diferencia de fase en un punto del medio de propagación situado a $10\text{ m}$ de una fuente y a $27\text{ m}$ de la otra. Justifica si la interferencia en ese punto es constructiva o destructiva.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Calculamos la longitud de onda y la diferencia de caminos:</p>
+                                        $$\lambda = \frac{v}{f} = \frac{340}{2000} = 0,17\text{ m} \qquad ; \qquad \Delta x = 27 - 10 = 17\text{ m}$$
+                                        <p>La diferencia de fase en el punto es:</p>
+                                        $$\Delta\varphi = k \cdot \Delta x = \frac{2\pi}{\lambda} \cdot \Delta x = \frac{2\pi}{0,17} \cdot 17 = 200\pi\text{ rad}$$
+                                        <p>Como $\Delta\varphi = 200\pi = 2n\pi$ (con $n = 100$, un múltiplo par de $\pi$, o $\Delta x = 100\lambda$), ambas ondas llegan en fase y la interferencia es <strong>constructiva</strong>.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Dos altavoces, considerados puntuales, reciben una señal del mismo amplificador y emiten ondas sonoras en fase. Si la velocidad del sonido es de $350\text{ m/s}$, calcula la frecuencia más pequeña para que la interferencia en un punto que dista $2,47\text{ m}$ de un altavoz y $2,12\text{ m}$ del otro sea constructiva. ¿Cuál será la frecuencia más pequeña para que la interferencia sea destructiva?
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>La diferencia de caminos es $\Delta x = 2,47 - 2,12 = 0,35\text{ m}$.</p>
+                                        <p><strong>1. Frecuencia mínima para interferencia constructiva:</strong><br>
+                                        La condición es $\Delta x = n\lambda = n\frac{v}{f} \implies f = \frac{n \cdot v}{\Delta x}$. Para $n = 1$ (mínima frecuencia no nula):</p>
+                                        $$f_{\text{mín, const}} = \frac{1 \cdot 350}{0,35} = 1000\text{ Hz}$$
+                                        <p><strong>2. Frecuencia mínima para interferencia destructiva:</strong><br>
+                                        La condición es $\Delta x = (2n+1)\frac{\lambda}{2} = (2n+1)\frac{v}{2f} \implies f = \frac{(2n+1)v}{2\Delta x}$. Para $n = 0$:</p>
+                                        $$f_{\text{mín, dest}} = \frac{1 \cdot 350}{2 \cdot 0,35} = 500\text{ Hz}$$
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Dos ondas sonoras de ecuación $y = 1,2 \cdot \cos[2\pi(170t - 0,5x)]\text{ Pa}$, proceden de dos focos coherentes e interfieren en un punto $P$ que dista $20\text{ m}$ de un foco y $25\text{ m}$ del otro foco. Calcula la diferencia de fase de las dos ondas al llegar al punto considerado. Determina la amplitud de la perturbación total en citado punto en cualquier instante.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Identificamos los parámetros de la onda $y = 1,2\cos(340\pi t - \pi x)\text{ Pa}$: amplitud $A = 1,2\text{ Pa}$ y número de ondas $k = \pi\text{ rad/m}$.</p>
+                                        <p>La diferencia de caminos es $\Delta x = 25 - 20 = 5\text{ m}$. La diferencia de fase en $P$ vale:</p>
+                                        $$\Delta\varphi = k \cdot \Delta x = \pi \cdot 5 = 5\pi\text{ rad}$$
+                                        <p>Calculamos la amplitud resultante $A'$:</p>
+                                        $$A' = \left|2A \cos\left(\frac{\Delta\varphi}{2}\right)\right| = \left|2 \cdot 1,2 \cdot \cos\left(\frac{5\pi}{2}\right)\right| = 2,4 \cdot 0 = 0\text{ Pa}$$
+                                        <p>La interferencia es totalmente destructiva y la amplitud resultante en $P$ es nula en todo instante.</p>
+                                    </div>
+                                </details>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- BLOQUE: ONDAS ESTACIONARIAS -->
+                    <div>
+                        <h3 class="font-bold text-indigo-800 text-base mb-3 border-b pb-1">Ondas estacionarias</h3>
+                        <ol class="list-decimal pl-5 space-y-4" start="8">
+                            <li>
+                                La ecuación de una onda en una cuerda es: $y(x,t) = 0,2\operatorname{sen}6\pi x \cdot \cos 20\pi t$ (S.I.) a) Explique las características de la onda y calcule su período, longitud de onda y velocidad de propagación. b) Determine la distancia entre dos puntos consecutivos con amplitud cero e indique el nombre y las características de dichos puntos.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Características y parámetros:</strong><br>
+                                        Es una <strong>onda estacionaria</strong> formada por la superposición de dos ondas armónicas idénticas que viajan en sentidos opuestos. Cada punto $x$ vibra con un MAS de amplitud $A'(x) = |0,2\operatorname{sen}(6\pi x)|\text{ m}$, sin transporte neto de energía. Comparando con $2A\operatorname{sen}(kx)\cos(\omega t)$:</p>
+                                        $$k = 6\pi\text{ rad/m} \implies \lambda = \frac{2\pi}{6\pi} = \frac{1}{3} \approx 0,333\text{ m}$$
+                                        $$\omega = 20\pi\text{ rad/s} \implies T = \frac{2\pi}{20\pi} = 0,1\text{ s}$$
+                                        $$v = \frac{\lambda}{T} = \frac{1/3}{0,1} = \frac{10}{3} \approx 3,33\text{ m/s} \quad (\text{velocidad de las ondas componentes})$$
+                                        <p><strong>b) Puntos con amplitud cero:</strong><br>
+                                        Se denominan <strong>nodos</strong> y se caracterizan por permanecer permanentemente en reposo ($y(x,t)=0\ \forall t$). La distancia entre dos nodos consecutivos es:</p>
+                                        $$d_{\text{nodos}} = \frac{\lambda}{2} = \frac{1/3}{2} = \frac{1}{6} \approx 0,167\text{ m}$$
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Se hace vibrar una cuerda de $0,5\text{ m}$ de longitud, sujeta por los dos extremos, observando que presenta 3 nodos. La amplitud de los vientres es de $1\text{ cm}$ y la velocidad de propagación de las ondas por la cuerda es de $100\text{ m s}^{-1}$. a) Escriba la ecuación de la onda, suponiendo que la cuerda se encuentra en el eje $X$ y la deformación de la misma es en el eje $Y$. b) Determine la frecuencia fundamental de vibración.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Ecuación de la onda estacionaria:</strong><br>
+                                        Si la cuerda presenta 3 nodos (dos en los extremos y uno en el centro), está vibrando en el <strong>$2^\circ$ armónico ($n = 2$)</strong>, de modo que $L = 2\frac{\lambda}{2} = \lambda \implies \lambda = 0,5\text{ m}$.</p>
+                                        $$k = \frac{2\pi}{\lambda} = \frac{2\pi}{0,5} = 4\pi\text{ rad/m} \qquad ; \qquad f = \frac{v}{\lambda} = \frac{100}{0,5} = 200\text{ Hz} \implies \omega = 2\pi f = 400\pi\text{ rad/s}$$
+                                        <p>Como $x = 0$ es un nodo y la amplitud de los vientres es $2A = 1\text{ cm} = 0,01\text{ m}$, la ecuación es:</p>
+                                        $$y(x,t) = 0,01\operatorname{sen}(4\pi x)\cos(400\pi t)\text{ m}$$
+                                        <p><strong>b) Frecuencia fundamental ($n = 1$):</strong></p>
+                                        $$f_1 = \frac{v}{2L} = \frac{100}{2 \cdot 0,5} = 100\text{ Hz}$$
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                En una cuerda tensa, sujeta por sus extremos, se tiene una onda de ecuación: $y(x,t) = 0,02\operatorname{sen}(4\pi x)\cos(200\pi t)$ (S.I.) a) Indique el tipo de onda de que se trata. Explique las características de las ondas que dan lugar a la indicada y escriba sus respectivas ecuaciones. b) Calcule razonadamente la longitud mínima de la cuerda que puede contener esa onda. ¿Podría existir esa onda en una cuerda más larga? Razone la respuesta.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Tipo de onda y ondas componentes:</strong><br>
+                                        Es una <strong>onda estacionaria</strong> originada por la superposición de dos ondas armónicas viajeras de igual amplitud ($2A = 0,02 \implies A = 0,01\text{ m}$), igual número de ondas ($k = 4\pi\text{ rad/m}$) y frecuencia angular ($\omega = 200\pi\text{ rad/s}$), propagándose en sentidos opuestos y desfasadas $\pi\text{ rad}$:</p>
+                                        $$y_1(x,t) = 0,01\operatorname{sen}(200\pi t - 4\pi x)\text{ m} \qquad ; \qquad y_2(x,t) = -0,01\operatorname{sen}(200\pi t + 4\pi x)\text{ m}$$
+                                        <p><em>(También equivalente a $y_1 = 0,01\cos(200\pi t - 4\pi x)$ y $y_2 = -0,01\cos(200\pi t + 4\pi x)$ usando $\cos\alpha - \cos\beta = -2\operatorname{sen}\frac{\alpha+\beta}{2}\operatorname{sen}\frac{\alpha-\beta}{2}$).</em></p>
+                                        <p><strong>b) Longitud mínima y cuerdas más largas:</strong><br>
+                                        La longitud de onda es $\lambda = \frac{2\pi}{k} = \frac{2\pi}{4\pi} = 0,5\text{ m}$. Como ambos extremos deben ser nodos ($L = n\frac{\lambda}{2}$), la longitud mínima corresponde al modo fundamental ($n = 1$):</p>
+                                        $$L_{\text{mín}} = \frac{\lambda}{2} = \frac{0,5}{2} = 0,25\text{ m}$$
+                                        <p><strong>Sí podría existir</strong> en una cuerda más larga siempre que su longitud sea un múltiplo entero de $0,25\text{ m}$ ($L = 0,50\text{ m},\ 0,75\text{ m},\ 1,00\text{ m}\dots$), de modo que el otro extremo coincida también con un nodo.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                a) Se hace vibrar una cuerda de guitarra de $0,4\text{ m}$ de longitud, sujeta por los dos extremos. Calcule la frecuencia fundamental de vibración, suponiendo que la velocidad de propagación de la onda en la cuerda es de $352\text{ m s}^{-1}$. b) Explique por qué, si se acorta la longitud de una cuerda en una guitarra, el sonido resulta más agudo.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Frecuencia fundamental ($n = 1$):</strong></p>
+                                        $$f_1 = \frac{v}{2L} = \frac{352}{2 \cdot 0,4} = 440\text{ Hz} \quad (\text{nota La}_4)$$
+                                        <p><strong>b) Efecto de acortar la cuerda:</strong><br>
+                                        Al presionar la cuerda contra un traste sin variar su tensión ni su densidad lineal, la velocidad de propagación $v$ permanece constante. Como $f_1 = \frac{v}{2L}$ es inversamente proporcional a $L$, al disminuir la longitud $L$ <strong>aumenta la frecuencia fundamental $f_1$</strong> y, por tanto, el sonido emitido resulta <strong>más agudo</strong>.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                Por una cuerda tensa se propaga la onda: $y(x,t) = 8 \cdot 10^{-2}\cos(0,5x)\operatorname{sen}(50t)$ (S.I.) a) Indique las características de la onda y calcule la distancia entre el $2^\circ$ y el $5^\circ$ nodo. b) Explique las características de las ondas cuya superposición daría lugar a esa onda, escriba sus ecuaciones y calcule su velocidad de propagación.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Características y distancia entre nodos:</strong><br>
+                                        Es una onda estacionaria con $k = 0,5\text{ rad/m}$ y $\omega = 50\text{ rad/s}$. Su longitud de onda es $\lambda = \frac{2\pi}{0,5} = 4\pi\text{ m}$.<br>
+                                        La distancia entre dos nodos consecutivos es $\lambda/2 = 2\pi\text{ m}$. Entre el $2^\circ$ y el $5^\circ$ nodo hay $5 - 2 = 3$ intervalos internodales:</p>
+                                        $$d_{2 \to 5} = 3 \cdot \frac{\lambda}{2} = 3 \cdot 2\pi = 6\pi \approx 18,85\text{ m}$$
+                                        <p><strong>b) Ondas componentes y velocidad:</strong><br>
+                                        Resulta de la superposición en fase en $x=0$ de dos ondas armónicas de amplitud $A = \frac{8\cdot 10^{-2}}{2} = 0,04\text{ m}$, igual frecuencia y longitud de onda viajando en sentidos opuestos:</p>
+                                        $$y_1(x,t) = 0,04\operatorname{sen}(50t - 0,5x)\text{ m} \qquad ; \qquad y_2(x,t) = 0,04\operatorname{sen}(50t + 0,5x)\text{ m}$$
+                                        <p>La velocidad de propagación de ambas ondas componentes es:</p>
+                                        $$v = \frac{\omega}{k} = \frac{50}{0,5} = 100\text{ m/s}$$
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                La ecuación de una onda es: $y(x,t) = 10\operatorname{sen}[(\pi/2)x]\operatorname{sen}(100\pi t)$ (S.I.) a) Explique de qué tipo de onda se trata y describa sus características. b) Determine la amplitud y la velocidad de propagación de las ondas cuya superposición daría lugar a dicha onda. ¿Qué distancia hay entre tres nodos consecutivos?
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Tipo de onda:</strong><br>
+                                        Es una <strong>onda estacionaria</strong> con nodo en $x = 0$, cuyos puntos oscilan con MAS de frecuencia angular $\omega = 100\pi\text{ rad/s}$ ($f = 50\text{ Hz}$) y amplitud variable $A'(x) = |10\operatorname{sen}(\frac{\pi}{2}x)|\text{ m}$, sin transporte neto de energía.</p>
+                                        <p><strong>b) Amplitud, velocidad y distancia entre tres nodos consecutivos:</strong><br>
+                                        • Amplitud de las ondas viajeras componentes: $2A = 10\text{ m} \implies A = 5\text{ m}$.<br>
+                                        • Número de ondas $k = \frac{\pi}{2}\text{ rad/m} \implies \lambda = \frac{2\pi}{\pi/2} = 4\text{ m}$.<br>
+                                        • Velocidad de propagación: $v = \frac{\omega}{k} = \frac{100\pi}{\pi/2} = 200\text{ m/s}$.<br>
+                                        • Entre <strong>tres nodos consecutivos</strong> hay dos semilongitudes de onda (una longitud de onda completa):</p>
+                                        $$d = 2 \cdot \frac{\lambda}{2} = \lambda = 4\text{ m}$$
+                                    </div>
+                                </details>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- BLOQUE: SONIDO -->
+                    <div>
+                        <h3 class="font-bold text-indigo-800 text-base mb-3 border-b pb-1">Sonido</h3>
+                        <ol class="list-decimal pl-5 space-y-4" start="14">
+                            <li>
+                                Un altavoz emite un sonido como un foco puntual. A una distancia $d$, el sonido se percibe con un nivel de intensidad sonora de $30\text{ dB}$. Determina: a) el factor en el que debe incrementarse la distancia al altavoz para que el sonido se perciba con un nivel de intensidad sonora de $20\text{ dB}$; b) el factor en el que debe incrementarse la potencia del altavoz para que, a una distancia $d$, el sonido se perciba con un nivel de intensidad de $70\text{ dB}$.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p><strong>a) Factor de incremento de la distancia ($d' / d$):</strong><br>
+                                        La diferencia de niveles sonoros es $\beta_1 - \beta_2 = 30 - 20 = 10\text{ dB}$:</p>
+                                        $$\beta_1 - \beta_2 = 10\log\left(\frac{I_1}{I_2}\right) = 10 \implies \log\left(\frac{I_1}{I_2}\right) = 1 \implies \frac{I_1}{I_2} = 10$$
+                                        <p>Para una onda esférica de potencia constante, $I = \frac{P}{4\pi r^2}$ (inversamente proporcional al cuadrado de la distancia):</p>
+                                        $$\frac{I_1}{I_2} = \left(\frac{d'}{d}\right)^2 = 10 \implies \frac{d'}{d} = \sqrt{10} \approx 3,16$$
+                                        <p>La distancia debe incrementarse en un factor $\sqrt{10} \approx 3,16$.</p>
+                                        <p><strong>b) Factor de incremento de la potencia ($P' / P$):</strong><br>
+                                        A la misma distancia $d$, $\beta_3 - \beta_1 = 70 - 30 = 40\text{ dB}$:</p>
+                                        $$10\log\left(\frac{I_3}{I_1}\right) = 40 \implies \frac{I_3}{I_1} = 10^4$$
+                                        <p>Como a distancia constante $I \propto P$, la potencia debe incrementarse en un factor <strong>$10^4 = 10\,000$</strong>.</p>
+                                    </div>
+                                </details>
+                            </li>
+                            <li>
+                                En un campo de fútbol, hay $10\,000$ espectadores que gritan, en un momento de emoción, la palabra «gol». Si emplean $2\text{ s}$ en un grito y la sonoridad a la misma distancia de cada emisor es de $80\text{ dB}$, determina la energía transmitida por el aire a través de $1\text{ m}^2$.
+                                <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                                        <p>Calculamos primero la intensidad física $I_1$ producida por un solo espectador ($\beta_1 = 80\text{ dB}$, $I_0 = 10^{-12}\text{ W/m}^2$):</p>
+                                        $$80 = 10\log\left(\frac{I_1}{10^{-12}}\right) \implies \frac{I_1}{10^{-12}} = 10^8 \implies I_1 = 10^{-4}\text{ W/m}^2$$
+                                        <p>La intensidad total producida por los $N = 10\,000 = 10^4$ espectadores es:</p>
+                                        $$I_{\text{total}} = 10^4 \cdot I_1 = 10^4 \cdot 10^{-4} = 1\text{ W/m}^2$$
+                                        <p>Por definición de intensidad ($I = \frac{E}{S \cdot t}$), la energía transmitida a través de $S = 1\text{ m}^2$ durante $t = 2\text{ s}$ es:</p>
+                                        $$E = I_{\text{total}} \cdot S \cdot t = 1\text{ W/m}^2 \cdot 1\text{ m}^2 \cdot 2\text{ s} = 2\text{ J}$$
+                                    </div>
+                                </details>
+                            </li>
+                        </ol>
+                    </div>
+
+                </div>
+            </section>
+
+
+<!-- ANEXO I: PARA PRACTICAR -->
+<section id="anexo" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+    <h2 class="text-2xl font-bold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-6">Anexo I: Para practicar</h2>
+    
+    <div class="space-y-4 text-sm">
+        <ol class="list-decimal pl-5 space-y-5">
+            <!-- EJERCICIO 1 -->
+            <li>
+                Razone las respuestas a las siguientes cuestiones: a) ¿En qué consiste la refracción de ondas? Enuncie sus leyes. b) ¿Qué características de la onda varían al pasar de un medio a otro?
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>a) Refracción y sus leyes:</strong> La refracción es el fenómeno ondulatorio que se produce cuando una onda pasa de propagarse de un medio a otro de distintas propiedades físicas, experimentando generalmente un cambio en su velocidad y en su dirección de propagación.</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>1ª Ley:</strong> El rayo incidente, la normal a la superficie de separación en el punto de incidencia y el rayo refractado están en el mismo plano.</li>
+                            <li><strong>2ª Ley (Ley de Snell):</strong> La relación entre el seno del ángulo de incidencia ($\hat{i}$) y el seno del ángulo de refracción ($\hat{r}$) es constante e igual al cociente de las velocidades de propagación en ambos medios (o al inverso de sus índices de refracción en ondas luminosas):
+                            $$\frac{\sin \hat{i}}{\sin \hat{r}} = \frac{v_1}{v_2} = \frac{n_2}{n_1}$$</li>
+                        </ul>
+                        <p><strong>b) Características que varían y permanecen constantes:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Permanecen constantes:</strong> La <strong>frecuencia ($f$)</strong> y el <strong>periodo ($T$)</strong>, ya que dependen exclusivamente del foco emisor.</li>
+                            <li><strong>Varían:</strong> La <strong>velocidad de propagación ($v$)</strong> (depende del medio), la <strong>longitud de onda ($\lambda = v / f$)</strong> de forma proporcional a la velocidad, la <strong>dirección de propagación</strong> (salvo si la incidencia es normal, $\hat{i} = 0^\circ$) y la <strong>amplitud ($A$)</strong> (disminuye porque parte de la energía se refleja).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 2 -->
+            <li>
+                ¿Qué diferencias señalaría entre las características de las ondas luminosas y sonoras?
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 text-xs">
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Naturaleza de la onda:</strong> Las ondas sonoras son <strong>mecánicas</strong> (requieren un medio material elástico para propagarse; no viajan en el vacío), mientras que las luminosas son <strong>electromagnéticas</strong> (se propagan tanto en el vacío como en medios materiales transparentes).</li>
+                            <li><strong>Dirección de vibración:</strong> El sonido en fluidos (aire, agua) es una onda <strong>longitudinal</strong> (las partículas vibran en la misma dirección de propagación), mientras que la luz es una onda <strong>transversal</strong> (los campos $\vec{E}$ y $\vec{B}$ oscilan perpendicularmente a la dirección de propagación).</li>
+                            <li><strong>Polarización:</strong> Al ser transversales, las ondas luminosas <strong>pueden polarizarse</strong>; las sonoras longitudinales <strong>no pueden polarizarse</strong>.</li>
+                            <li><strong>Velocidad y efecto del medio:</strong> La luz viaja a una velocidad enormemente mayor ($c = 3 \cdot 10^8\text{ m/s}$ en el vacío) y <em>disminuye</em> su rapidez al entrar en medios más densos ópticamente. El sonido viaja mucho más lento ($\approx 340\text{ m/s}$ en el aire a $20^\circ\text{C}$) y <em>aumenta</em> su velocidad en medios más rígidos y densos (líquidos y sólidos).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 3 -->
+            <li>
+                Comente la siguiente afirmación: <em>"las ondas estacionarias no son ondas propiamente dichas"</em> y razone si una onda estacionaria transporta energía.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>1. ¿Por qué no se consideran ondas propiamente dichas?</strong> Una onda viajera es una perturbación que avanza desplazándose por el espacio con una velocidad de fase definida, haciendo que todos los puntos del medio vibren con la misma amplitud en distintos instantes. En cambio, una onda estacionaria es el resultado de la <strong>interferencia de dos ondas viajeras idénticas que se propagan en sentidos opuestos</strong>: el perfil de la onda no avanza (los nodos permanecen fijos y los vientres oscilan en su sitio) y cada punto vibra con una amplitud propia dependiente de su posición $x$.</p>
+                        <p><strong>2. Transporte de energía:</strong> Una onda estacionaria <strong>no transporta energía neta</strong> a lo largo del medio. Al estar formada por dos ondas idénticas viajando en sentidos contrarios, el flujo de energía que transporta una en un sentido se compensa exactamente con el de la otra en sentido opuesto. La energía queda confinada entre los nodos, transformándose continuamente entre cinética y potencial elástica dentro de cada huso.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 4 -->
+            <li>
+                Defina qué es una onda estacionaria e indique cómo se produce y cuáles son sus características. Haga un esquema de una onda estacionaria y coméntelo.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>Definición y formación:</strong> Una onda estacionaria es un estado de vibración estacionario de un medio limitado que se produce por la <strong>superposición (interferencia) de dos ondas armónicas de igual amplitud, frecuencia y longitud de onda que se propagan en la misma dirección pero en sentidos opuestos</strong> (habitualmente una onda incidente y su reflejada en un extremo fijo o libre).</p>
+                        <p><strong>Características principales:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Su ecuación es $y(x,t) = 2A \sin(kx)\cos(\omega t)$ (o permutando seno y coseno según el origen).</li>
+                            <li>No hay propagación neta de la perturbación ni transporte neto de energía.</li>
+                            <li>Cada punto realiza un M.A.S. de igual frecuencia $\omega$, pero con amplitud variable $A(x) = |2A\sin(kx)|$.</li>
+                            <li>Existen puntos inmóviles llamados <strong>nodos</strong> ($A(x)=0$, separados $\lambda/2$) y puntos de máxima oscilación llamados <strong>vientres o antinodos</strong> ($A(x)=2A$, también separados $\lambda/2$).</li>
+                            <li>Todos los puntos comprendidos entre dos nodos consecutivos (un huso) vibran en fase, y en oposición de fase respecto a los del huso adyacente.</li>
+                        </ul>
+                        <div class="bg-white p-3 rounded border border-slate-200 text-center">
+                            <svg viewBox="0 0 420 120" class="w-full max-w-md mx-auto">
+                                <line x1="20" y1="60" x2="400" y2="60" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+                                <path d="M 30 60 Q 75 5, 120 60 T 210 60 T 300 60 T 390 60" fill="none" stroke="#0284c7" stroke-width="2"/>
+                                <path d="M 30 60 Q 75 115, 120 60 T 210 60 T 300 60 T 390 60" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                <!-- Nodos -->
+                                <circle cx="30" cy="60" r="4" fill="#ef4444"/><circle cx="120" cy="60" r="4" fill="#ef4444"/>
+                                <circle cx="210" cy="60" r="4" fill="#ef4444"/><circle cx="300" cy="60" r="4" fill="#ef4444"/>
+                                <circle cx="390" cy="60" r="4" fill="#ef4444"/>
+                                <text x="120" y="75" font-size="9" text-anchor="middle" fill="#dc2626" font-weight="bold">Nodo</text>
+                                <text x="210" y="75" font-size="9" text-anchor="middle" fill="#dc2626" font-weight="bold">Nodo</text>
+                                <!-- Vientres -->
+                                <line x1="75" y1="32" x2="75" y2="88" stroke="#10b981" stroke-width="1.5"/>
+                                <text x="75" y="22" font-size="9" text-anchor="middle" fill="#059669" font-weight="bold">Vientre (2A)</text>
+                                <!-- Distancia lambda/2 -->
+                                <line x1="120" y1="98" x2="210" y2="98" stroke="#475569" stroke-width="1"/>
+                                <text x="165" y="110" font-size="9" text-anchor="middle" fill="#334155">d = λ/2</text>
+                            </svg>
+                            <p class="text-[11px] text-slate-500 mt-1">Esquema de una onda estacionaria con 4 husos: los puntos rojos son nodos (amplitud nula) y las zonas de máxima apertura son vientres (amplitud $2A$).</p>
+                        </div>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 5 -->
+            <li>
+                Explique por qué, cuando en una guitarra se acorta la longitud de una cuerda, el sonido resulta más agudo.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p>En una cuerda tensa fija por ambos extremos de longitud $L$, la frecuencia del modo fundamental ($n=1$, en el que $L = \lambda/2 \implies \lambda = 2L$) viene dada por:</p>
+                        <p>$$f_1 = \frac{v}{\lambda_1} = \frac{v}{2L}$$</p>
+                        <p>Al pisar un traste de la guitarra se <strong>acorta la longitud vibrante $L$</strong> de la cuerda sin variar su tensión ni su densidad lineal (por lo que la velocidad de propagación transversal $v = \sqrt{T/\mu}$ permanece constante). Al disminuir $L$, disminuye la longitud de onda $\lambda_1 = 2L$ y, por tanto, <strong>aumenta la frecuencia $f_1$</strong> del sonido emitido, percibiéndose más agudo.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 6 -->
+            <li>
+                En una cuerda tensa de $16\text{ m}$ de longitud con sus extremos fijos se ha generado una onda de ecuación:
+                $$y(x,t) = 0,02 \sin(\pi x)\cos(8\pi t)\quad (\text{S.I.})$$
+                a) Explique de qué tipo de onda se trata y cómo podría producirse. Calcule su longitud de onda y su frecuencia. b) Calcule la velocidad en función del tiempo de los puntos de la cuerda que se encuentran a $4\text{ m}$ y $4,5\text{ m}$, respectivamente, de uno de los extremos y comente los resultados.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>a) Tipo de onda, formación, $\lambda$ y $f$:</strong> Se trata de una <strong>onda estacionaria</strong> (las variables $x$ y $t$ aparecen separadas en factores trigonométricos independientes). Se produce por la interferencia de dos ondas viajeras armónicas idénticas (de amplitud $A = 0,01\text{ m}$, $\lambda = 2\text{ m}$ y $f = 4\text{ Hz}$) que se propagan en sentidos opuestos a lo largo de la cuerda, por ejemplo al reflejarse en los extremos fijos.</p>
+                        <p>Comparando con $y(x,t) = 2A \sin(kx)\cos(\omega t)$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>$k = \pi\text{ rad/m} \implies \lambda = \frac{2\pi}{k} = \frac{2\pi}{\pi} = 2\text{ m}$</li>
+                            <li>$\omega = 8\pi\text{ rad/s} \implies f = \frac{\omega}{2\pi} = \frac{8\pi}{2\pi} = 4\text{ Hz}$</li>
+                        </ul>
+                        <p><strong>b) Velocidad de vibración $v_y(x,t) = \frac{\partial y}{\partial t}$:</strong></p>
+                        <p>$$v_y(x,t) = \frac{\partial}{\partial t}\left[0,02\sin(\pi x)\cos(8\pi t)\right] = -0,02 \cdot 8\pi \sin(\pi x)\sin(8\pi t) = -0,16\pi \sin(\pi x)\sin(8\pi t)\text{ m/s}$$</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Para $x = 4\text{ m}$:</strong> $v_y(4,t) = -0,16\pi \sin(4\pi)\sin(8\pi t) = 0\text{ m/s}$. Este punto permanece siempre en reposo porque corresponde a un <strong>nodo</strong> ($x = 4 \cdot \frac{\lambda}{2}$).</li>
+                            <li><strong>Para $x = 4,5\text{ m}$:</strong> $v_y(4,5,t) = -0,16\pi \sin(4,5\pi)\sin(8\pi t) = -0,16\pi \sin(8\pi t)\text{ m/s}$ (ya que $\sin(4,5\pi) = \sin(\pi/2) = 1$). Este punto corresponde a un <strong>vientre</strong> y oscila con la máxima velocidad posible ($v_{\text{máx}} = 0,16\pi \approx 0,503\text{ m/s}$).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 7 -->
+            <li>
+                ¿Qué es una onda estacionaria? Escriba su ecuación. Comente sus características y cómo se produce.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>Definición y producción:</strong> Es la perturbación resultante de la interferencia de dos ondas armónicas de igual amplitud, frecuencia y longitud de onda que se propagan en la misma dirección y sentidos contrarios (por ejemplo, al reflejarse una onda continua en los extremos de una cuerda tensa).</p>
+                        <p><strong>Ecuación:</strong> Sumando $y_1 = A\sin(\omega t - kx)$ e $y_2 = A\sin(\omega t + kx)$ se obtiene:
+                        $$y(x,t) = 2A \cos(kx)\sin(\omega t) \quad \text{(o bien } y(x,t) = 2A\sin(kx)\cos(\omega t)\text{)}$$</p>
+                        <p><strong>Características:</strong> No transporta energía neta; cada punto vibra con M.A.S. de igual frecuencia $\omega$ pero amplitud $A(x)$ dependiente de su posición; presenta <strong>nodos</strong> ($A(x)=0$) y <strong>vientres</strong> ($A(x)=2A$) alternados cada $\lambda/4$, estando nodos consecutivos separados una distancia $\lambda/2$.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 8 -->
+            <li>
+                ¿Cuáles son las longitudes de onda posibles de las ondas estacionarias producidas en una cuerda tensa, de longitud $L$, sujeta por ambos extremos? Razone la respuesta.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p>Al estar sujeta por ambos extremos ($x = 0$ y $x = L$), ambos deben ser necesariamente <strong>nodos</strong> ($y(0,t) = 0$ e $y(L,t) = 0$ en todo instante).</p>
+                        <p>Partiendo de $y(x,t) = 2A\sin(kx)\cos(\omega t)$, ya se cumple $y(0,t) = 0$. Imponiendo la condición en el otro extremo:</p>
+                        <p>$$\sin(kL) = 0 \implies kL = n\pi \quad (n = 1, 2, 3, \dots)$$</p>
+                        <p>Sustituyendo $k = \frac{2\pi}{\lambda}$:</p>
+                        <p>$$\frac{2\pi}{\lambda}L = n\pi \implies \boxed{\lambda_n = \frac{2L}{n}} \quad (n = 1, 2, 3, \dots)$$</p>
+                        <p>Físicamente, esto significa que en la longitud $L$ de la cuerda debe caber un número entero de semilongitudes de onda ($L = n\frac{\lambda}{2}$).</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 9 -->
+            <li>
+                Explique los fenómenos de reflexión y refracción de una onda en la superficie que separa dos medios.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p>Cuando una onda alcanza la superficie de separación entre dos medios de distintas propiedades, la energía incidente se reparte en dos fenómenos simultáneos:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Reflexión:</strong> Parte de la onda rebota y vuelve al primer medio. La onda reflejada conserva la frecuencia, la longitud de onda y la rapidez de propagación, cumpliendo que el rayo incidente, la normal y el reflejado están en el mismo plano y que el ángulo de incidencia es igual al de reflexión ($\hat{i} = \hat{r}'$).</li>
+                            <li><strong>Refracción:</strong> Otra parte de la onda penetra y se transmite al segundo medio. Conserva su frecuencia $f$, pero cambia su velocidad de propagación $v$, su longitud de onda $\lambda$ y su dirección según la ley de Snell ($\frac{\sin\hat{i}}{\sin\hat{r}} = \frac{v_1}{v_2}$).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 10 -->
+            <li>
+                a) Razone qué características deben tener dos ondas, que se propagan por una cuerda tensa con sus dos extremos fijos, para que su superposición origine una onda estacionaria. b) Explique qué valores de la longitud de onda pueden darse si la longitud de la cuerda es $L$.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>a) Requisitos de las dos ondas:</strong> Deben ser dos ondas armónicas de <strong>igual amplitud ($A$)</strong>, <strong>igual frecuencia ($f$ o $\omega$)</strong> e <strong>igual longitud de onda ($\lambda$ o $k$)</strong>, que se propaguen en la <strong>misma dirección</strong> pero en <strong>sentidos opuestos</strong> ($y_1(x,t) = A\sin(\omega t - kx)$ e $y_2(x,t) = A\sin(\omega t + kx)$).</p>
+                        <p><strong>b) Valores permitidos de $\lambda$:</strong> Al ser los extremos $x = 0$ y $x = L$ puntos fijos (nodos), la longitud $L$ debe ser un múltiplo entero de la distancia entre dos nodos consecutivos ($\lambda/2$):
+                        $$L = n\frac{\lambda}{2} \implies \lambda_n = \frac{2L}{n} \quad \text{con } n = 1, 2, 3, \dots$$
+                        Así, los valores posibles son $\lambda_1 = 2L$ (armónico fundamental), $\lambda_2 = L$ (segundo armónico), $\lambda_3 = \frac{2L}{3}$ (tercer armónico), etc.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 11 -->
+            <li>
+                Escriba la ecuación de una onda estacionaria en una cuerda con sus dos extremos fijos, y explique el significado físico de cada uno de los parámetros que aparecen en ella.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p>Para una cuerda con un extremo fijo en $x = 0$ (donde $y(0,t)=0$), la ecuación es:</p>
+                        <p>$$y(x,t) = 2A \sin(kx)\cos(\omega t)$$</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>$y(x,t)$:</strong> Elongación transversal del punto situado en la abscisa $x$ en el instante $t$ (en $\text{m}$).</li>
+                            <li><strong>$A$:</strong> Amplitud de cada una de las dos ondas viajeras componentes; <strong>$2A$</strong> es la amplitud máxima en los vientres (en $\text{m}$).</li>
+                            <li><strong>$k = \frac{2\pi}{\lambda}$:</strong> Número de onda angular; determina la periodicidad espacial y la posición de nodos y vientres (en $\text{rad/m}$).</li>
+                            <li><strong>$\omega = 2\pi f = \frac{2\pi}{T}$:</strong> Frecuencia angular o pulsación con la que oscila armónicamente cada punto de la cuerda (en $\text{rad/s}$).</li>
+                            <li><strong>$A(x) = |2A\sin(kx)|$:</strong> Amplitud resultante de vibración propia de cada punto $x$ de la cuerda.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 12 -->
+            <li>
+                Explique los fenómenos de reflexión y refracción de una onda en la superficie de separación entre dos medios.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1 text-xs">
+                        <p><em>(Cuestión equivalente a la nº 9)</em>: Al incidir un frente de ondas sobre la interfaz entre dos medios distintos, la perturbación se divide:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>En la <strong>reflexión</strong>, la onda regresa al primer medio manteniendo constantes $v$, $f$ y $\lambda$, y formando el rayo reflejado con la normal un ángulo igual al de incidencia ($\hat{i} = \hat{r}'$).</li>
+                            <li>En la <strong>refracción</strong>, la onda atraviesa la superficie y se propaga por el segundo medio con la misma frecuencia $f$, pero modificando su velocidad $v_2$, su longitud de onda $\lambda_2$ y su ángulo de propagación según $\frac{\sin\hat{i}}{\sin\hat{r}} = \frac{v_1}{v_2}$.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 13 -->
+            <li>
+                En una cuerda tensa de longitud $L$ sujeta por los extremos se producen ondas estacionarias. ¿En qué lugares de la cuerda se encuentran los puntos de amplitud máxima? ¿Y los de amplitud nula? Razone la respuesta.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p>Considerando la ecuación con origen en un extremo fijo ($x=0$): $y(x,t) = 2A\sin(kx)\cos(\omega t)$, la amplitud en cada posición $x$ es $A(x) = |2A\sin(kx)|$.</p>
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Puntos de amplitud nula (Nodos):</strong> Se producen cuando $\sin(kx) = 0 \implies kx = n\pi$ ($n = 0, 1, 2, \dots$). Sustituyendo $k = \frac{2\pi}{\lambda}$:
+                            $$x_{\text{nodo}} = n\frac{\lambda}{2} \quad (n = 0, 1, 2, \dots)$$
+                            Se ubican en los extremos ($x=0$ y $x=L$) y en múltiplos enteros de $\lambda/2$.</li>
+                            <li><strong>Puntos de amplitud máxima (Vientres):</strong> Se producen cuando $|\sin(kx)| = 1 \implies kx = (2n + 1)\frac{\pi}{2}$ ($n = 0, 1, 2, \dots$). Sustituyendo $k = \frac{2\pi}{\lambda}$:
+                            $$x_{\text{vientre}} = (2n + 1)\frac{\lambda}{4} \quad (n = 0, 1, 2, \dots)$$
+                            Es decir, en $x = \frac{\lambda}{4}, \frac{3\lambda}{4}, \frac{5\lambda}{4}, \dots$, justo en los puntos medios entre cada pareja de nodos consecutivos.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 14 -->
+            <li>
+                Al arrojar una piedra a un estanque con agua y al pulsar la cuerda de una guitarra se producen fenómenos ondulatorios. Razone qué tipo de onda se ha producido en cada caso y comente las diferencias entre ambas.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>1. Piedra en un estanque:</strong> Se produce una <strong>onda mecánica viajera (progresiva), bidimensional (superficial) y circular</strong>. Los frentes de onda se expanden radialmente por la superficie del agua transportando energía desde el punto de impacto hacia el exterior, disminuyendo su amplitud con la distancia (amortiguamiento geométrico y viscoso).</p>
+                        <p><strong>2. Cuerda de guitarra pulsada:</strong> Se genera una <strong>onda mecánica estacionaria, unidimensional y transversal</strong> en la cuerda (la cual a su vez transmite al aire una onda sonora viajera, tridimensional y longitudinal). La perturbación queda confinada entre los dos extremos fijos de la cuerda, sin transporte neto de energía a lo largo de ella, formando nodos y vientres.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 15 -->
+            <li>
+                Razone qué magnitudes de una onda cambian cuando pasa de un medio a otro.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 text-xs">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Frecuencia ($f$) y Periodo ($T$):</strong> <strong>No cambian</strong>, porque están fijados por el foco que origina la vibración y la continuidad de la onda en la frontera exige que el número de oscilaciones por segundo sea idéntico a ambos lados.</li>
+                            <li><strong>Velocidad de propagación ($v$):</strong> <strong>Cambia</strong>, ya que depende exclusivamente de las propiedades físicas del nuevo medio (elasticidad y densidad en ondas mecánicas; permitividad y permeabilidad en electromagnéticas).</li>
+                            <li><strong>Longitud de onda ($\lambda$):</strong> <strong>Cambia</strong> proporcionalmente a la velocidad, puesto que $\lambda = v / f$ y $f$ es constante.</li>
+                            <li><strong>Dirección de propagación:</strong> <strong>Cambia</strong> si la incidencia es oblicua ($\hat{i} \neq 0^\circ$), acercándose o alejándose de la normal según la ley de Snell.</li>
+                            <li><strong>Amplitud ($A$):</strong> <strong>Disminuye</strong> respecto a la onda incidente porque parte de la energía se refleja en la superficie de separación.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 16 -->
+            <li>
+                En una cuerda se ha generado una onda estacionaria. Explique por qué no se propaga energía a través de la cuerda. Explique la diferencia entre una onda estacionaria y una viajera.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>1. Ausencia de propagación de energía:</strong> Al ser la superposición de dos ondas idénticas que viajan en sentidos opuestos, la energía que transporta la onda incidente hacia un extremo es exactamente igual y opuesta a la que devuelve la onda reflejada en sentido contrario. Además, en los <strong>nodos</strong> el desplazamiento es siempre nulo ($y = 0$), por lo que no se realiza trabajo mecánico a través de ellos y la energía no puede cruzar de un huso a otro.</p>
+                        <p><strong>2. Diferencias entre onda viajera y estacionaria:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><em>Transporte de energía:</em> La viajera transporta energía y cantidad de movimiento; la estacionaria no tiene transporte neto de energía.</li>
+                            <li><em>Amplitud:</em> En una onda viajera armónica sin amortiguamiento todos los puntos vibran con la misma amplitud $A$; en la estacionaria la amplitud depende de la posición ($A(x) = |2A\sin(kx)|$), existiendo nodos y vientres.</li>
+                            <li><em>Desfase:</em> En la viajera la fase varía continuamente con la distancia ($\omega t - kx$); en la estacionaria todos los puntos de un mismo huso vibran en fase y en oposición de fase con los del huso contiguo.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 17 -->
+            <li>
+                ¿Qué diferencias señalaría entre las características de las ondas luminosas y sonoras?
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 text-xs">
+                        <p><em>(Cuestión equivalente a la nº 2)</em>: Las principales diferencias son:</p>
+                        <ul class="list-disc pl-5 space-y-1 mt-1">
+                            <li><strong>Medio de propagación:</strong> La luz es una onda electromagnética (se propaga en el vacío); el sonido es una onda mecánica (necesita un medio material).</li>
+                            <li><strong>Carácter transversal/longitudinal:</strong> La luz es transversal (admite polarización); el sonido en gases y líquidos es longitudinal (no admite polarización).</li>
+                            <li><strong>Rapidez de propagación:</strong> La luz es muchísimo más rápida ($c \approx 3\cdot 10^8\text{ m/s}$ en el vacío, frenándose en medios materiales) que el sonido ($\approx 340\text{ m/s}$ en el aire, acelerándose en líquidos y sólidos).</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 18 -->
+            <li>
+                ¿Son iguales la frecuencia, velocidad de propagación y longitud de onda de la luz incidente que las de la luz reflejada y transmitida? Razone la respuesta.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>Luz reflejada:</strong> Como se propaga por el <strong>mismo medio</strong> que la luz incidente y proviene del mismo foco, conserva los tres parámetros: <strong>igual frecuencia ($f_r = f_i$)</strong>, <strong>igual velocidad de propagación ($v_r = v_i$)</strong> e <strong>igual longitud de onda ($\lambda_r = \lambda_i$)</strong>.</li>
+                            <li><strong>Luz transmitida (refractada):</strong> Al pasar a un <strong>medio distinto</strong> (con diferente índice de refracción $n_2 \neq n_1$), mantiene la <strong>misma frecuencia ($f_t = f_i$)</strong>, pero cambian tanto su <strong>velocidad de propagación ($v_t = c/n_2 \neq v_i$)</strong> como su <strong>longitud de onda ($\lambda_t = v_t / f_i = \lambda_0 / n_2 \neq \lambda_i$)</strong>.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 19 -->
+            <li>
+                ¿Qué es una onda polarizada? Comente la siguiente frase: <em>"las ondas sonoras no se pueden polarizar"</em>.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p><strong>Definición de onda polarizada:</strong> Una onda transversal está polarizada (linealmente) cuando la perturbación vibra exclusivamente en una única dirección fija (un plano determinado) de entre todas las posibles direcciones perpendiculares a la dirección de propagación.</p>
+                        <p><strong>Comentario sobre las ondas sonoras:</strong> La afirmación es <strong>verdadera</strong> (en fluidos como el aire o el agua). Solo pueden polarizarse las ondas transversales, donde existen infinitas direcciones de oscilación perpendiculares al avance. Como las ondas sonoras en fluidos son <strong>ondas longitudinales</strong>, las partículas del medio vibran en la misma dirección en la que se propaga la onda, por lo que no existe ningún plano transversal que seleccionar ni filtrar.</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 20 -->
+            <li>
+                Razone el tipo de movimiento de los puntos de una cuerda tensa en la que se ha generado una onda estacionaria.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-1.5 text-xs">
+                        <p>En una onda estacionaria de ecuación $y(x,t) = 2A\sin(kx)\cos(\omega t)$, si fijamos una posición concreta $x = x_0$, el factor $A_0 = 2A\sin(kx_0)$ es una constante, quedando la ecuación temporal de ese punto como:</p>
+                        <p>$$y(t) = A_0 \cos(\omega t)$$</p>
+                        <p>Por tanto, cada punto de la cuerda realiza un <strong>Movimiento Armónico Simple (M.A.S.)</strong> transversal en torno a su posición de equilibrio, con las siguientes particularidades:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Todos los puntos oscilan con la <strong>misma frecuencia angular $\omega$</strong> (y mismo periodo $T$).</li>
+                            <li>La <strong>amplitud de oscilación $|A_0|$ varía según la posición $x$</strong>: es nula en los nodos (permanecen en reposo) y máxima ($2A$) en los vientres.</li>
+                            <li>Los puntos situados dentro de un mismo huso vibran en fase entre sí, y en oposición de fase ($\Delta\varphi = \pi\text{ rad}$) respecto a los del huso adyacente.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 21 -->
+            <li>
+                La ecuación de una onda es:
+                $$y(x,t) = 0,16 \cos(0,8x)\cos(100t)\quad (\text{S.I.})$$
+                a) Con la ayuda de un dibujo, explique las características de dicha onda. b) Determine la amplitud, longitud de onda, frecuencia y velocidad de propagación de las ondas cuya superposición podría generar dicha onda.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>a) Características y esquema:</strong> Se trata de una <strong>onda estacionaria</strong> unidimensional, pues los términos espacial y temporal están factorizados. No hay transporte neto de energía y cada punto realiza un M.A.S. de amplitud $A(x) = |0,16\cos(0,8x)|\text{ m}$. En el origen $x = 0$ existe un <strong>vientre</strong> (ya que $\cos(0) = 1$, amplitud máxima $0,16\text{ m}$), mientras que el primer <strong>nodo</strong> aparece cuando $0,8x = \frac{\pi}{2} \implies x = \frac{\pi}{1,6} \approx 1,96\text{ m}$.</p>
+                        <div class="bg-white p-2.5 rounded border border-slate-200 text-center">
+                            <svg viewBox="0 0 380 100" class="w-full max-w-sm mx-auto">
+                                <line x1="30" y1="50" x2="350" y2="50" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
+                                <line x1="30" y1="10" x2="30" y2="90" stroke="#475569" stroke-width="1.5"/>
+                                <path d="M 30 15 Q 70 15, 110 50 T 190 85 T 270 50 T 350 15" fill="none" stroke="#0284c7" stroke-width="2"/>
+                                <path d="M 30 85 Q 70 85, 110 50 T 190 15 T 270 50 T 350 85" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,3"/>
+                                <circle cx="110" cy="50" r="3.5" fill="#ef4444"/><circle cx="270" cy="50" r="3.5" fill="#ef4444"/>
+                                <text x="34" y="14" font-size="8" fill="#0369a1" font-weight="bold">x=0 (Vientre: +0,16 m)</text>
+                                <text x="110" y="64" font-size="8" text-anchor="middle" fill="#dc2626">Nodo (1,96 m)</text>
+                                <text x="190" y="12" font-size="8" text-anchor="middle" fill="#0369a1">Vientre (3,93 m)</text>
+                            </svg>
+                        </div>
+                        <p><strong>b) Parámetros de las ondas viajeras componentes:</strong> Comparando con $y(x,t) = 2A\cos(kx)\cos(\omega t)$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Amplitud ($A$):</strong> $2A = 0,16\text{ m} \implies A = 0,08\text{ m}$</li>
+                            <li><strong>Longitud de onda ($\lambda$):</strong> $k = 0,8\text{ rad/m} \implies \lambda = \frac{2\pi}{k} = \frac{2\pi}{0,8} = 2,5\pi \approx 7,85\text{ m}$</li>
+                            <li><strong>Frecuencia ($f$):</strong> $\omega = 100\text{ rad/s} \implies f = \frac{\omega}{2\pi} = \frac{100}{2\pi} = \frac{50}{\pi} \approx 15,92\text{ Hz}$</li>
+                            <li><strong>Velocidad de propagación ($v$):</strong> $v = \frac{\omega}{k} = \frac{100}{0,8} = 125\text{ m/s}$</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 22 -->
+            <li>
+                La ecuación de una onda en una cuerda es:
+                $$y(x,t) = 0,1 \sin\left(\frac{\pi}{3}x\right)\cos(2\pi t)\quad (\text{S.I.})$$
+                a) Explique las características de la onda y calcule su periodo, longitud de onda y velocidad de propagación. b) Explique qué tipo de movimiento realizan las partículas de la cuerda y determine la velocidad de una partícula situada en el punto $x = 1,5\text{ m}$, en el instante $t = 0,25\text{ s}$.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>a) Características, $T$, $\lambda$ y $v$:</strong> Es una <strong>onda estacionaria</strong> formada por la interferencia de dos ondas armónicas idénticas (de amplitud $A = 0,05\text{ m}$) propagándose en sentidos opuestos. Presenta un nodo en $x = 0$, no avanza y no transporta energía neta.</p>
+                        <p>Identificando parámetros con $y(x,t) = 2A\sin(kx)\cos(\omega t)$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Periodo ($T$):</strong> $\omega = 2\pi\text{ rad/s} \implies T = \frac{2\pi}{\omega} = \frac{2\pi}{2\pi} = 1\text{ s}$</li>
+                            <li><strong>Longitud de onda ($\lambda$):</strong> $k = \frac{\pi}{3}\text{ rad/m} \implies \lambda = \frac{2\pi}{k} = \frac{2\pi}{\pi/3} = 6\text{ m}$</li>
+                            <li><strong>Velocidad de propagación ($v$):</strong> $v = \frac{\lambda}{T} = \frac{6}{1} = 6\text{ m/s}$</li>
+                        </ul>
+                        <p><strong>b) Movimiento de las partículas y velocidad en $x = 1,5\text{ m}$, $t = 0,25\text{ s}$:</strong></p>
+                        <p>Cada partícula de la cuerda realiza un <strong>Movimiento Armónico Simple (M.A.S.)</strong> transversal de frecuencia $f = 1\text{ Hz}$ y amplitud dependiente de la posición $A(x) = \left|0,1\sin\left(\frac{\pi}{3}x\right)\right|\text{ m}$.</p>
+                        <p>Derivando $y(x,t)$ respecto al tiempo obtenemos la velocidad transversal de vibración:</p>
+                        <p>$$v_y(x,t) = \frac{\partial y}{\partial t} = -0,1 \cdot 2\pi \sin\left(\frac{\pi}{3}x\right)\sin(2\pi t) = -0,2\pi \sin\left(\frac{\pi}{3}x\right)\sin(2\pi t)\text{ m/s}$$</p>
+                        <p>Evaluando en $x = 1,5\text{ m}$ y $t = 0,25\text{ s}$:</p>
+                        <p>$$v_y(1,5;\ 0,25) = -0,2\pi \sin\left(\frac{\pi}{3}\cdot 1,5\right)\sin(2\pi \cdot 0,25) = -0,2\pi \sin\left(\frac{\pi}{2}\right)\sin\left(\frac{\pi}{2}\right) = -0,2\pi \cdot 1 \cdot 1 \approx -0,628\text{ m/s}$$</p>
+                    </div>
+                </details>
+            </li>
+
+            <!-- EJERCICIO 23 -->
+            <li>
+                Una cuerda vibra de acuerdo con la ecuación:
+                $$y(x,t) = 5 \cos\left(\frac{\pi}{3}x\right)\sin(40t)\quad (\text{S.I.})$$
+                a) Indique qué tipo de onda es y cuáles son su amplitud y frecuencia. ¿Cuál es la velocidad de propagación de las ondas que por superposición dan lugar a la anterior? b) Calcule la distancia entre dos nodos consecutivos y la velocidad de un punto de la cuerda situado en $x = 1,5\text{ m}$, en el instante $t = 2\text{ s}$.
+                <details class="siempre-visible mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+                    <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                    <div class="mt-2 text-slate-700 space-y-2 text-xs">
+                        <p><strong>a) Tipo de onda, amplitud, frecuencia y velocidad de propagación:</strong></p>
+                        <p>Es una <strong>onda estacionaria</strong> unidimensional (con un vientre en $x = 0$). Comparando con $y(x,t) = 2A\cos(kx)\sin(\omega t)$:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Amplitud:</strong> La amplitud máxima de la onda estacionaria (en los vientres) es $A_{\text{máx}} = 2A = 5\text{ m}$, mientras que la amplitud de cada una de las ondas viajeras componentes es $A = 2,5\text{ m}$.</li>
+                            <li><strong>Frecuencia ($f$):</strong> $\omega = 40\text{ rad/s} \implies f = \frac{\omega}{2\pi} = \frac{40}{2\pi} = \frac{20}{\pi} \approx 6,37\text{ Hz}$</li>
+                            <li><strong>Velocidad de propagación ($v$):</strong> Como $k = \frac{\pi}{3}\text{ rad/m}$, tenemos:
+                            $$v = \frac{\omega}{k} = \frac{40}{\pi/3} = \frac{120}{\pi} \approx 38,20\text{ m/s}$$</li>
+                        </ul>
+                        <p><strong>b) Distancia entre dos nodos consecutivos y velocidad en $x = 1,5\text{ m}$, $t = 2\text{ s}$:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Distancia entre nodos consecutivos:</strong> Primero hallamos la longitud de onda $\lambda = \frac{2\pi}{k} = \frac{2\pi}{\pi/3} = 6\text{ m}$. La distancia entre dos nodos consecutivos es:
+                            $$d_{\text{nodos}} = \frac{\lambda}{2} = \frac{6}{2} = 3\text{ m}$$</li>
+                            <li><strong>Velocidad de vibración $v_y(1,5;\ 2)$:</strong> Derivando respecto al tiempo:
+                            $$v_y(x,t) = \frac{\partial y}{\partial t} = 5 \cdot 40 \cos\left(\frac{\pi}{3}x\right)\cos(40t) = 200 \cos\left(\frac{\pi}{3}x\right)\cos(40t)\text{ m/s}$$
+                            Sustituyendo $x = 1,5\text{ m}$ y $t = 2\text{ s}$:
+                            $$v_y(1,5;\ 2) = 200 \cos\left(\frac{\pi}{3}\cdot 1,5\right)\cos(40 \cdot 2) = 200 \cos\left(\frac{\pi}{2}\right)\cos(80) = 200 \cdot 0 \cdot \cos(80) = 0\text{ m/s}$$
+                            <em>Nota:</em> La velocidad es nula en todo instante porque $x = 1,5\text{ m}$ corresponde a un <strong>nodo</strong> de la onda estacionaria.</li>
+                        </ul>
+                    </div>
+                </details>
+            </li>
+        </ol>
+    </div>
+</section>
+
+
+
+</main>
+</body>
+
+
+
+<script>
+
+// ocultacion de soluciones
+	document.getElementById('hidden_button').addEventListener('click', function (e) {
+		if (e.detail === 1) {
+		    // Selecciona todos los <details> dentro de <li> EXCEPTO los que tienen .siempre-visible
+		    const soluciones = document.querySelectorAll('li > details:not(.siempre-visible)');
+
+		    soluciones.forEach(sol => {
+		        sol.classList.toggle('hidden');
+		    });
+		}
+	});
+
+
+    (() => {
+        // ==========================================
+        // SIMULACIÓN 1: REFLEXIÓN, REFRACCIÓN Y ÁNGULO LÍMITE
+        // ==========================================
+        const cW1 = document.getElementById('snellCanvas');
+        if (cW1) {
+            const ctx = cW1.getContext('2d');
+            const sAngle = document.getElementById('simW1Angle');
+            const sN1 = document.getElementById('simW1N1');
+            const sN2 = document.getElementById('simW1N2');
+            const vAngle = document.getElementById('simW1AngleVal');
+            const vN1 = document.getElementById('simW1N1Val');
+            const vN2 = document.getElementById('simW1N2Val');
+
+            let phase = 0;
+
+            function drawArrow(x1, y1, x2, y2, color) {
+                const ang = Math.atan2(y2 - y1, x2 - x1);
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+
+                const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+                ctx.beginPath();
+                ctx.moveTo(mx + 7 * Math.cos(ang), my + 7 * Math.sin(ang));
+                ctx.lineTo(mx - 7 * Math.cos(ang - Math.PI / 6), my - 7 * Math.sin(ang - Math.PI / 6));
+                ctx.lineTo(mx - 7 * Math.cos(ang + Math.PI / 6), my - 7 * Math.sin(ang + Math.PI / 6));
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawWaveFronts(cx, cy, rayAngle, len, lambda, color) {
+                // rayAngle: dirección de propagación del rayo
+                const ux = Math.cos(rayAngle), uy = Math.sin(rayAngle);
+                const px = -uy, py = ux; // vector perpendicular (frente de onda)
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.4;
+                const offset = (phase / lambda) % 1;
+                for (let d = offset * lambda; d < len; d += lambda) {
+                    const fx = cx + ux * d;
+                    const fy = cy + uy * d;
+                    ctx.beginPath();
+                    ctx.moveTo(fx - px * 22, fy - py * 22);
+                    ctx.lineTo(fx + px * 22, fy + py * 22);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function loopSnell() {
+                const w = cW1.width, h = cW1.height;
+                const cx = w / 2, cy = h / 2;
+                const iDeg = parseFloat(sAngle.value);
+                const n1 = parseFloat(sN1.value);
+                const n2 = parseFloat(sN2.value);
+
+                vAngle.textContent = `${iDeg}°`;
+                vN1.textContent = n1.toFixed(2).replace('.', ',');
+                vN2.textContent = n2.toFixed(2).replace('.', ',');
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Fondos de medios según índice de refracción
+                ctx.fillStyle = `rgba(56, 189, 248, ${(n1 - 1) * 0.16})`;
+                ctx.fillRect(0, 0, w, cy);
+                ctx.fillStyle = `rgba(52, 211, 153, ${(n2 - 1) * 0.16})`;
+                ctx.fillRect(0, cy, w, cy);
+
+                // Superficie de separación y Normal
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#64748b';
+                ctx.setLineDash([5, 5]);
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(cx, 15); ctx.lineTo(cx, h - 15);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const iRad = (iDeg * Math.PI) / 180;
+                const rayLen = 195;
+                const lambda1 = 26 / n1;
+                const lambda2 = 26 / n2;
+
+                // Rayo incidente (llega desde arriba-izquierda hacia (cx, cy))
+                const incStartX = cx - rayLen * Math.sin(iRad);
+                const incStartY = cy - rayLen * Math.cos(iRad);
+                const incDirAngle = Math.atan2(cy - incStartY, cx - incStartX);
+                drawWaveFronts(incStartX, incStartY, incDirAngle, rayLen, lambda1, 'rgba(251, 191, 36, 0.45)');
+                drawArrow(incStartX, incStartY, cx, cy, '#fbbf24');
+
+                // Rayo reflejado (sale hacia arriba-derecha)
+                const refEndX = cx + rayLen * Math.sin(iRad);
+                const refEndY = cy - rayLen * Math.cos(iRad);
+                const refDirAngle = Math.atan2(refEndY - cy, refEndX - cx);
+                drawWaveFronts(cx, cy, refDirAngle, rayLen, lambda1, 'rgba(248, 113, 113, 0.4)');
+                drawArrow(cx, cy, refEndX, refEndY, '#f87171');
+
+                // Cálculo de refracción / reflexión total
+                const sinR = (n1 / n2) * Math.sin(iRad);
+                let statusText = '';
+                let critText = n1 > n2 ? `Ángulo límite i_L = ${(Math.asin(n2 / n1) * 180 / Math.PI).toFixed(1).replace('.', ',')}°` : 'No existe ángulo límite (n1 ≤ n2)';
+
+                if (sinR <= 1) {
+                    const rRad = Math.asin(sinR);
+                    const rDeg = (rRad * 180) / Math.PI;
+                    const refrEndX = cx + rayLen * Math.sin(rRad);
+                    const refrEndY = cy + rayLen * Math.cos(rRad);
+                    const refrDirAngle = Math.atan2(refrEndY - cy, refrEndX - cx);
+                    drawWaveFronts(cx, cy, refrDirAngle, rayLen, lambda2, 'rgba(52, 211, 153, 0.45)');
+                    drawArrow(cx, cy, refrEndX, refrEndY, '#34d399');
+                    statusText = `Refracción: r̂ = ${rDeg.toFixed(1).replace('.', ',')}° | λ₂/λ₁ = ${(n1 / n2).toFixed(2).replace('.', ',')}`;
+                } else {
+                    statusText = '¡REFLEXIÓN INTERNA TOTAL! (î > i_L)';
+                }
+
+                // Etiquetas informativas
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = '12px sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`Medio 1 (n₁ = ${n1.toFixed(2).replace('.', ',')})`, 14, 24);
+                ctx.fillText(`Medio 2 (n₂ = ${n2.toFixed(2).replace('.', ',')})`, 14, cy + 24);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fillText(critText, 14, h - 14);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = sinR > 1 ? '#f87171' : '#34d399';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.fillText(statusText, w - 14, 24);
+
+                phase += 0.45;
+                requestAnimationFrame(loopSnell);
+            }
+            loopSnell();
+        }
+
+        // ==========================================
+        // SIMULACIÓN 2: INTERFERENCIA DE DOS FOCOS COHERENTES
+        // ==========================================
+        const cW2 = document.getElementById('interfCanvas');
+        if (cW2) {
+            const ctx2 = cW2.getContext('2d');
+            const sLam = document.getElementById('simW2Lambda');
+            const sSep = document.getElementById('simW2Sep');
+            const vLam = document.getElementById('simW2LambdaVal');
+            const vSep = document.getElementById('simW2SepVal');
+
+            let tPhase = 0;
+            let probeP = { x: 480, y: 110 };
+
+            cW2.addEventListener('mousemove', (e) => {
+                const rect = cW2.getBoundingClientRect();
+                probeP.x = (e.clientX - rect.left) * (cW2.width / rect.width);
+                probeP.y = (e.clientY - rect.top) * (cW2.height / rect.height);
+            });
+
+            function loopInterf() {
+                const w = cW2.width, h = cW2.height;
+                const lambda = parseFloat(sLam.value);
+                const sep = parseFloat(sSep.value);
+                vLam.textContent = `${lambda} px`;
+                vSep.textContent = `${sep} px`;
+
+                const f1 = { x: 140, y: h / 2 - sep / 2 };
+                const f2 = { x: 140, y: h / 2 + sep / 2 };
+
+                // Renderizado del patrón de interferencia por bloques de 4x4 px para fluidez a 60fps
+                const cell = 4;
+                const k = (2 * Math.PI) / lambda;
+                for (let x = 0; x < w; x += cell) {
+                    for (let y = 0; y < h; y += cell) {
+                        const r1 = Math.hypot(x - f1.x, y - f1.y);
+                        const r2 = Math.hypot(x - f2.x, y - f2.y);
+                        const y1 = Math.sin(tPhase - k * r1);
+                        const y2 = Math.sin(tPhase - k * r2);
+                        const sum = (y1 + y2) / 2; // [-1, 1]
+
+                        if (sum >= 0) {
+                            const g = Math.floor(180 * sum);
+                            const b = Math.floor(255 * sum);
+                            ctx2.fillStyle = `rgb(15, ${23 + g}, ${42 + b})`;
+                        } else {
+                            const r = Math.floor(190 * (-sum));
+                            ctx2.fillStyle = `rgb(${15 + r}, 23, 55)`;
+                        }
+                        ctx2.fillRect(x, y, cell, cell);
+                    }
+                }
+
+                // Dibujar focos F1 y F2
+                [f1, f2].forEach((f, idx) => {
+                    ctx2.fillStyle = '#fbbf24';
+                    ctx2.beginPath();
+                    ctx2.arc(f.x, f.y, 7, 0, Math.PI * 2);
+                    ctx2.fill();
+                    ctx2.fillStyle = '#fff';
+                    ctx2.font = 'bold 12px sans-serif';
+                    ctx2.textAlign = 'right';
+                    ctx2.fillText(`F${idx + 1}`, f.x - 11, f.y + 4);
+                });
+
+                // Líneas desde F1 y F2 hasta el punto sensor P
+                const d1 = Math.hypot(probeP.x - f1.x, probeP.y - f1.y);
+                const d2 = Math.hypot(probeP.x - f2.x, probeP.y - f2.y);
+                const dx = Math.abs(d2 - d1);
+                const ratio = dx / lambda;
+                const frac = Math.abs(ratio - Math.round(ratio));
+
+                let tipo = 'Interferencia intermedia';
+                let pColor = '#e2e8f0';
+                if (frac < 0.12) {
+                    tipo = `CONSTRUCTIVA (Δx ≈ ${Math.round(ratio)}·λ)`;
+                    pColor = '#34d399';
+                } else if (Math.abs(frac - 0.5) < 0.12) {
+                    tipo = `DESTRUCTIVA (Δx ≈ ${(Math.round(ratio * 2) / 2).toFixed(1).replace('.', ',')}·λ)`;
+                    pColor = '#f87171';
+                }
+
+                ctx2.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx2.setLineDash([4, 4]);
+                ctx2.lineWidth = 1.5;
+                ctx2.beginPath();
+                ctx2.moveTo(f1.x, f1.y); ctx2.lineTo(probeP.x, probeP.y);
+                ctx2.lineTo(f2.x, f2.y);
+                ctx2.stroke();
+                ctx2.setLineDash([]);
+
+                ctx2.fillStyle = pColor;
+                ctx2.beginPath();
+                ctx2.arc(probeP.x, probeP.y, 6, 0, Math.PI * 2);
+                ctx2.fill();
+                ctx2.fillText('P', probeP.x + 12, probeP.y + 4);
+
+                // Panel de lectura
+                ctx2.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                ctx2.fillRect(10, 10, 360, 26);
+                ctx2.fillStyle = pColor;
+                ctx2.font = 'bold 12px monospace';
+                ctx2.textAlign = 'left';
+                ctx2.fillText(`Δx = ${dx.toFixed(1)} px (${ratio.toFixed(2)}λ) → ${tipo}`, 18, 27);
+
+                tPhase += 0.14;
+                requestAnimationFrame(loopInterf);
+            }
+            loopInterf();
+        }
+
+
+// ==========================================
+        // SIMULACIÓN 3: ONDAS ESTACIONARIAS EN CUERDA Y TUBOS
+        // ==========================================
+        const cW3 = document.getElementById('standingCanvas');
+        if (cW3) {
+            const ctx3 = cW3.getContext('2d');
+            const bRope = document.getElementById('simW3TypeRope');
+            const bOpen = document.getElementById('simW3TypeOpen');
+            const bClosed = document.getElementById('simW3TypeClosed');
+            const sMode = document.getElementById('simW3Mode');
+            const vMode = document.getElementById('simW3ModeVal');
+
+            let boundaryType = 'rope'; // 'rope' | 'open' | 'closed'
+            let omegaT = 0;
+
+            function setBoundary(type) {
+                boundaryType = type;
+                [bRope, bOpen, bClosed].forEach(b => {
+                    b.className = 'bg-slate-700 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded';
+                });
+                if (type === 'rope') bRope.className = 'bg-sky-600 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded';
+                if (type === 'open') bOpen.className = 'bg-sky-600 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded';
+                if (type === 'closed') bClosed.className = 'bg-sky-600 hover:bg-sky-500 text-white font-semibold px-2.5 py-1 rounded';
+            }
+
+            bRope.addEventListener('click', () => setBoundary('rope'));
+            bOpen.addEventListener('click', () => setBoundary('open'));
+            bClosed.addEventListener('click', () => setBoundary('closed'));
+
+            function loopStanding() {
+                const w = cW3.width, h = cW3.height;
+                ctx3.clearRect(0, 0, w, h);
+
+                const m = parseInt(sMode.value, 10);
+                vMode.textContent = m;
+
+                const x0 = 90, x1 = w - 90, L = x1 - x0;
+                const cy = h / 2 + 10;
+                const amp = 56;
+
+                // Dibujar tubo o soportes según tipo de contorno
+                if (boundaryType === 'rope') {
+                    ctx3.fillStyle = '#64748b';
+                    ctx3.fillRect(x0 - 10, cy - 72, 10, 144);
+                    ctx3.fillRect(x1, cy - 72, 10, 144);
+                } else {
+                    ctx3.fillStyle = 'rgba(148, 163, 184, 0.14)';
+                    ctx3.fillRect(x0, cy - 68, L, 136);
+                    ctx3.strokeStyle = '#94a3b8';
+                    ctx3.lineWidth = 2.5;
+                    ctx3.beginPath();
+                    ctx3.moveTo(x0, cy - 68); ctx3.lineTo(x1, cy - 68);
+                    ctx3.moveTo(x0, cy + 68); ctx3.lineTo(x1, cy + 68);
+                    if (boundaryType === 'closed') {
+                        ctx3.moveTo(x0, cy - 68); ctx3.lineTo(x0, cy + 68);
+                    }
+                    ctx3.stroke();
+                }
+
+                // Línea de equilibrio
+                ctx3.strokeStyle = '#475569';
+                ctx3.setLineDash([5, 5]);
+                ctx3.lineWidth = 1;
+                ctx3.beginPath();
+                ctx3.moveTo(x0, cy); ctx3.lineTo(x1, cy);
+                ctx3.stroke();
+                ctx3.setLineDash([]);
+
+                // Número de ondas espacial k*L según contorno
+                let kL = m * Math.PI;
+                let lambdaStr = m === 1 ? '2L' : (m === 2 ? 'L' : `2L/${m}`);
+                let freqStr = m === 1 ? 'f₁ (fundamental)' : `${m}·f₁ (${m}º armónico)`;
+
+                if (boundaryType === 'closed') {
+                    const odd = 2 * m - 1;
+                    kL = (odd * Math.PI) / 2;
+                    lambdaStr = odd === 1 ? '4L' : `4L/${odd}`;
+                    freqStr = odd === 1 ? 'f₀ (fundamental)' : `${odd}·f₀ (armónico impar)`;
+                }
+
+                function spatialFactor(u) {
+                    // u in [0, 1]
+                    if (boundaryType === 'open') return Math.cos(kL * u);
+                    return Math.sin(kL * u);
+                }
+
+                // Envolventes superior e inferior (discontinuas)
+                ctx3.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                ctx3.setLineDash([4, 4]);
+                ctx3.lineWidth = 1.5;
+                [1, -1].forEach(sign => {
+                    ctx3.beginPath();
+                    for (let px = x0; px <= x1; px += 3) {
+                        const u = (px - x0) / L;
+                        const y = cy - sign * amp * spatialFactor(u);
+                        if (px === x0) ctx3.moveTo(px, y);
+                        else ctx3.lineTo(px, y);
+                    }
+                    ctx3.stroke();
+                });
+                ctx3.setLineDash([]);
+
+                // Onda estacionaria instantánea
+                const cosT = Math.cos(omegaT);
+                ctx3.strokeStyle = '#38bdf8';
+                ctx3.lineWidth = 3;
+                ctx3.beginPath();
+                for (let px = x0; px <= x1; px += 2) {
+                    const u = (px - x0) / L;
+                    const y = cy - amp * spatialFactor(u) * cosT;
+                    if (px === x0) ctx3.moveTo(px, y);
+                    else ctx3.lineTo(px, y);
+                }
+                ctx3.stroke();
+
+                // Marcar nodos (puntos rojos)
+                ctx3.fillStyle = '#f87171';
+                if (boundaryType === 'rope') {
+                    for (let j = 0; j <= m; j++) {
+                        const nx = x0 + (j / m) * L;
+                        ctx3.beginPath(); ctx3.arc(nx, cy, 5, 0, Math.PI * 2); ctx3.fill();
+                    }
+                } else if (boundaryType === 'open') {
+                    for (let j = 0; j < m; j++) {
+                        const nx = x0 + ((2 * j + 1) / (2 * m)) * L;
+                        ctx3.beginPath(); ctx3.arc(nx, cy, 5, 0, Math.PI * 2); ctx3.fill();
+                    }
+                } else {
+                    const odd = 2 * m - 1;
+                    for (let j = 0; j < m; j++) {
+                        const nx = x0 + ((2 * j) / odd) * L;
+                        ctx3.beginPath(); ctx3.arc(nx, cy, 5, 0, Math.PI * 2); ctx3.fill();
+                    }
+                }
+
+                // Texto informativo superior
+                ctx3.fillStyle = '#e2e8f0';
+                ctx3.font = 'bold 12px monospace';
+                ctx3.textAlign = 'left';
+                ctx3.fillText(`λ = ${lambdaStr}   |   Frecuencia: ${freqStr}`, 16, 22);
+
+                omegaT += 0.09;
+                requestAnimationFrame(loopStanding);
+            }
+            loopStanding();
+        }
+
+
+// ==========================================
+        // SIMULACIÓN 4: EFECTO DOPPLER Y ONDA DE CHOQUE
+        // ==========================================
+        const cW4 = document.getElementById('dopplerCanvas');
+        if (cW4) {
+            const ctx4 = cW4.getContext('2d');
+            const sMach = document.getElementById('simW4Mach');
+            const vMach = document.getElementById('simW4MachVal');
+            const bReset = document.getElementById('simW4Reset');
+
+            const vWave = 1.65; // velocidad de expansión de cada frente (px/frame)
+            let sourceX = 120;
+            const sourceY = cW4.height / 2;
+            let fronts = [];
+            let frameCount = 0;
+
+            function resetDoppler() {
+                sourceX = 110;
+                fronts = [];
+                frameCount = 0;
+            }
+            bReset.addEventListener('click', resetDoppler);
+
+            function loopDoppler() {
+                const w = cW4.width, h = cW4.height;
+                ctx4.clearRect(0, 0, w, h);
+
+                const mach = parseFloat(sMach.value);
+                vMach.textContent = `Mach ${mach.toFixed(2).replace('.', ',')}`;
+                const vSource = mach * vWave;
+
+                // Avanzar foco emisor
+                sourceX += vSource;
+                if (sourceX > w + 40) {
+                    resetDoppler();
+                }
+
+                // Emitir nuevo frente de onda cada 16 frames
+                if (frameCount % 16 === 0) {
+                    fronts.push({ x: sourceX, y: sourceY, r: 0 });
+                }
+
+                // Actualizar y dibujar frentes de onda
+                for (let i = fronts.length - 1; i >= 0; i--) {
+                    const f = fronts[i];
+                    f.r += vWave;
+                    const alpha = Math.max(0, 1 - f.r / 420);
+                    if (alpha <= 0) {
+                        fronts.splice(i, 1);
+                        continue;
+                    }
+                    ctx4.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.85})`;
+                    ctx4.lineWidth = 1.8;
+                    ctx4.beginPath();
+                    ctx4.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx4.stroke();
+                }
+
+                // Si es supersónico (mach > 1), dibujar cono de Mach teórico
+                if (mach > 1.0) {
+                    const sinTheta = 1 / mach;
+                    const theta = Math.asin(sinTheta);
+                    const coneLen = 360;
+                    ctx4.strokeStyle = 'rgba(248, 113, 113, 0.85)';
+                    ctx4.setLineDash([6, 4]);
+                    ctx4.lineWidth = 2;
+                    ctx4.beginPath();
+                    ctx4.moveTo(sourceX, sourceY);
+                    ctx4.lineTo(sourceX - coneLen * Math.cos(theta), sourceY - coneLen * Math.sin(theta));
+                    ctx4.moveTo(sourceX, sourceY);
+                    ctx4.lineTo(sourceX - coneLen * Math.cos(theta), sourceY + coneLen * Math.sin(theta));
+                    ctx4.stroke();
+                    ctx4.setLineDash([]);
+                }
+
+                // Dibujar foco emisor
+                ctx4.fillStyle = '#fbbf24';
+                ctx4.beginPath();
+                ctx4.arc(sourceX, sourceY, 8, 0, Math.PI * 2);
+                ctx4.fill();
+                ctx4.strokeStyle = '#fff';
+                ctx4.lineWidth = 1.5;
+                ctx4.stroke();
+
+                // Observadores fijo izquierda (detrás) y derecha (delante)
+                ctx4.fillStyle = '#34d399';
+                ctx4.beginPath(); ctx4.arc(40, sourceY, 6, 0, Math.PI * 2); ctx4.fill();
+                ctx4.fillText('Obs. detrás (f\' < f)', 18, sourceY + 22);
+
+                ctx4.fillStyle = '#f87171';
+                ctx4.beginPath(); ctx4.arc(w - 40, sourceY, 6, 0, Math.PI * 2); ctx4.fill();
+                ctx4.textAlign = 'right';
+                ctx4.fillText(mach >= 1 ? '¡Onda de choque!' : 'Obs. delante (f\' > f)', w - 18, sourceY + 22);
+                ctx4.textAlign = 'left';
+
+                // Indicador de régimen
+                let regime = 'Reposo (f\' = f)';
+                if (mach > 0 && mach < 1) regime = 'Subsónico (f\'_delante > f > f\'_detrás)';
+                else if (mach === 1) regime = 'Barrera del sonido (Mach 1)';
+                else if (mach > 1) regime = `Supersónico · Cono de Mach θ = ${(Math.asin(1 / mach) * 180 / Math.PI).toFixed(1).replace('.', ',')}°`;
+
+                ctx4.fillStyle = '#e2e8f0';
+                ctx4.font = 'bold 12px monospace';
+                ctx4.fillText(regime, 14, 22);
+
+                frameCount++;
+                requestAnimationFrame(loopDoppler);
+            }
+            loopDoppler();
+        }
+
+
+
+
+
+    })();
+    </script>
+
+
