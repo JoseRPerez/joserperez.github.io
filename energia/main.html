@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 1: Energía y trabajo - Física</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax 3 configurado para $ y $$ -->
+    <script>
+      MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .formula-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #0284c7;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0 0.5rem 0.5rem 0;
+            overflow-x: auto;
+        }
+        .concept-card {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+        }
+        .media-placeholder {
+            border: 2px dashed #94a3b8;
+            background-color: #f1f5f9;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            transition: all 0.2s;
+        }
+        .media-placeholder:hover {
+            border-color: #0284c7;
+            background-color: #e0f2fe;
+        }
+        canvas {
+            background: #0f172a;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-width: 700px;
+            display: block;
+            margin: 0 auto;
+        }
+        @media print {
+            aside, input, button { display: none !important; }
+            main { width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+
+    <!-- Cabecera Principal -->
+    <header class="bg-gradient-to-r from-sky-900 to-indigo-900 text-white py-10 px-6 shadow-lg">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-sky-300 text-sm font-semibold uppercase tracking-wider mb-2">Curso de Física para 2º Bachillerato</div>
+            <h1 class="text-3xl md:text-5xl font-bold mb-3">Tema 1: Energía y trabajo</h1>
+            <p class="text-sky-100 text-lg max-w-2xl">Formas de energía, trabajo mecánico y calor, fuerzas conservativas, principios de conservación, teorema de las fuerzas vivas y potencia.</p>
+            <div class="mt-4 text-xs text-sky-300">
+                Autor original: José Rodríguez Pérez · Licencia CC BY-NC-SA 4.0 · Versión Web Interactiva
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal con Navegación Lateral -->
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8">
+        
+        <!-- Índice Lateral (Sticky en escritorio) -->
+        <aside class="lg:w-1/4">
+            <nav class="sticky top-6 bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <h2 id = "hidden_button" class="font-bold text-slate-900 uppercase text-xs tracking-wider mb-3 border-b pb-2">Índice de Contenidos</h2>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#sec1" class="text-sky-700 hover:text-sky-900 font-medium block">1. Definición de energía</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec1-a" class="hover:text-sky-700">a) Tipos de energía</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec2" class="text-sky-700 hover:text-sky-900 font-medium block">2. El trabajo y el calor</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec2-a" class="hover:text-sky-700">a) El trabajo mecánico</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec3" class="text-sky-700 hover:text-sky-900 font-medium block">3. Deducciones de las expresiones de $E_c$ y $U$</a></li>
+                    <li><a href="#sec4" class="text-sky-700 hover:text-sky-900 font-medium block">4. Principio de conservación de la energía mecánica</a></li>
+                    <li><a href="#sec5" class="text-sky-700 hover:text-sky-900 font-medium block">5. Principio de conservación de la energía</a></li>
+                    <li><a href="#sec6" class="text-sky-700 hover:text-sky-900 font-medium block">6. Relación entre energía y trabajo</a>
+                        <ul class="pl-3 mt-1 space-y-1 text-slate-600 text-xs">
+                            <li><a href="#sec6-a" class="hover:text-sky-700">a) Relación entre $W$ y $E_c$</a></li>
+                            <li><a href="#sec6-b" class="hover:text-sky-700">b) Relación entre $W$ y $U$</a></li>
+                            <li><a href="#sec6-c" class="hover:text-sky-700">c) Relación entre $W$ y $U_e$</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#sec7" class="text-sky-700 hover:text-sky-900 font-medium block">7. Potencia</a></li>
+                    <li><a href="#ejercicios" class="text-indigo-700 hover:text-indigo-900 font-bold block pt-2 border-t">8. Ejercicios de clase</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Contenido de los Apuntes -->
+        <main class="lg:w-3/4 space-y-12">
+
+            <!-- SECCIÓN 1 -->
+            <section id="sec1" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">1. Definición de energía</h2>
+                
+                <div class="concept-card">
+                    <h3 class="font-bold text-sky-900 mb-1">Concepto de Energía</h3>
+                    <p class="text-sm text-slate-700"><strong>Energía</strong> es la capacidad que tiene un sistema para transformar a otro sistema o transformarse a sí mismo.</p>
+                </div>
+
+                <div class="formula-box">
+                    <p class="text-sm text-slate-700">En el Sistema Internacional (S.I.) la unidad de medida de la energía es el <strong>Julio ($\text{J}$)</strong>, aunque en calorimetría es usual usar la caloría y en tecnología el kilovatio-hora ($\text{kWh}$):</p>
+                    $$1\text{ cal} = 4,18\text{ J} \qquad ; \qquad 1\text{ kWh} = 3,6 \cdot 10^6\text{ J}$$
+                </div>
+
+                <p class="mb-2 font-semibold text-slate-800">Propiedades fundamentales de la energía:</p>
+                <ul class="list-disc pl-6 space-y-1 mb-6 text-sm text-slate-700">
+                    <li><strong>Se transfiere</strong> de unos cuerpos o sistemas a otros (mediante trabajo o calor).</li>
+                    <li><strong>Se conserva</strong> en cualquier proceso físico o químico del Universo.</li>
+                    <li><strong>Se transforma</strong> de un tipo a otro (por ejemplo, de energía potencial gravitatoria a cinética).</li>
+                    <li><strong>Se degrada</strong>: en cada transformación, una parte de la energía útil acaba disipándose en forma de calor hacia el entorno, disminuyendo su calidad para producir nuevo trabajo mecánico.</li>
+                </ul>
+
+                <!-- SUBAPARTADO 1.a -->
+                <h3 id="sec1-a" class="text-xl font-semibold text-slate-800 mt-8 mb-3">a) Tipos de energía</h3>
+                <p class="mb-4 text-sm text-slate-700">En el ámbito de la Mecánica, la energía se clasifica en tres grandes formas:</p>
+
+                <div class="space-y-4">
+                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                        <h4 class="font-bold text-sky-900 mb-1">1. Energía cinética ($E_c$)</h4>
+                        <p class="text-sm text-slate-700 mb-2">Es la energía que posee un cuerpo por el hecho de encontrarse en movimiento. Depende de su masa $m$ y del cuadrado de su rapidez $v$:</p>
+                        <div class="formula-box !my-2">
+                            $$E_c = \frac{1}{2}mv^2$$
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                        <h4 class="font-bold text-sky-900 mb-1">2. Energía potencial gravitatoria ($U$)</h4>
+                        <p class="text-sm text-slate-700 mb-2">Es consecuencia de la posición que ocupa un cuerpo en el seno de un campo gravitatorio (en las proximidades de la superficie terrestre, donde $g$ es constante). Matemáticamente se define como:</p>
+                        <div class="formula-box !my-2">
+                            $$U = mgh$$
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2">La energía potencial sobre el suelo se suele tomar nula ($h = 0$), aunque el origen o cero de potencial es totalmente arbitrario y puede colocarse donde más nos interese para simplificar los cálculos.</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-400 p-3 rounded text-sm text-slate-700 my-5">
+                    <strong>Fuerzas conservativas:</strong> La energía potencial puede definirse para cualquier fuerza siempre y cuando ésta sea <strong>conservativa</strong>; esto es, que cumpla que el trabajo que realiza entre dos puntos $A$ y $B$ <strong>no depende de la trayectoria seguida</strong>, sino únicamente de las posiciones inicial y final (o equivalentemente, que el trabajo a lo largo de cualquier trayectoria cerrada sea nulo). Son conservativas las fuerzas <strong>gravitatoria, eléctrica y elástica</strong>, pero <strong>no</strong> la fuerza de rozamiento.
+                </div>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im1.png" alt="Independencia de la trayectoria para el trabajo de la fuerza peso" class="mx-auto rounded-lg shadow-sm max-h-96">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 1: Al calcular el trabajo de la fuerza peso entre $A$ y $B$ por la trayectoria 1 o por la trayectoria 2 se obtiene exactamente el mismo resultado, pues en los tramos horizontales el ángulo entre $\vec{P} = m\vec{g}$ y el desplazamiento es $90^\circ$ ($\cos 90^\circ = 0$) y solo contribuyen los desniveles verticales ($h_B - h_A$).</figcaption>
+                </figure>
+
+                <div class="border border-slate-200 rounded-lg p-4 bg-slate-50 mt-4">
+                    <h4 class="font-bold text-sky-900 mb-1">3. Energía potencial elástica ($U_e$)</h4>
+                    <p class="text-sm text-slate-700 mb-2">Es característica de los cuerpos elásticos (muelles, resortes, gomas). Estos tienen la capacidad de almacenar energía al experimentar deformaciones para posteriormente devolverla al recuperar su posición de equilibrio:</p>
+                    <div class="formula-box !my-2">
+                        $$U_e = \frac{1}{2}k(\Delta x)^2$$
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1">Donde $\Delta x$ es la elongación (estiramiento o compresión respecto a la longitud natural) del muelle y $k$ es su constante elástica o de recuperación, medida en $\text{N m}^{-1}$.</p>
+                </div>
+
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                    <summary class="font-semibold text-sky-900 cursor-pointer">➕ Saber más: ¿Por qué la energía cinética depende de $v^2$?</summary>
+                    <div class="mt-3 text-sm text-slate-700">
+                        Que la energía cinética crezca con el cuadrado de la velocidad tiene consecuencias enormes en seguridad vial: si duplicas la velocidad de un vehículo (por ejemplo, de $50\text{ km/h}$ a $100\text{ km/h}$), su energía cinética se multiplica por <strong>cuatro</strong> ($2^2 = 4$). Como la fuerza de frenado de los neumáticos es aproximadamente constante, la distancia necesaria para detener el vehículo también se cuadruplica.
+                    </div>
+                </details>
+
+                <!-- BLOQUE PRACTICA SECCION 1 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Un dron de vigilancia de $1,5\text{ kg}$ vuela a una altura de $40\text{ m}$ sobre el suelo con una rapidez de $12\text{ m s}^{-1}$. En su interior incorpora un sistema de aterrizaje amortiguado por un resorte de constante elástica $k = 2400\text{ N m}^{-1}$ que, en el momento del impacto, llega a comprimirse $15\text{ cm}$. Calcule: a) Su energía cinética y su energía potencial gravitatoria respecto al suelo. b) La energía potencial elástica máxima que puede almacenar el resorte amortiguador. Dato: $g = 9,8\text{ m s}^{-2}$.<p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							
+								<p><strong>1. Datos en el Sistema Internacional:</strong> $m = 1,5\text{ kg}$; $h = 40\text{ m}$; $v = 12\text{ m s}^{-1}$; $k = 2400\text{ N m}^{-1}$; $\Delta x = 15\text{ cm} = 0,15\text{ m}$.</p>
+                            <p><strong>2. Energía cinética y potencial gravitatoria (apartado a):</strong></p>
+                            $$E_c = \frac{1}{2}mv^2 = \frac{1}{2} \cdot 1,5 \cdot 12^2 = 108\text{ J}$$
+                            $$U = mgh = 1,5 \cdot 9,8 \cdot 40 = 588\text{ J}$$
+                            <p><strong>3. Energía potencial elástica almacenada (apartado b):</strong></p>
+                            $$U_e = \frac{1}{2}k(\Delta x)^2 = \frac{1}{2} \cdot 2400 \cdot (0,15)^2 = 1200 \cdot 0,0225 = 27\text{ J}$$
+
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="sec2" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">2. El trabajo y el calor</h2>
+                <p class="mb-4 text-sm text-slate-700">Tanto el <strong>trabajo ($W$)</strong> como el <strong>calor ($Q$)</strong> son dos formas de lo mismo: <strong>energía en tránsito</strong> que pasa de un sistema a otro. Por tanto, ambos son magnitudes escalares que se miden en unidades de energía (el Julio, $\text{J}$, en el S.I.). Mientras que el calor es una transferencia de energía debida a una diferencia de temperatura, el trabajo es una transferencia de energía debida a la acción de una fuerza que produce un desplazamiento.</p>
+
+                <!-- SUBAPARTADO 2.a -->
+                <h3 id="sec2-a" class="text-xl font-semibold text-slate-800 mt-6 mb-3">a) El trabajo mecánico</h3>
+                <p class="mb-3 text-sm text-slate-700">Un sistema puede transferir energía a otro mediante un trabajo mecánico ejerciendo una fuerza $\vec{F}$ sobre éste y provocándole un desplazamiento $\vec{d}$. Matemáticamente, para una fuerza constante:</p>
+
+                <div class="formula-box">
+                    $$W = \vec{F}\cdot\vec{d} = F \cdot d \cdot \cos\alpha$$
+                    <p class="text-xs text-slate-600 mt-2">Y de forma general, cuando la fuerza varía a lo largo de una trayectoria cualquiera entre dos puntos $A$ y $B$:</p>
+                    $$W_{A\to B} = \int_A^B \vec{F}\cdot d\vec{r}$$
+                    <p class="text-xs text-slate-600 mt-2">Donde $F$ es el módulo de la fuerza aplicada, $d$ el módulo del desplazamiento y $\alpha$ el ángulo que forman los vectores $\vec{F}$ y $\vec{d}$. A partir de esta expresión definimos el <strong>Julio ($\text{J}$)</strong>: $1\text{ J}$ es el trabajo que realiza una fuerza constante de $1\text{ N}$ cuando produce un desplazamiento de $1\text{ m}$ en su misma dirección y sentido.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-3 my-4 text-xs">
+                    <div class="border border-emerald-200 bg-emerald-50/60 p-3 rounded-lg">
+                        <strong class="text-emerald-900 block mb-1">Trabajo motor ($W > 0$)</strong>
+                        Ocurre cuando $0^\circ \le \alpha < 90^\circ$ ($\cos\alpha > 0$). La fuerza favorece el movimiento y aporta energía al sistema.
+                    </div>
+                    <div class="border border-slate-200 bg-slate-50 p-3 rounded-lg">
+                        <strong class="text-slate-900 block mb-1">Trabajo nulo ($W = 0$)</strong>
+                        Ocurre si $F = 0$, $d = 0$, o si $\vec{F} \perp \vec{d}$ ($\alpha = 90^\circ$, como ocurre con la fuerza normal o la fuerza centrípeta).
+                    </div>
+                    <div class="border border-rose-200 bg-rose-50/60 p-3 rounded-lg">
+                        <strong class="text-rose-900 block mb-1">Trabajo resistente ($W < 0$)</strong>
+                        Ocurre cuando $90^\circ < \alpha \le 180^\circ$ ($\cos\alpha < 0$). La fuerza se opone al movimiento y extrae energía del sistema.
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h4 class="font-bold text-sky-900 mb-1">Trabajo realizado por la fuerza de rozamiento. Energía disipada</h4>
+                    <p class="text-sm text-slate-700 mb-2">La fuerza de rozamiento cinético $\vec{F}_R$ siempre tiene la misma dirección que el desplazamiento $\vec{d}$ pero <strong>sentido opuesto</strong> ($\alpha = 180^\circ$, por lo que $\cos 180^\circ = -1$):</p>
+                    <div class="bg-white p-3 rounded border border-sky-100 overflow-x-auto text-sm">
+                        $$W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = -F_R \cdot d = -\mu N d$$
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">Como vemos, es siempre un <strong>trabajo negativo</strong> porque el sistema sometido a rozamiento disipa energía mecánica (que se transforma en calor elevando la temperatura de las superficies en contacto).</p>
+                </div>
+
+
+                <!-- BLOQUE PRACTICA SECCION 2 -->
+               <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Se arrastra un baúl de $40\text{ kg}$ a lo largo de $6\text{ m}$ sobre un suelo horizontal cuyo coeficiente de rozamiento cinético es $\mu = 0,2$, tirando de él con una cuerda que forma un ángulo de $37^\circ$ por encima de la horizontal con una fuerza constante de $150\text{ N}$. Calcule el trabajo realizado por cada una de las fuerzas que actúan sobre el baúl y el trabajo neto total. Dato: $g = 9,8\text{ m s}^{-2}$.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							<p><strong>1. Descomposición de fuerzas y cálculo de la Normal:</strong></p>
+                            $$F_x = F\cos 37^\circ = 150 \cdot 0,7986 = 119,8\text{ N} \qquad ; \qquad F_y = F\sin 37^\circ = 150 \cdot 0,6018 = 90,3\text{ N}$$
+                            $$P = mg = 40 \cdot 9,8 = 392\text{ N}$$
+                            <p>Como no hay aceleración vertical ($\sum F_y = 0$): $N + F_y - P = 0 \implies N = 392 - 90,3 = 301,7\text{ N}$.</p>
+                            <p>La fuerza de rozamiento vale: $F_R = \mu N = 0,2 \cdot 301,7 = 60,3\text{ N}$.</p>
+                            <p><strong>2. Trabajo de cada fuerza en $d = 6\text{ m}$:</strong></p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Trabajo de la fuerza aplicada: $W_F = F \cdot d \cdot \cos 37^\circ = 150 \cdot 6 \cdot 0,7986 = 718,8\text{ J}$</li>
+                                <li>Trabajo del peso: $W_P = P \cdot d \cdot \cos 90^\circ = 0\text{ J}$</li>
+                                <li>Trabajo de la normal: $W_N = N \cdot d \cdot \cos 90^\circ = 0\text{ J}$</li>
+                                <li>Trabajo del rozamiento: $W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = -60,3 \cdot 6 = -362,0\text{ J}$</li>
+                            </ul>
+                            <p><strong>3. Trabajo neto total:</strong> $W_T = W_F + W_P + W_N + W_{F_R} = 718,8 + 0 + 0 - 362,0 = 356,8\text{ J}$.</p>
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="sec3" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">3. Deducciones de las expresiones de $E_c$ y $U$</h2>
+                
+                <p class="mb-3 text-sm text-slate-700">Apliquemos la segunda ley de Newton a un cuerpo de masa $m$ en caída libre bajo la acción exclusiva de su peso $\vec{P}$. Tomando un eje vertical $Y$ con sentido positivo hacia arriba ($\uparrow +$), la fuerza neta es $F_y = -mg$:</p>
+
+                <figure class="my-6 text-center">
+                    <img src="imagenes/im2.png" alt="Criterio de signos y fuerza peso en caída libre" class="mx-auto rounded-lg shadow-sm max-h-64">
+                    <figcaption class="text-xs text-slate-500 mt-2">Figura 2: Criterio de signos vertical ($\uparrow +$) para un cuerpo sometido únicamente a la fuerza peso $\vec{P} = -mg\,\vec{j}$.</figcaption>
+                </figure>
+
+                <div class="formula-box">
+                    <p class="text-xs text-slate-600 mb-2">1. Por la segunda ley de Newton:</p>
+                    $$F_y = ma \implies -mg = ma$$
+                    <p class="text-xs text-slate-600 my-2">2. Sabemos que para un Movimiento Rectilíneo Uniformemente Acelerado (MRUA) vertical entre una altura inicial $h_i$ y una final $h_f$ se cumple:</p>
+                    $$v_f^2 - v_i^2 = 2a(h_f - h_i) \implies a = \frac{v_f^2 - v_i^2}{2(h_f - h_i)}$$
+                    <p class="text-xs text-slate-600 my-2">3. Sustituyendo esta aceleración en la ecuación dinámica:</p>
+                    $$-mg = m\frac{v_f^2 - v_i^2}{2(h_f - h_i)} \implies -mg(h_f - h_i) = \frac{1}{2}m(v_f^2 - v_i^2)$$
+                    <p class="text-xs text-slate-600 my-2">4. Desarrollando los paréntesis y agrupando en cada miembro los términos correspondientes al instante inicial y al final:</p>
+                    $$-mgh_f + mgh_i = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2 \implies \boxed{mgh_i + \frac{1}{2}mv_i^2 = mgh_f + \frac{1}{2}mv_f^2}$$
+                </div>
+
+                <p class="text-sm text-slate-700">Obtenemos así dos magnitudes cuya suma permanece constante durante toda la caída: una depende únicamente de la posición ($U = mgh$, llamada <strong>energía potencial gravitatoria</strong>) y la otra depende únicamente de la velocidad ($E_c = \frac{1}{2}mv^2$, llamada <strong>energía cinética</strong>).</p>
+
+                <!-- BLOQUE PRACTICA SECCION 3 -->
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Desde lo alto de un acantilado de $25\text{ m}$ de altura se lanza verticalmente hacia arriba una piedra de $0,4\text{ kg}$ con una velocidad inicial de $15\text{ m s}^{-1}$. Despreciando el rozamiento con el aire, deduzca a partir de la relación obtenida: a) La altura máxima respecto al nivel del mar que alcanza la piedra. b) La velocidad con la que impacta en el agua. Dato: $g = 9,8\text{ m s}^{-2}$.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+								<div class="mt-2 text-slate-700">
+								<p><strong>1. Planteamiento energético:</strong> Tomando el nivel del mar como origen de alturas ($h = 0$), en el instante inicial ($h_i = 25\text{ m}$, $v_i = 15\text{ m s}^{-1}$) la suma $mgh + \frac{1}{2}mv^2$ vale lo mismo que en cualquier otro punto.</p>
+		                        <p><strong>2. Altura máxima (apartado a):</strong> En el punto más alto $v_{\text{máx}} = 0$:</p>
+		                        $$mgh_i + \frac{1}{2}mv_i^2 = mgh_{\text{máx}} + 0 \implies h_{\text{máx}} = h_i + \frac{v_i^2}{2g} = 25 + \frac{15^2}{2 \cdot 9,8} = 25 + 11,48 = 36,48\text{ m}$$
+		                        <p><strong>3. Velocidad al llegar al agua (apartado b):</strong> Al nivel del mar $h_f = 0$:</p>
+		                        $$mgh_i + \frac{1}{2}mv_i^2 = 0 + \frac{1}{2}mv_f^2 \implies v_f = \sqrt{v_i^2 + 2gh_i} = \sqrt{15^2 + 2 \cdot 9,8 \cdot 25} = \sqrt{225 + 490} = \sqrt{715} = 26,74\text{ m s}^{-1}$$
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="sec4" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">4. Principio de conservación de la energía mecánica</h2>
+                
+                <div class="concept-card">
+                    <h3 class="font-bold text-sky-900 mb-1">Energía Mecánica ($E_M$) y su Conservación</h3>
+                    <p class="text-sm text-slate-700 mb-2">Se define la <strong>energía mecánica</strong> de un sistema como la suma de su energía cinética y todas sus energías potenciales (gravitatoria, elástica, eléctrica, etc.):</p>
+                    <div class="bg-white p-2.5 rounded border border-sky-100 text-center font-semibold">
+                        $$E_M = E_c + U$$
+                    </div>
+                    <p class="text-sm text-slate-700 mt-2"><strong>Enunciado del principio:</strong> Si sobre un sistema solamente actúan <strong>fuerzas conservativas</strong> (o si las fuerzas no conservativas que actúan no realizan trabajo, como la normal en un deslizamiento), la energía mecánica del sistema permanece constante.</p>
+                </div>
+
+                <div class="formula-box">
+                    $$W_{\text{no conservativas}} = 0 \implies \Delta E_M = 0 \implies E_{M_i} = E_{M_f}$$
+                    $$E_{c_i} + U_i = E_{c_f} + U_f$$
+                </div>
+
+                <!-- SIMULADOR 2: CONSERVACIÓN DE LA ENERGÍA MECÁNICA -->
+                <div class="my-6 bg-slate-900 text-white p-5 rounded-xl shadow-md">
+                    <div class="flex flex-wrap justify-between items-center mb-3 gap-2">
+                        <h4 class="font-bold text-emerald-400">🎢 Simulación Interactiva: Conservación de $E_M = E_c + U$</h4>
+                        <div class="flex flex-wrap items-center gap-3 text-xs">
+                            <label for="simConsH">Altura inicial $h_0$:</label>
+                            <input type="range" id="simConsH" min="30" max="150" value="130" class="accent-emerald-400 w-24">
+                            <button id="simConsReset" class="bg-sky-600 hover:bg-sky-500 text-white font-semibold px-3 py-1 rounded transition">↺ Reiniciar descenso</button>
+                        </div>
+                    </div>
+                    <canvas id="consMechCanvas" width="700" height="250"></canvas>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Observa cómo en una pista parabólica sin rozamiento la energía potencial gravitatoria $U$ y la cinética $E_c$ se transforman continuamente manteniendo constante la barra total $E_M$.</p>
+                </div>
+
+                <!-- BLOQUE PRACTICA SECCION 4 -->
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Una esfera de $0,5\text{ kg}$ cuelga de un hilo inextensible y sin masa de $1,2\text{ m}$ de longitud. Se separa el hilo hasta formar un ángulo de $60^\circ$ con la vertical y se suelta desde el reposo. Calcule: a) La velocidad de la esfera al pasar por el punto más bajo de su trayectoria. b) La tensión del hilo en ese punto más bajo. Dato: $g = 9,8\text{ m s}^{-2}$.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+								 <p><strong>1. Geometría y conservación de $E_M$ (apartado a):</strong> Tomando el cero de energía potencial en el punto más bajo ($h_B = 0$), la altura inicial desde la que cae la esfera es:</p>
+		                        $$h_A = L - L\cos 60^\circ = L(1 - \cos 60^\circ) = 1,2 \cdot (1 - 0,5) = 0,6\text{ m}$$
+		                        <p>Como la tensión del hilo es en todo momento perpendicular al desplazamiento, no realiza trabajo ($W_T = 0$) y solo realiza trabajo el peso (fuerza conservativa). Se conserva $E_M$:</p>
+		                        $$E_{c_A} + U_A = E_{c_B} + U_B \implies 0 + mgh_A = \frac{1}{2}mv_B^2 + 0 \implies v_B = \sqrt{2gh_A} = \sqrt{2 \cdot 9,8 \cdot 0,6} = \sqrt{11,76} = 3,43\text{ m s}^{-1}$$
+		                        <p><strong>2. Dinámica circular en el punto más bajo (apartado b):</strong> En $B$, la resultante centrípeta apunta hacia el centro de giro (hacia arriba):</p>
+		                        $$T - mg = m\frac{v_B^2}{L} \implies T = m\left(g + \frac{v_B^2}{L}\right) = 0,5 \cdot \left(9,8 + \frac{11,76}{1,2}\right) = 0,5 \cdot (9,8 + 9,8) = 9,8\text{ N}$$
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="sec5" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">5. Principio de conservación de la energía</h2>
+                
+                <p class="mb-3 text-sm text-slate-700">Supongamos que sobre el sistema actúan ahora <strong>fuerzas no conservativas</strong>, como el rozamiento o la fuerza ejercida por una cuerda o motor externo. En dicho caso la energía mecánica ya no permanece constante: la variación (pérdida o ganancia) total de energía mecánica coincide exactamente con el trabajo realizado por las fuerzas no conservativas:</p>
+
+                <div class="formula-box">
+                    $$W_{\text{no conservativas}} = \Delta E_M = E_{M_f} - E_{M_i}$$
+                    <p class="text-xs text-slate-600 mt-2">Si la única fuerza no conservativa que realiza trabajo es el rozamiento, la energía mecánica disminuye en una cantidad igual al calor disipado ($Q_{\text{disipado}} = |W_{F_R}|$):</p>
+                    $$E_{M_i} = E_{M_f} + |W_{F_R}| \implies E_{\text{total}} = \text{constante}$$
+                </div>
+
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                    <summary class="font-semibold text-sky-900 cursor-pointer">➕ Saber más: El experimento de Joule y el equivalente mecánico del calor</summary>
+                    <div class="mt-3 text-sm text-slate-700">
+                        En 1843, James Prescott Joule diseñó un ingenioso dispositivo en el que unas pesas al caer hacían girar unas paletas sumergidas en un calorímetro lleno de agua. Comprobó que la energía mecánica perdida por las pesas ($mgh$) no desaparecía, sino que se transformaba íntegramente en energía interna del agua elevando su temperatura. Así estableció que el calor es una forma de energía y midió su equivalencia ($1\text{ cal} \approx 4,18\text{ J}$), cimentando el Primer Principio de la Termodinámica.
+                    </div>
+                </details>
+
+                <!-- BLOQUE PRACTICA SECCION 5 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Un esquiador de $70\text{ kg}$ parte del reposo desde la cima de una pista nevada de $30\text{ m}$ de altura y $100\text{ m}$ de longitud. Si llega a la base de la pista con una velocidad de $20\text{ m s}^{-1}$, calcule: a) La energía mecánica perdida por rozamiento (disipada en forma de calor). b) El valor medio de la fuerza de rozamiento que actuó durante el descenso. Dato: $g = 9,8\text{ m s}^{-2}$.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							<p><strong>1. Energías mecánicas inicial y final (apartado a):</strong></p>
+                            $$E_{M_i} = E_{c_i} + U_i = 0 + mgh_i = 70 \cdot 9,8 \cdot 30 = 20\,580\text{ J}$$
+                            $$E_{M_f} = E_{c_f} + U_f = \frac{1}{2}mv_f^2 + 0 = \frac{1}{2} \cdot 70 \cdot 20^2 = 14\,000\text{ J}$$
+                            <p>Aplicando $W_{NC} = \Delta E_M$:</p>
+                            $$W_{F_R} = E_{M_f} - E_{M_i} = 14\,000 - 20\,580 = -6580\text{ J}$$
+                            <p>Se han disipado en forma de calor <strong>$6580\text{ J}$</strong>.</p>
+                            <p><strong>2. Fuerza media de rozamiento (apartado b):</strong> Como $W_{F_R} = -F_R \cdot d$:</p>
+                            $$F_R = \frac{|W_{F_R}|}{d} = \frac{6580}{100} = 65,8\text{ N}$$
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 6 -->
+            <section id="sec6" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">6. Relación entre energía y trabajo</h2>
+
+                <!-- SUBAPARTADO 6.a -->
+                <h3 id="sec6-a" class="text-xl font-semibold text-slate-800 mt-4 mb-3">a) Relación entre $W$ y $E_c$ (Teorema de las fuerzas vivas)</h3>
+                <p class="mb-3 text-sm text-slate-700">Si sobre un cuerpo de masa $m$ que se mueve actúa una fuerza resultante $F$, ésta producirá una aceleración $a$ que hará variar su velocidad desde $v_i$ hasta $v_f$ y, por ende, su energía cinética:</p>
+
+                <div class="formula-box">
+                    $$W_{\text{total}} = F \cdot d = m \cdot a \cdot d = m \cdot \frac{v_f^2 - v_i^2}{2d} \cdot d = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2 = E_{c_f} - E_{c_i} = \Delta E_c$$
+                    $$\boxed{W_{\text{total}} = \Delta E_c}$$
+                </div>
+                <p class="mb-4 text-sm text-slate-700">Este resultado se conoce como <strong>Teorema de las fuerzas vivas</strong> (o teorema trabajo-energía cinética): el trabajo realizado por la fuerza resultante que actúa sobre un cuerpo es igual a la variación que experimenta su energía cinética.</p>
+
+                <!-- SUBAPARTADO 6.b -->
+                <h3 id="sec6-b" class="text-xl font-semibold text-slate-800 mt-8 mb-3">b) Relación entre $W$ y $U$</h3>
+                <p class="mb-3 text-sm text-slate-700">Cuando un cuerpo se desplaza entre dos alturas $h_i$ y $h_f$ en el campo gravitatorio terrestre, el trabajo realizado por la propia <strong>fuerza peso</strong> (conservativa) es opuesto a la variación de su energía potencial gravitatoria:</p>
+
+                <div class="formula-box">
+                    $$W_{\text{peso}} = \vec{P}\cdot\Delta\vec{r} = -mg(h_f - h_i) = -(U_f - U_i) = -\Delta U \implies \boxed{W_C = -\Delta U}$$
+                    <p class="text-xs text-slate-600 mt-2"><em>Nota importante:</em> Si queremos elevar un cuerpo a velocidad constante ($\Delta E_c = 0$), una fuerza externa debe oponerse al peso realizando un trabajo positivo igual a $W_{\text{ext}} = +\Delta U = mg(h_f - h_i)$.</p>
+                </div>
+
+                <p class="mb-4 text-sm text-slate-700">Con estas dos relaciones deducimos directamente el principio de conservación de la energía: separando el trabajo total en trabajo de fuerzas conservativas ($W_C$) y no conservativas ($W_{NC}$):</p>
+                <div class="formula-box">
+                    $$W_{\text{total}} = W_C + W_{NC} = \Delta E_c \implies -\Delta U + W_{NC} = \Delta E_c \implies \boxed{W_{NC} = \Delta E_c + \Delta U = \Delta E_M}$$
+                </div>
+
+                <!-- SUBAPARTADO 6.c -->
+                <h3 id="sec6-c" class="text-xl font-semibold text-slate-800 mt-8 mb-3">c) Relación entre $W$ y $U_e$</h3>
+                <p class="mb-3 text-sm text-slate-700">Como la fuerza recuperadora de un muelle ($F_e = -kx$) es variable con la deformación y conservativa, el trabajo realizado por la fuerza elástica entre una elongación inicial $\Delta x_i$ y una final $\Delta x_f$ vale:</p>
+
+                <div class="formula-box">
+                    $$W_{\text{elástica}} = \int_{\Delta x_i}^{\Delta x_f} (-kx)\,dx = -\left(\frac{1}{2}k(\Delta x_f)^2 - \frac{1}{2}k(\Delta x_i)^2\right) = -\Delta U_e$$
+                    <p class="text-xs text-slate-600 mt-2">Por tanto, para estirar o comprimir un muelle desde su posición de equilibrio ($\Delta x_i = 0$) hasta una deformación $\Delta x$, un agente externo debe realizar un trabajo positivo $W_{\text{ext}} = +\Delta U_e = \frac{1}{2}k(\Delta x)^2$ que queda almacenado como energía potencial elástica.</p>
+                </div>
+
+                <!-- BLOQUE PRACTICA SECCION 6 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Un bloque de $2\text{ kg}$ se desliza sobre una mesa horizontal sin rozamiento a $4\text{ m s}^{-1}$ e impacta frontalmente contra un resorte horizontal de constante elástica $k = 800\text{ N m}^{-1}$ fijo a la pared. Calcule: a) El trabajo realizado por la fuerza elástica desde que el bloque toca el resorte hasta que se detiene por completo. b) La compresión máxima que experimenta el resorte.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							 <p><strong>1. Trabajo de la fuerza elástica mediante el Teorema de las fuerzas vivas (apartado a):</strong> Sobre el bloque solo realizan trabajo horizontal las fuerzas elásticas (el peso y la normal son perpendiculares al desplazamiento):</p>
+								            $$W_{\text{elástica}} = \Delta E_c = E_{c_f} - E_{c_i} = 0 - \frac{1}{2}mv_i^2 = -\frac{1}{2} \cdot 2 \cdot 4^2 = -16\text{ J}$$
+								            <p><strong>2. Compresión máxima del resorte (apartado b):</strong> Como $W_{\text{elástica}} = -\Delta U_e = -\left(\frac{1}{2}k(\Delta x_{\text{máx}})^2 - 0\right)$:</p>
+								            $$-16 = -\frac{1}{2} \cdot 800 \cdot (\Delta x_{\text{máx}})^2 \implies (\Delta x_{\text{máx}})^2 = \frac{16}{400} = 0,04 \implies \Delta x_{\text{máx}} = 0,2\text{ m} = 20\text{ cm}$$
+							</div>
+						</details>
+					</div>
+				</details>
+            </section>
+
+            <!-- SECCIÓN 7 -->
+            <section id="sec7" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-sky-900 border-b-2 border-sky-100 pb-2 mb-4">7. Potencia</h2>
+                
+                <p class="mb-3 text-sm text-slate-700">El concepto de <strong>potencia ($P$)</strong> es fundamental cuando queremos comparar dos máquinas o sistemas que, realizando la misma transferencia energética (el mismo trabajo $W$), invierten tiempos diferentes en ello. La máquina que tarda menos tiempo en realizar un trabajo determinado desarrolla mayor potencia.</p>
+
+                <div class="formula-box">
+                    $$P = \frac{W}{\Delta t}$$
+                    <p class="text-xs text-slate-600 mt-2">La unidad de potencia en el Sistema Internacional es el <strong>vatio ($\text{W}$)</strong>, que se define como la potencia de una máquina que realiza un trabajo de $1\text{ J}$ cada segundo ($1\text{ W} = 1\text{ J s}^{-1}$). En automoción e industria también se usa el caballo de vapor ($1\text{ CV} \approx 735,5\text{ W}$).</p>
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">A partir de este concepto se define la unidad de energía <strong>kilovatio-hora ($\text{kWh}$)</strong> como el trabajo que realiza una máquina de potencia $1000\text{ W}$ durante una hora ($3600\text{ s}$):</p>
+                <div class="formula-box">
+                    $$1\text{ kWh} = 1000\frac{\text{J}}{\text{s}} \cdot 3600\text{ s} = 3,6 \cdot 10^6\text{ J}$$
+                </div>
+
+                <p class="mb-3 text-sm text-slate-700">Si una fuerza constante $\vec{F}$ actúa en la dirección del movimiento de un móvil que se desplaza con velocidad $\vec{v}$, la potencia instantánea también puede expresarse como:</p>
+                <div class="formula-box">
+                    $$P = \frac{W}{\Delta t} = \frac{\vec{F}\cdot\Delta\vec{x}}{\Delta t} \implies \boxed{P = \vec{F}\cdot\vec{v} = F \cdot v \cdot \cos\alpha}$$
+                </div>
+
+                <details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+                    <summary class="font-semibold text-sky-900 cursor-pointer">➕ Saber más: Rendimiento de una máquina ($\eta$)</summary>
+                    <div class="mt-3 text-sm text-slate-700">
+                        En cualquier máquina real, parte de la potencia suministrada ($P_{\text{absorbida}}$) se pierde por rozamientos internos o calentamiento, por lo que la potencia útil ($P_{\text{útil}}$) siempre es menor que la consumida. Se define el <strong>rendimiento ($\eta$)</strong> como el cociente (en tanto por uno o porcentaje):
+                        $$\eta = \frac{P_{\text{útil}}}{P_{\text{absorbida}}} = \frac{W_{\text{útil}}}{W_{\text{suministrado}}} < 1$$
+                    </div>
+                </details>
+
+                <!-- BLOQUE PRACTICA SECCION 7 -->
+				<details class="my-4 bg-sky-50/70 border border-sky-200 rounded-lg p-4">
+					<summary class="font-semibold text-sky-900 cursor-pointer">✏️ Practicar</summary>
+					<div class="mt-3 text-sm text-slate-700 space-y-3">
+						<p><strong>Enunciado:</strong> Un automóvil de $1200\text{ kg}$ sube por una carretera inclinada $10^\circ$ respecto a la horizontal a una velocidad constante de $72\text{ km/h}$. Sabiendo que la fuerza total de rozamiento (aire y rodadura) que se opone al avance es de $450\text{ N}$, calcule la potencia útil que debe desarrollar el motor en vatios y en caballos de vapor ($1\text{ CV} = 735,5\text{ W}$). Dato: $g = 9,8\text{ m s}^{-2}$.
+						</p>
+						<details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3">
+							<summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+							<div class="mt-2 text-slate-700">
+							<p><strong>1. Conversión de velocidad y equilibrio dinámico:</strong></p>
+                            $$v = 72\text{ km/h} = \frac{72}{3,6} = 20\text{ m s}^{-1}$$
+                            <p>Como el coche asciende a velocidad constante ($a = 0$), la fuerza motriz $F_{\text{motor}}$ debe equilibrar a la componente tangencial del peso ($P_x = mg\sin 10^\circ$) y al rozamiento ($F_R$):</p>
+                            $$F_{\text{motor}} = mg\sin 10^\circ + F_R = 1200 \cdot 9,8 \cdot \sin 10^\circ + 450 = 2042,1 + 450 = 2492,1\text{ N}$$
+                            <p><strong>2. Cálculo de la potencia útil:</strong> Como $\vec{F}_{\text{motor}}$ y $\vec{v}$ tienen la misma dirección y sentido ($\alpha = 0^\circ$):</p>
+                            $$P = F_{\text{motor}} \cdot v = 2492,1 \cdot 20 = 49\,842\text{ W} \approx 49,84\text{ kW}$$
+                            $$P\text{ (en CV)} = \frac{49\,842}{735,5} = 67,77\text{ CV}$$
+							</div>
+						</details>
+					</div>
+				</details>
+
+
+            </section>
+
+
+            <!-- SECCIÓN 8: EJERCICIOS DE CLASE -->
+<section id="ejercicios" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+    <h2 class="text-2xl font-bold text-indigo-900 border-b-2 border-indigo-100 pb-2 mb-6">8. Ejercicios de clase</h2>
+    
+    <ol class="list-decimal pl-5 space-y-5 text-sm">
+        <!-- EJERCICIO 1 -->
+        <li>
+            Discuta razonadamente si los siguientes enunciados son verdaderos o falsos: i) si se realiza trabajo sobre una partícula, su energía cinética aumenta; ii) las fuerzas conservativas siempre realizan trabajo nulo.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>i) Falso.</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fundamento teórico:</strong> Según el teorema de las fuerzas vivas, la variación de energía cinética es igual al trabajo <em>neto o total</em> realizado por todas las fuerzas que actúan sobre la partícula ($\Delta E_c = W_{\text{total}}$).</li>
+                        <li><strong>Razonamiento:</strong> Si una fuerza realiza trabajo positivo sobre la partícula, pero simultáneamente actúa otra fuerza (como el rozamiento o el peso) que realiza un trabajo negativo de igual o mayor módulo, el trabajo total será nulo o negativo ($W_{\text{total}} \le 0$). En consecuencia, la energía cinética se mantendrá constante o disminuirá.</li>
+                    </ul>
+                    <p><strong>ii) Falso.</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fundamento teórico:</strong> El trabajo de una fuerza conservativa entre dos puntos $A$ y $B$ depende únicamente de la diferencia de energía potencial entre ambos puntos: $W_{A\to B} = -\Delta U = U_A - U_B$.</li>
+                        <li><strong>Razonamiento:</strong> El trabajo es nulo <strong>únicamente a lo largo de trayectorias cerradas</strong>, donde la posición final coincide con la inicial ($U_A = U_B \implies W_{A\to A} = 0$). En un desplazamiento abierto entre puntos con distinta energía potencial ($U_A \neq U_B$), el trabajo es distinto de cero (por ejemplo, el peso realiza trabajo positivo cuando un cuerpo cae).</li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 2 -->
+        <li>
+            Si sobre un sistema actúan fuerzas no conservativas, razone la veracidad de las siguientes afirmaciones: i) la energía mecánica del sistema nunca puede aumentar; ii) la energía cinética siempre permanece constante.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>i) Falso.</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fundamento teórico:</strong> El principio general de conservación de la energía establece que la variación de energía mecánica equivale al trabajo de las fuerzas no conservativas ($\Delta E_M = W_{NC}$).</li>
+                        <li><strong>Razonamiento:</strong> Si la fuerza no conservativa es disipativa (como el rozamiento), su trabajo es negativo ($W_{NC} < 0$) y la energía mecánica disminuye. Sin embargo, si actúa una fuerza no conservativa motriz a favor del movimiento (como el motor de un ascensor o una persona empujando un objeto), su trabajo es positivo ($W_{NC} > 0$) y la energía mecánica del sistema <strong>aumenta</strong>.</li>
+                    </ul>
+                    <p><strong>ii) Falso.</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fundamento teórico:</strong> La variación de energía cinética viene dada por el trabajo total: $\Delta E_c = W_{\text{total}} = W_C + W_{NC}$.</li>
+                        <li><strong>Razonamiento:</strong> Para que la energía cinética permanezca constante ($\Delta E_c = 0$), el trabajo total debe ser nulo. Salvo en el caso particular en que el trabajo de las fuerzas conservativas compense exactamente al de las no conservativas ($W_C + W_{NC} = 0$), el trabajo neto será distinto de cero y la energía cinética cambiará.</li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 3 -->
+        <li>
+            Una partícula que se encuentra en reposo empieza a moverse por la acción de una fuerza conservativa. (i) ¿Cómo se modifica su energía mecánica? (ii) ¿Y su energía potencial? Justifique las respuestas.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>(i) Su energía mecánica no se modifica ($\Delta E_M = 0$, permanece constante).</strong></p>
+                    <p><strong>Justificación:</strong> Sobre la partícula actúa exclusivamente una fuerza conservativa, por lo que no existen fuerzas no conservativas realizando trabajo ($W_{NC} = 0$). Aplicando el teorema de conservación de la energía mecánica ($\Delta E_M = W_{NC} = 0$), se concluye que $E_{M_f} = E_{M_i}$.</p>
+                    <p><strong>(ii) Su energía potencial disminuye ($\Delta U < 0$).</strong></p>
+                    <p><strong>Justificación:</strong></p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>Al partir del reposo ($v_i = 0$), su energía cinética inicial es nula ($E_{c_i} = 0$). Al ponerse en movimiento ($v_f > 0$), adquiere energía cinética ($E_{c_f} > 0$), por lo que $\Delta E_c > 0$.</li>
+                        <li>Como la energía mecánica es la suma de ambas ($E_M = E_c + U$) y permanece constante ($\Delta E_M = 0$), se cumple que $\Delta E_c + \Delta U = 0 \implies \Delta U = -\Delta E_c$.</li>
+                        <li>Al ser $\Delta E_c > 0$, necesariamente $\Delta U < 0$. Físicamente, las fuerzas conservativas impulsan espontáneamente a los sistemas hacia estados de menor energía potencial.</li>
+                    </ol>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 4 -->
+        <li>
+            Un bloque de $0,2\text{ kg}$ está apoyado sobre el extremo superior de un resorte vertical de constante elástica $500\text{ N/m}$ comprimido $20\text{ cm}$. Al liberar el resorte, el bloque sale lanzado hacia arriba. Explique las transformaciones energéticas a lo largo de la trayectoria del bloque y calcule la altura máxima que alcanza. Dato: $g = 9,8\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>Paso 1: Identificación de datos (en unidades del SI) y sistema de referencia</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>Masa del bloque: $m = 0,2\text{ kg}$</li>
+                        <li>Constante elástica: $k = 500\text{ N/m}$</li>
+                        <li>Compresión inicial: $\Delta x = 20\text{ cm} = 0,20\text{ m}$</li>
+                        <li>Origen de energía potencial gravitatoria ($h_i = 0$): la posición inicial del bloque con el resorte comprimido.</li>
+                    </ul>
+                    <p><strong>Paso 2: Explicación de las transformaciones energéticas</strong></p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Instante inicial (resorte comprimido):</strong> El bloque está en reposo ($E_{c_i} = 0$) en el origen de alturas ($U_{g_i} = 0$). Toda la energía mecánica es <strong>energía potencial elástica ($U_e$)</strong>.</li>
+                        <li><strong>Expansión del muelle:</strong> Al soltarse, la energía potencial elástica se transforma en <strong>energía cinética ($E_c$)</strong> y en <strong>energía potencial gravitatoria ($U_g$)</strong> conforme el bloque gana velocidad y altura.</li>
+                        <li><strong>Ascenso libre (tras despegarse del muelle):</strong> El resorte recupera su longitud natural ($U_e = 0$) y toda la energía cinética del bloque se va transformando en energía potencial gravitatoria hasta que se detiene en el punto más alto ($v_f = 0 \implies E_{c_f} = 0$).</li>
+                    </ol>
+                    <p><strong>Paso 3: Cálculo de la altura máxima ($h_{\text{máx}}$)</strong></p>
+                    <p>Despreciando el rozamiento con el aire, solo actúan fuerzas conservativas (peso y fuerza elástica), por lo que se conserva la energía mecánica ($E_{M_i} = E_{M_f}$):</p>
+                    $$E_{c_i} + U_{g_i} + U_{e_i} = E_{c_f} + U_{g_f} + U_{e_f}$$
+                    $$0 + 0 + \frac{1}{2}k(\Delta x)^2 = 0 + mgh_{\text{máx}} + 0$$
+                    <p>Despejamos $h_{\text{máx}}$ y sustituimos los datos:</p>
+                    $$h_{\text{máx}} = \frac{k(\Delta x)^2}{2mg} = \frac{500 \cdot (0,20)^2}{2 \cdot 0,2 \cdot 9,8} = \frac{500 \cdot 0,04}{3,92} = \frac{20}{3,92} = 5,10\text{ m}$$
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 5 -->
+        <li>
+            Sobre un bloque de masa $m = 500\text{ kg}$ apoyado en un plano horizontal rugoso ($\mu = 0,25$) actúa una fuerza constante de $F = 50\text{ N}$ dirigida hacia abajo formando un ángulo de $-45^\circ$ respecto a la dirección horizontal del movimiento. Calcule: a) Dibuje las fuerzas que actúan sobre el bloque y calcúlelas. b) Calcule el trabajo realizado por cada fuerza en $10\text{ m}$ de desplazamiento. c) Calcule la variación de energías potencial, cinética y mecánica. Dato: $g = 9,8\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Diagrama de fuerzas y cálculo de sus módulos</strong></p>
+                    <p>Sobre el bloque actúan cuatro fuerzas: el peso $\vec{P}$ (vertical hacia abajo), la fuerza normal $\vec{N}$ (vertical hacia arriba), la fuerza aplicada $\vec{F}$ ($45^\circ$ por debajo de la horizontal hacia el sentido de avance) y la fuerza de rozamiento $\vec{F}_R$ (horizontal en sentido opuesto al movimiento).</p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Peso:</strong> $P = mg = 500 \cdot 9,8 = 4900\text{ N}$.</li>
+                        <li><strong>Componentes de la fuerza aplicada $\vec{F}$:</strong>
+                            $$F_x = F\cos(-45^\circ) = 50 \cdot \frac{\sqrt{2}}{2} = 35,36\text{ N}$$
+                            $$F_y = F\sin(-45^\circ) = 50 \cdot \left(-\frac{\sqrt{2}}{2}\right) = -35,36\text{ N} \text{ (hacia abajo)}$$
+                        </li>
+                        <li><strong>Fuerza normal ($N$):</strong> En el eje vertical no hay movimiento ($\sum F_y = 0$), por lo que la normal equilibra al peso y a la componente vertical hacia abajo de $\vec{F}$:
+                            $$N - P - |F_y| = 0 \implies N = 4900 + 35,36 = 4935,36\text{ N}$$
+                        </li>
+                        <li><strong>Fuerza de rozamiento ($F_R$):</strong> Asumiendo que el bloque ya se encontraba deslizándose a lo largo de los $10\text{ m}$:
+                            $$F_R = \mu N = 0,25 \cdot 4935,36 = 1233,84\text{ N}$$
+                        </li>
+                    </ol>
+                    <p><strong>b) Trabajo realizado por cada fuerza en $d = 10\text{ m}$</strong></p>
+                    <p>Aplicamos la definición general de trabajo para una fuerza constante: $W = F \cdot d \cdot \cos\alpha$, donde $\alpha$ es el ángulo entre la fuerza y el desplazamiento:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Fuerza aplicada:</strong> $W_F = F \cdot d \cdot \cos(-45^\circ) = 50 \cdot 10 \cdot 0,7071 = 353,55\text{ J}$</li>
+                        <li><strong>Peso:</strong> $W_P = P \cdot d \cdot \cos 90^\circ = 0\text{ J}$</li>
+                        <li><strong>Normal:</strong> $W_N = N \cdot d \cdot \cos 90^\circ = 0\text{ J}$</li>
+                        <li><strong>Rozamiento:</strong> $W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = 1233,84 \cdot 10 \cdot (-1) = -12\,338,4\text{ J}$</li>
+                    </ul>
+                    <p><strong>c) Variación de las energías</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Energía potencial ($\Delta U$):</strong> Al ser un desplazamiento horizontal ($\Delta h = 0$), el peso no realiza trabajo: $\Delta U = -W_P = 0\text{ J}$.</li>
+                        <li><strong>Energía cinética ($\Delta E_c$):</strong> Por el teorema de las fuerzas vivas ($\Delta E_c = W_{\text{total}}$):
+                            $$\Delta E_c = W_F + W_P + W_N + W_{F_R} = 353,55 + 0 + 0 - 12\,338,4 = -11\,984,85\text{ J}$$
+                            <em>(El signo negativo indica que el bloque se va frenando).</em>
+                        </li>
+                        <li><strong>Energía mecánica ($\Delta E_M$):</strong> Sumando ambas variaciones (o calculando $W_{NC} = W_F + W_{F_R}$):
+                            $$\Delta E_M = \Delta E_c + \Delta U = -11\,984,85 + 0 = -11\,984,85\text{ J}$$
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 6 -->
+        <li>
+            Se deja caer un cuerpo de $0,5\text{ kg}$ desde lo alto de una rampa de $2\text{ m}$, inclinada $30^\circ$ con la horizontal, siendo el valor de la fuerza de rozamiento entre el cuerpo y la rampa de $0,8\text{ N}$. Determine: a) El trabajo realizado por cada una de las fuerzas que actúan sobre el cuerpo, al trasladarse éste desde la posición inicial hasta el final de la rampa. b) La variación que experimentan las energías potencial, cinética y mecánica del cuerpo en la caída a lo largo de toda la rampa. Dato: $g = 10\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Trabajo realizado por cada fuerza ($d = 2\text{ m}$)</strong></p>
+                    <p>Las fuerzas que actúan sobre el cuerpo son el peso $\vec{P}$, la normal $\vec{N}$ y el rozamiento $\vec{F}_R$.</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Trabajo del peso ($W_P$):</strong> El peso es vertical hacia abajo y el desplazamiento sigue la pendiente inclinada $30^\circ$ respecto a la horizontal. Por tanto, el ángulo entre $\vec{P}$ y $\vec{d}$ es $\alpha = 90^\circ - 30^\circ = 60^\circ$:
+                            $$W_P = P \cdot d \cdot \cos 60^\circ = (m \cdot g) \cdot d \cdot \cos 60^\circ = (0,5 \cdot 10) \cdot 2 \cdot 0,5 = 5\text{ J}$$
+                        </li>
+                        <li><strong>Trabajo de la normal ($W_N$):</strong> La fuerza normal es perpendicular al plano y al desplazamiento ($\alpha = 90^\circ$):
+                            $$W_N = N \cdot d \cdot \cos 90^\circ = 0\text{ J}$$
+                        </li>
+                        <li><strong>Trabajo de la fuerza de rozamiento ($W_{F_R}$):</strong> Se opone al deslizamiento ($\alpha = 180^\circ$):
+                            $$W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = 0,8 \cdot 2 \cdot (-1) = -1,6\text{ J}$$
+                        </li>
+                    </ul>
+                    <p><strong>b) Variación de las energías</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Variación de energía potencial ($\Delta U$):</strong> El trabajo de las fuerzas conservativas (en este caso el peso) es igual a la disminución de energía potencial ($W_P = -\Delta U$):
+                            $$\Delta U = -W_P = -5\text{ J}$$
+                        </li>
+                        <li><strong>Variación de energía cinética ($\Delta E_c$):</strong> Por el teorema de las fuerzas vivas ($\Delta E_c = W_{\text{total}}$):
+                            $$\Delta E_c = W_P + W_N + W_{F_R} = 5 + 0 - 1,6 = +3,4\text{ J}$$
+                        </li>
+                        <li><strong>Variación de energía mecánica ($\Delta E_M$):</strong> Sumamos las variaciones de energía cinética y potencial (lo que equivale al trabajo de las fuerzas no conservativas, $W_{NC} = W_{F_R}$):
+                            $$\Delta E_M = \Delta E_c + \Delta U = 3,4 + (-5) = -1,6\text{ J}$$
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 7 -->
+        <li>
+            Un bloque de $500\text{ kg}$ asciende a velocidad constante por un plano inclinado de pendiente $30^\circ$ arrastrado por un tractor mediante una cuerda paralela a la pendiente. El coeficiente de rozamiento entre el bloque y el plano es $0,2$. a) Haga un esquema de las fuerzas que actúan sobre el bloque y calcule la tensión de la cuerda. b) Calcule el trabajo que el tractor realiza para que el bloque recorra una distancia de $100\text{ m}$ sobre la pendiente. ¿Cuál es la variación de energía potencial del bloque? Dato: $g = 10\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Esquema de fuerzas y cálculo de la tensión ($T$)</strong></p>
+                    <p>Elegimos un sistema de ejes cartesianos con el eje $X$ paralelo al plano inclinado (positivo hacia arriba) y el eje $Y$ perpendicular al plano. Actúan:</p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>La tensión $\vec{T}$ en sentido $+X$.</li>
+                        <li>La fuerza normal $\vec{N}$ en sentido $+Y$.</li>
+                        <li>La fuerza de rozamiento $\vec{F}_R$ en sentido $-X$ (opuesta al ascenso).</li>
+                        <li>El peso $\vec{P}$, descompuesto en $P_x = mg\sin 30^\circ$ (sentido $-X$) y $P_y = mg\cos 30^\circ$ (sentido $-Y$).</li>
+                    </ul>
+                    <p><strong>Paso 1: Equilibrio en el eje perpendicular ($Y$)</strong></p>
+                    $$\sum F_y = 0 \implies N - P_y = 0 \implies N = mg\cos 30^\circ = 500 \cdot 10 \cdot \frac{\sqrt{3}}{2} = 4330,13\text{ N}$$
+                    <p><strong>Paso 2: Cálculo de la fuerza de rozamiento y de $P_x$</strong></p>
+                    $$F_R = \mu N = 0,2 \cdot 4330,13 = 866,03\text{ N}$$
+                    $$P_x = mg\sin 30^\circ = 500 \cdot 10 \cdot 0,5 = 2500\text{ N}$$
+                    <p><strong>Paso 3: Equilibrio en el eje paralelo ($X$)</strong></p>
+                    <p>Como el bloque sube a velocidad constante, su aceleración es nula ($a = 0 \implies \sum F_x = 0$):</p>
+                    $$T - P_x - F_R = 0 \implies T = P_x + F_R = 2500 + 866,03 = 3366,03\text{ N}$$
+                    <p><strong>b) Trabajo del tractor y variación de energía potencial ($d = 100\text{ m}$)</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Trabajo del tractor ($W_{\text{tractor}}$):</strong> La tensión tiene la misma dirección y sentido que el desplazamiento ($\alpha = 0^\circ$):
+                            $$W_{\text{tractor}} = T \cdot d \cdot \cos 0^\circ = 3366,03 \cdot 100 \cdot 1 = 336\,603\text{ J} \approx 336,6\text{ kJ}$$
+                        </li>
+                        <li><strong>Variación de energía potencial ($\Delta U$):</strong> Calculamos primero la altura vertical $\Delta h$ ascendida mediante trigonometría:
+                            $$\Delta h = d\sin 30^\circ = 100 \cdot 0,5 = 50\text{ m}$$
+                            $$\Delta U = mg\Delta h = 500 \cdot 10 \cdot 50 = 250\,000\text{ J} = 250\text{ kJ}$$
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 8 -->
+        <li>
+            Se quiere hacer subir un objeto de $100\text{ kg}$ una altura de $20\text{ m}$. Para ello se usa una rampa que forma un ángulo de $30^\circ$ con la horizontal. Determine: (i) El trabajo necesario para subir el objeto si no hay rozamiento. (ii) El trabajo necesario para subir el objeto si el coeficiente de rozamiento es $0,2$. Dato: $g = 9,8\text{ m s}^{-2}$. 
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>Paso previo: Cálculo de la distancia recorrida sobre la rampa ($d$)</strong></p>
+                    <p>Conociendo la altura vertical ($h = 20\text{ m}$) y el ángulo de inclinación ($30^\circ$):</p>
+                    $$\sin 30^\circ = \frac{h}{d} \implies d = \frac{h}{\sin 30^\circ} = \frac{20}{0,5} = 40\text{ m}$$
+                    <p><strong>(i) Trabajo necesario sin rozamiento ($\mu = 0$)</strong></p>
+                    <p>El trabajo mínimo necesario corresponde a subir el objeto a velocidad constante ($\Delta E_c = 0$). Al no haber rozamiento, el trabajo de la fuerza externa se invierte íntegramente en aumentar la energía potencial gravitatoria ($W_{NC} = \Delta E_M$):</p>
+                    $$W_{\text{ext}} = \Delta U = mgh = 100 \cdot 9,8 \cdot 20 = 19\,600\text{ J} = 19,6\text{ kJ}$$
+                    <p><strong>(ii) Trabajo necesario con rozamiento ($\mu = 0,2$)</strong></p>
+                    <p>En este caso, además de la fuerza externa motriz, actúa la fuerza de rozamiento (ambas son fuerzas no conservativas). Aplicando el balance energético $W_{NC} = \Delta E_M$ con $\Delta E_c = 0$:</p>
+                    $$W_{\text{ext}} + W_{F_R} = \Delta U \implies W_{\text{ext}} = \Delta U - W_{F_R} = \Delta U + |W_{F_R}|$$
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li>Calculamos la fuerza normal y la fuerza de rozamiento:
+                            $$N = mg\cos 30^\circ \implies F_R = \mu mg\cos 30^\circ = 0,2 \cdot 100 \cdot 9,8 \cdot \frac{\sqrt{3}}{2} = 169,74\text{ N}$$
+                        </li>
+                        <li>Calculamos el trabajo disipado por el rozamiento en los $40\text{ m}$ de rampa:
+                            $$W_{F_R} = -F_R \cdot d = -169,74 \cdot 40 = -6789,6\text{ J}$$
+                        </li>
+                        <li>Sumamos ambos términos para hallar el trabajo externo total:
+                            $$W_{\text{ext}} = 19\,600 + 6789,6 = 26\,389,6\text{ J} \approx 26,4\text{ kJ}$$
+                        </li>
+                    </ol>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 9 -->
+        <li>
+            a) Razone la veracidad de las siguientes afirmaciones: i) para que la energía mecánica se conserve es necesario que la resultante de todas las fuerzas que actúan sobre un cuerpo sea nula; ii) la energía mecánica se conserva cuando sobre un cuerpo actúan solo fuerzas conservativas. b) Un niño de $15\text{ kg}$ resbala desde el reposo a lo largo de un tobogán de $2\text{ m}$ de altura cuya inclinación con respecto a la horizontal es de $30^\circ$. Sabiendo que el coeficiente de rozamiento dinámico es $0,25$: i) realice un esquema con las fuerzas que actúan sobre el niño y determine el trabajo de la fuerza de rozamiento. ii) Calcule la energía cinética del niño al final del tobogán y la velocidad con la que llega. Responda razonadamente. Dato: $g = 9,8\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Cuestiones teóricas</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>i) Falso.</strong> Que la fuerza resultante sea nula ($\sum \vec{F} = \vec{0}$) implica que el cuerpo no tiene aceleración y que su energía cinética es constante ($\Delta E_c = 0$), pero no garantiza que su energía potencial sea constante (por ejemplo, si sube a velocidad constante, $E_M$ aumenta). Por el contrario, en una caída libre la fuerza resultante es el peso ($\sum \vec{F} = \vec{P} \neq \vec{0}$) y la energía mecánica sí se conserva.</li>
+                        <li><strong>ii) Verdadero.</strong> Si solo actúan fuerzas conservativas, no hay fuerzas no conservativas realizando trabajo ($W_{NC} = 0$). Según el teorema de conservación de la energía ($\Delta E_M = W_{NC} = 0$), la energía mecánica permanece constante.</li>
+                    </ul>
+                    <p><strong>b) Descenso por el tobogán</strong></p>
+                    <p><strong>i) Esquema de fuerzas y trabajo de la fuerza de rozamiento</strong></p>
+                    <p>Sobre el niño actúan tres fuerzas: el peso $\vec{P}$ (vertical hacia abajo, con componentes $P_x = mg\sin 30^\circ$ paralelo al tobogán hacia abajo y $P_y = mg\cos 30^\circ$ perpendicular al tobogán), la normal $\vec{N}$ (perpendicular al tobogán hacia afuera) y el rozamiento $\vec{F}_R$ (paralelo al tobogán hacia arriba, oponiéndose al descenso).</p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Longitud del tobogán ($d$):</strong>
+                            $$d = \frac{h}{\sin 30^\circ} = \frac{2}{0,5} = 4\text{ m}$$
+                        </li>
+                        <li><strong>Fuerza normal y de rozamiento:</strong> Como no hay movimiento perpendicular al tobogán ($\sum F_y = 0$):
+                            $$N = mg\cos 30^\circ = 15 \cdot 9,8 \cdot \frac{\sqrt{3}}{2} = 127,31\text{ N}$$
+                            $$F_R = \mu N = 0,25 \cdot 127,31 = 31,83\text{ N}$$
+                        </li>
+                        <li><strong>Trabajo de la fuerza de rozamiento ($W_{F_R}$):</strong>
+                            $$W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = -31,83 \cdot 4 = -127,31\text{ J}$$
+                        </li>
+                    </ol>
+                    <p><strong>ii) Energía cinética y velocidad final</strong></p>
+                    <p>Tomando el origen de alturas en la base del tobogán ($h_f = 0 \implies U_f = 0$) y sabiendo que parte del reposo ($v_i = 0 \implies E_{c_i} = 0$), aplicamos el principio general de conservación de la energía ($W_{NC} = \Delta E_M$):</p>
+                    $$W_{F_R} = (E_{c_f} + U_f) - (E_{c_i} + U_i) \implies W_{F_R} = E_{c_f} - mgh_i$$
+                    <p>Despejamos la energía cinética final:</p>
+                    $$E_{c_f} = mgh_i + W_{F_R} = (15 \cdot 9,8 \cdot 2) - 127,31 = 294 - 127,31 = 166,69\text{ J}$$
+                    <p>A partir de la definición de energía cinética ($E_{c_f} = \frac{1}{2}mv_f^2$), calculamos la velocidad final:</p>
+                    $$v_f = \sqrt{\frac{2E_{c_f}}{m}} = \sqrt{\frac{2 \cdot 166,69}{15}} = \sqrt{22,23} = 4,71\text{ m s}^{-1}$$
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 10 -->
+        <li>
+            Un bloque de $2\text{ kg}$ asciende por un plano inclinado que forma un ángulo de $30^\circ$ con la horizontal. La velocidad inicial del bloque es de $10\text{ m s}^{-1}$ y se detiene después de recorrer $8\text{ m}$ a lo largo del plano. a) Calcule el coeficiente de rozamiento entre el bloque y la superficie del plano. b) Razone los cambios de la energía cinética, potencial y mecánica. Dato: $g = 9,8\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Cálculo del coeficiente de rozamiento ($\mu$)</strong></p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Altura alcanzada ($h_f$):</strong> Al recorrer $d = 8\text{ m}$ sobre una rampa de $30^\circ$:
+                            $$h_f = d\sin 30^\circ = 8 \cdot 0,5 = 4\text{ m}$$
+                        </li>
+                        <li><strong>Balance energético:</strong> Tomando $h_i = 0$ en el punto de partida, aplicamos $W_{NC} = \Delta E_M$, donde la única fuerza no conservativa que realiza trabajo es el rozamiento ($W_{NC} = W_{F_R}$):
+                            $$W_{F_R} = (E_{c_f} + U_f) - (E_{c_i} + U_i)$$
+                            Calculamos cada término energético:
+                            <ul class="list-disc pl-5">
+                                <li>$E_{c_i} = \frac{1}{2}mv_i^2 = \frac{1}{2} \cdot 2 \cdot 10^2 = 100\text{ J}$</li>
+                                <li>$U_i = 0\text{ J}$</li>
+                                <li>$E_{c_f} = 0\text{ J}$ (el bloque se detiene)</li>
+                                <li>$U_f = mgh_f = 2 \cdot 9,8 \cdot 4 = 78,4\text{ J}$</li>
+                            </ul>
+                            Sustituimos en el balance:
+                            $$W_{F_R} = (0 + 78,4) - (100 + 0) = -21,6\text{ J}$$
+                        </li>
+                        <li><strong>Despeje de $\mu$:</strong> Sabemos que $W_{F_R} = -F_R \cdot d = -\mu N \cdot d = -\mu mg\cos 30^\circ \cdot d$:
+                            $$-21,6 = -\mu \cdot 2 \cdot 9,8 \cdot \frac{\sqrt{3}}{2} \cdot 8 \implies -21,6 = -135,79\,\mu$$
+                            $$\mu = \frac{21,6}{135,79} = 0,159 \approx 0,16$$
+                        </li>
+                    </ol>
+                    <p><strong>b) Cambios en las energías durante el ascenso</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Energía cinética ($\Delta E_c = E_{c_f} - E_{c_i} = -100\text{ J}$):</strong> Disminuye en $100\text{ J}$ hasta anularse, ya que la componente del peso $P_x$ y el rozamiento frenan el bloque.</li>
+                        <li><strong>Energía potencial gravitatoria ($\Delta U = U_f - U_i = +78,4\text{ J}$):</strong> Aumenta en $78,4\text{ J}$ debido a la ganancia de $4\text{ m}$ de altura.</li>
+                        <li><strong>Energía mecánica ($\Delta E_M = \Delta E_c + \Delta U = -21,6\text{ J}$):</strong> Disminuye en $21,6\text{ J}$. No toda la energía cinética inicial se convierte en energía potencial; esos $21,6\text{ J}$ se disipan en forma de calor por culpa del rozamiento.</li>
+                    </ul>
+                </div>
+            </details>
+        </li>
+
+        <!-- EJERCICIO 11 -->
+        <li>
+            Un bloque de $5\text{ kg}$ se desliza con velocidad constante por una superficie horizontal rugosa al aplicarle una fuerza de $20\text{ N}$ en una dirección que forma un ángulo de $60^\circ$ sobre la horizontal. a) Dibuje en un esquema todas las fuerzas que actúan sobre el bloque, indique el valor de cada una de ellas y calcule el coeficiente de rozamiento del bloque con la superficie. b) Determine el trabajo total de las fuerzas que actúan sobre el bloque cuando se desplaza $2\text{ m}$ y comente el resultado obtenido. Dato: $g = 9,8\text{ m s}^{-2}$.
+            <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+                <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+                <div class="mt-2 text-slate-700 text-xs space-y-2">
+                    <p><strong>a) Fuerzas que actúan sobre el bloque y coeficiente de rozamiento ($\mu$)</strong></p>
+                    <p>Sobre el bloque actúan: el peso $\vec{P}$ (vertical hacia abajo), la fuerza normal $\vec{N}$ (vertical hacia arriba), la fuerza aplicada $\vec{F}$ ($60^\circ$ por encima de la horizontal) y el rozamiento $\vec{F}_R$ (horizontal en sentido contrario al avance).</p>
+                    <ol class="list-decimal pl-5 space-y-1">
+                        <li><strong>Peso y componentes de $\vec{F}$:</strong>
+                            $$P = mg = 5 \cdot 9,8 = 49\text{ N}$$
+                            $$F_x = F\cos 60^\circ = 20 \cdot 0,5 = 10\text{ N}$$
+                            $$F_y = F\sin 60^\circ = 20 \cdot \frac{\sqrt{3}}{2} = 17,32\text{ N}$$
+                        </li>
+                        <li><strong>Condición de equilibrio:</strong> Al deslizarse a velocidad constante, la aceleración es nula ($a = 0$) y la resultante de fuerzas es cero en ambos ejes:
+                            <ul class="list-disc pl-5">
+                                <li><strong>Eje vertical ($\sum F_y = 0$):</strong> $N + F_y - P = 0 \implies N = P - F_y = 49 - 17,32 = 31,68\text{ N}$.</li>
+                                <li><strong>Eje horizontal ($\sum F_x = 0$):</strong> $F_x - F_R = 0 \implies F_R = F_x = 10\text{ N}$.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Coeficiente de rozamiento ($\mu$):</strong>
+                            $$F_R = \mu N \implies \mu = \frac{F_R}{N} = \frac{10}{31,68} = 0,316 \approx 0,32$$
+                        </li>
+                    </ol>
+                    <p><strong>b) Trabajo total en $d = 2\text{ m}$ y comentario</strong></p>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>Trabajo de $\vec{F}$:</strong> $W_F = F \cdot d \cdot \cos 60^\circ = F_x \cdot d = 10 \cdot 2 = 20\text{ J}$</li>
+                        <li><strong>Trabajo del rozamiento:</strong> $W_{F_R} = F_R \cdot d \cdot \cos 180^\circ = -10 \cdot 2 = -20\text{ J}$</li>
+                        <li><strong>Trabajo del peso y la normal:</strong> $W_P = 0\text{ J}$ y $W_N = 0\text{ J}$ (ambas son perpendiculares al movimiento).</li>
+                        <li><strong>Trabajo total ($W_T$):</strong>
+                            $$W_T = W_F + W_{F_R} + W_P + W_N = 20 - 20 + 0 + 0 = 0\text{ J}$$
+                        </li>
+                    </ul>
+                    <p><strong>Comentario:</strong> El trabajo total es nulo porque la fuerza neta que actúa sobre el bloque es cero (se mueve con velocidad constante). Según el teorema de las fuerzas vivas ($\Delta E_c = W_T = 0$), su energía cinética no varía: toda la energía mecánica aportada al sistema por la fuerza externa ($20\text{ J}$) se disipa íntegramente por culpa del rozamiento ($-20\text{ J}$).</p>
+                </div>
+            </details>
+        </li>
+
+
+                  <!-- EJERCICIO 12 -->
+<li>
+    Un cuerpo de $5\text{ kg}$, inicialmente en reposo, se desliza por un plano inclinado sin rozamiento que forma un ángulo de $30^\circ$ con la horizontal, desde una altura de $0,4\text{ m}$. Al llegar a la base del plano inclinado, el cuerpo continúa deslizándose por una superficie horizontal rugosa. El coeficiente de rozamiento dinámico entre el cuerpo y la superficie es de $0,3$. a) Dibuje en un esquema las fuerzas que actúan sobre el cuerpo en su descenso por el plano inclinado y durante su movimiento a lo largo de la superficie horizontal. ¿A qué distancia de la base del plano se detiene el cuerpo? b) Calcule el trabajo que realizan todas las fuerzas que actúan sobre el cuerpo durante su descenso por el plano inclinado. Dato: $g = 10\text{ m s}^{-2}$.
+    <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+        <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+        <div class="mt-2 text-slate-700 text-xs space-y-2">
+            <p><strong>a) Esquema de fuerzas y distancia recorrida en el plano horizontal ($d_{\text{horiz}}$)</strong></p>
+            <p><strong>Paso 1: Identificación de las fuerzas en cada tramo</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Tramo 1 — Plano inclinado (liso, $\mu = 0$):</strong> Solo actúan dos fuerzas: el peso $\vec{P}$ (vertical hacia abajo, descompuesto en $P_x = mg\sin 30^\circ$ paralelo al plano hacia abajo y $P_y = mg\cos 30^\circ$ perpendicular al plano) y la fuerza normal $\vec{N}$ (perpendicular al plano inclinado hacia afuera).</li>
+                <li><strong>Tramo 2 — Plano horizontal (rugoso, $\mu = 0,3$):</strong> Actúan tres fuerzas: el peso $\vec{P}$ (vertical hacia abajo), la fuerza normal $\vec{N}'$ (vertical hacia arriba) y la fuerza de rozamiento $\vec{F}_R$ (horizontal en sentido opuesto al movimiento).</li>
+            </ul>
+            <p><strong>Paso 2: Cálculo de la fuerza de rozamiento en el tramo horizontal</strong></p>
+            <p>En la superficie horizontal no hay movimiento vertical ($\sum F_y = 0$), por lo que $N' = P = mg$. Así, el módulo de la fuerza de rozamiento es:</p>
+            $$F_R = \mu N' = \mu mg$$
+            <p><strong>Paso 3: Balance energético global para hallar $d_{\text{horiz}}$</strong></p>
+            <p>Comparamos el estado inicial en lo alto de la rampa ($h_i = 0,4\text{ m}$, $v_i = 0$) con el estado final cuando se detiene en el plano horizontal ($h_f = 0$, $v_f = 0$). La única fuerza no conservativa que realiza trabajo en todo el trayecto es el rozamiento en el tramo horizontal ($W_{NC} = W_{F_R}$):</p>
+            $$W_{NC} = \Delta E_M = (E_{c_f} + U_f) - (E_{c_i} + U_i)$$
+            $$W_{F_R} = (0 + 0) - (0 + mgh_i) \implies -F_R \cdot d_{\text{horiz}} = -mgh_i$$
+            <p>Sustituimos $F_R = \mu mg$, simplificamos $mg$ en ambos miembros y despejamos $d_{\text{horiz}}$:</p>
+            $$-\mu mg \cdot d_{\text{horiz}} = -mgh_i \implies d_{\text{horiz}} = \frac{h_i}{\mu} = \frac{0,4}{0,3} = 1,33\text{ m}$$
+
+            <p><strong>b) Trabajo de cada fuerza durante el descenso por el plano inclinado</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+                <li><strong>Trabajo de la fuerza normal ($W_N$):</strong> Como $\vec{N}$ es perpendicular al plano y al desplazamiento ($\alpha = 90^\circ$):
+                    $$W_N = N \cdot d_{\text{rampa}} \cdot \cos 90^\circ = 0\text{ J}$$
+                </li>
+                <li><strong>Trabajo del peso ($W_P$):</strong> Al ser el peso una fuerza conservativa, su trabajo depende únicamente de la diferencia de altura ($W_P = -\Delta U$):
+                    $$W_P = -(U_{\text{base}} - U_i) = mgh_i = 5 \cdot 10 \cdot 0,4 = 20\text{ J}$$
+                </li>
+            </ul>
+        </div>
+    </details>
+</li>
+
+<!-- EJERCICIO 13 -->
+<li>
+    Un bloque de $2\text{ kg}$ está situado en el extremo de un muelle, de constante elástica $500\text{ N m}^{-1}$, comprimido $20\text{ cm}$. Al liberar el muelle el bloque se desplaza por un plano horizontal y, tras recorrer una distancia de $1\text{ m}$, asciende por un plano inclinado $30^\circ$ con la horizontal. Calcule la distancia recorrida por el bloque sobre el plano inclinado: a) Supuesto nulo el rozamiento. b) Si el coeficiente de rozamiento entre el cuerpo y los planos es $0,1$. Dato: $g = 10\text{ m s}^{-2}$.
+    <details class="mt-2 bg-indigo-50/60 border border-indigo-200 rounded-lg p-3 hidden">
+        <summary class="font-semibold text-indigo-800 cursor-pointer text-xs">👁️ Ver solución paso a paso</summary>
+        <div class="mt-2 text-slate-700 text-xs space-y-2">
+            <p><strong>Paso previo: Cálculo de la energía mecánica inicial ($E_{M_i}$)</strong></p>
+            <p>Pasamos la compresión del muelle a unidades del SI: $\Delta x = 20\text{ cm} = 0,20\text{ m}$. En el instante inicial, el bloque está en reposo ($E_{c_i} = 0$) y a nivel del suelo ($h_i = 0 \implies U_{g_i} = 0$), por lo que toda la energía inicial es energía potencial elástica:</p>
+            $$E_{M_i} = U_{e_i} = \frac{1}{2}k(\Delta x)^2 = \frac{1}{2} \cdot 500 \cdot (0,20)^2 = 250 \cdot 0,04 = 10\text{ J}$$
+
+            <p><strong>a) Distancia sobre el plano inclinado sin rozamiento ($\mu = 0$)</strong></p>
+            <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>Conservación de la energía mecánica:</strong> Al no existir rozamiento ($W_{NC} = 0$), la energía mecánica inicial se conserva íntegramente hasta que el bloque se detiene en el punto más alto de la rampa ($E_{c_f} = 0$, muelle relajado $U_{e_f} = 0$):
+                    $$E_{M_i} = E_{M_f} \implies 10 = U_{g_f} = mgh_f$$
+                </li>
+                <li><strong>Relación trigonométrica entre altura ($h_f$) y distancia ($d_{\text{rampa}}$):</strong> Como el plano forma $30^\circ$ con la horizontal, $h_f = d_{\text{rampa}} \cdot \sin 30^\circ$:
+                    $$10 = mg \cdot d_{\text{rampa}} \cdot \sin 30^\circ$$
+                </li>
+                <li><strong>Sustitución y despeje:</strong>
+                    $$10 = 2 \cdot 10 \cdot d_{\text{rampa}} \cdot 0,5 \implies 10 = 10\,d_{\text{rampa}} \implies d_{\text{rampa}} = 1\text{ m}$$
+                </li>
+            </ol>
+
+            <p><strong>b) Distancia sobre el plano inclinado con rozamiento ($\mu = 0,1$)</strong></p>
+            <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>Trabajo disipado por el rozamiento ($W_{F_R}$):</strong> El rozamiento actúa en sentido opuesto al movimiento a lo largo de dos tramos distintos:
+                    <ul class="list-disc pl-5">
+                        <li><strong>Tramo horizontal ($d_1 = 1\text{ m}$):</strong> La normal equilibra al peso ($N_1 = mg$), luego $F_{R_1} = \mu mg$.
+                            $$W_{F_{R_1}} = -\mu mg \cdot d_1 = -0,1 \cdot 2 \cdot 10 \cdot 1 = -2\text{ J}$$
+                        </li>
+                        <li><strong>Tramo inclinado (distancia desconocida $d_2$):</strong> La normal equilibra a la componente perpendicular del peso ($N_2 = mg\cos 30^\circ$), luego $F_{R_2} = \mu mg\cos 30^\circ$.
+                            $$W_{F_{R_2}} = -\mu mg\cos 30^\circ \cdot d_2 = -0,1 \cdot 2 \cdot 10 \cdot \frac{\sqrt{3}}{2} \cdot d_2 = -1,732\,d_2\text{ J}$$
+                        </li>
+                    </ul>
+                    El trabajo total de las fuerzas no conservativas es: $W_{NC} = W_{F_{R_1}} + W_{F_{R_2}} = -2 - 1,732\,d_2$.
+                </li>
+                <li><strong>Aplicación del balance energético ($W_{NC} = E_{M_f} - E_{M_i}$):</strong> En el punto donde se detiene sobre la rampa, $E_{M_f} = mgh_f = mg \cdot d_2 \cdot \sin 30^\circ = 2 \cdot 10 \cdot 0,5 \cdot d_2 = 10\,d_2$:
+                    $$-2 - 1,732\,d_2 = 10\,d_2 - 10$$
+                </li>
+                <li><strong>Resolución de la ecuación para despejar $d_2$:</strong>
+                    $$10 - 2 = 10\,d_2 + 1,732\,d_2 \implies 8 = 11,732\,d_2$$
+                    $$d_2 = \frac{8}{11,732} = 0,682\text{ m} \approx 0,68\text{ m}$$
+                </li>
+            </ol>
+        </div>
+    </details>
+</li>
+                </ol>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- SCRIPTS PARA LAS SIMULACIONES INTERACTIVAS -->
+    <script>
+
+	// ocultacion de soluciones
+	document.getElementById('hidden_button').addEventListener('click', function (e) {
+		if (e.detail === 1) {
+		    // Selecciona todos los <details> dentro de <li> EXCEPTO los que tienen .siempre-visible
+		    const soluciones = document.querySelectorAll('li > details:not(.siempre-visible)');
+
+		    soluciones.forEach(sol => {
+		        sol.classList.toggle('hidden');
+		    });
+		}
+	});
+
+
+
+    (() => {
+        // ==========================================
+        // 2. SIMULACIÓN DE CONSERVACIÓN DE ENERGÍA MECÁNICA
+        // ==========================================
+        const cCons = document.getElementById('consMechCanvas');
+        if (cCons) {
+            const ctxC = cCons.getContext('2d');
+            const sliderH = document.getElementById('simConsH');
+            const btnReset = document.getElementById('simConsReset');
+
+            let h0 = parseFloat(sliderH.value);
+            let xRel = -Math.sqrt(h0 / 0.004); // parábola y = 0.004 * x^2
+            let dir = 1;
+
+            function resetBall() {
+                h0 = parseFloat(sliderH.value);
+                xRel = -Math.sqrt(h0 / 0.004);
+                dir = 1;
+            }
+            sliderH.addEventListener('input', resetBall);
+            btnReset.addEventListener('click', resetBall);
+
+            function loopCons() {
+                const w = cCons.width, h = cCons.height;
+                ctxC.clearRect(0, 0, w, h);
+
+                const centerX = 240;
+                const baseY = 215;
+                const kCurve = 0.004;
+
+                // Altura actual h(x)
+                let curH = kCurve * xRel * xRel;
+                if (curH > h0) curH = h0;
+
+                // Rapidez proporcional a sqrt(h0 - curH)
+                const v = Math.sqrt(Math.max(0.15, h0 - curH)) * 0.42;
+                const slope = 2 * kCurve * xRel;
+                const dx = (dir * v) / Math.sqrt(1 + slope * slope);
+                xRel += dx;
+
+                if (kCurve * xRel * xRel >= h0) {
+                    xRel = dir * Math.sqrt(h0 / kCurve);
+                    dir *= -1;
+                }
+
+                // Dibujar pista parabólica
+                ctxC.strokeStyle = '#38bdf8';
+                ctxC.lineWidth = 3;
+                ctxC.beginPath();
+                for (let px = -205; px <= 205; px += 4) {
+                    const py = baseY - kCurve * px * px;
+                    if (px === -205) ctxC.moveTo(centerX + px, py);
+                    else ctxC.lineTo(centerX + px, py);
+                }
+                ctxC.stroke();
+
+                // Suelo base (h = 0)
+                ctxC.strokeStyle = '#475569';
+                ctxC.lineWidth = 1.5;
+                ctxC.beginPath();
+                ctxC.moveTo(30, baseY);
+                ctxC.lineTo(450, baseY);
+                ctxC.stroke();
+
+                // Bola
+                const ballX = centerX + xRel;
+                const ballY = baseY - kCurve * xRel * xRel;
+                ctxC.fillStyle = '#fbbf24';
+                ctxC.beginPath();
+                ctxC.arc(ballX, ballY - 8, 8, 0, Math.PI * 2);
+                ctxC.fill();
+
+                // Barras de energía a la derecha
+                const barBaseY = 215;
+                const maxBarH = 160;
+                const maxE = 150; // escala máxima de altura
+
+                const uHeight = (curH / maxE) * maxBarH;
+                const ecHeight = ((h0 - curH) / maxE) * maxBarH;
+                const emHeight = (h0 / maxE) * maxBarH;
+
+                const bars = [
+                    { label: 'Ec', val: ecHeight, color: '#34d399', x: 500 },
+                    { label: 'U', val: uHeight, color: '#38bdf8', x: 560 },
+                    { label: 'EM', val: emHeight, color: '#a78bfa', x: 620 }
+                ];
+
+                bars.forEach(b => {
+                    ctxC.fillStyle = '#1e293b';
+                    ctxC.fillRect(b.x, barBaseY - maxBarH, 36, maxBarH);
+                    ctxC.fillStyle = b.color;
+                    ctxC.fillRect(b.x, barBaseY - b.val, 36, b.val);
+                    ctxC.fillStyle = '#e2e8f0';
+                    ctxC.font = 'bold 12px sans-serif';
+                    ctxC.textAlign = 'center';
+                    ctxC.fillText(b.label, b.x + 18, barBaseY + 18);
+                });
+
+                ctxC.fillStyle = '#cbd5e1';
+                ctxC.font = '12px monospace';
+                ctxC.textAlign = 'left';
+                ctxC.fillText(`EM = Ec + U = constante`, 495, 32);
+
+                requestAnimationFrame(loopCons);
+            }
+            loopCons();
+        }
+    })();
+    </script>
+</body>
+</html>
